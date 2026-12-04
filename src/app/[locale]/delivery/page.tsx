@@ -91,12 +91,14 @@ export default async function DeliveryPage({
             {/* Pick-Up */}
             <div className="bg-[#FFFFFF] border border-[#C64C32]/15 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-[#C64C32] text-white flex items-center justify-center mb-4 shadow-xs">
-                  <Bag size={24} weight="bold" />
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-12 h-12 rounded-xl bg-[#C64C32] text-white flex items-center justify-center shadow-xs">
+                    <Bag size={24} weight="bold" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#253D2C]">
+                    {t.option1Title}
+                  </h3>
                 </div>
-                <h3 className="text-base font-bold text-[#253D2C] mb-2">
-                  {t.option1Title}
-                </h3>
                 <p className="text-xs sm:text-sm text-[#76816E] leading-relaxed mb-4">
                   {t.option1Desc}
                 </p>
@@ -111,12 +113,14 @@ export default async function DeliveryPage({
             {/* Delivery */}
             <div className="bg-[#FFFFFF] border border-[#253D2C]/14 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-[#C64C32] text-white flex items-center justify-center mb-4 shadow-xs">
-                  <Scooter size={24} weight="bold" />
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-12 h-12 rounded-xl bg-[#C64C32] text-white flex items-center justify-center shadow-xs">
+                    <Scooter size={24} weight="bold" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#253D2C]">
+                    {t.option2Title}
+                  </h3>
                 </div>
-                <h3 className="text-base font-bold text-[#253D2C] mb-2">
-                  {t.option2Title}
-                </h3>
                 <p className="text-xs sm:text-sm text-[#76816E] leading-relaxed mb-4">
                   {t.option2Desc}
                 </p>

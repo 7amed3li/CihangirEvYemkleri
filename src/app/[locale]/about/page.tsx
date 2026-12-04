@@ -77,36 +77,42 @@ export default async function AboutPage({
           {/* Core Pillars Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div className="bg-[#FFFFFF] border border-[#C64C32]/15 rounded-2xl p-5 shadow-xs text-start">
-              <div className="w-10 h-10 rounded-xl bg-[#C64C32] text-white flex items-center justify-center mb-3 shadow-xs">
-                <CookingPot size={22} />
+              <div className="flex items-center gap-3 mb-1.5">
+                <div className="w-10 h-10 rounded-xl bg-[#C64C32] text-white flex items-center justify-center shadow-xs">
+                  <CookingPot size={22} />
+                </div>
+                <h3 className="font-bold text-sm sm:text-base text-[#253D2C]">
+                  {t.pillar1Title}
+                </h3>
               </div>
-              <h3 className="font-bold text-sm sm:text-base text-[#253D2C] mb-1.5">
-                {t.pillar1Title}
-              </h3>
               <p className="text-xs text-[#76816E] leading-relaxed">
                 {t.pillar1Desc}
               </p>
             </div>
 
             <div className="bg-[#FFFFFF] border border-[#253D2C]/14 rounded-2xl p-5 shadow-xs text-start">
-              <div className="w-10 h-10 rounded-xl bg-[#C64C32] text-white flex items-center justify-center mb-3 shadow-xs">
-                <StoneOven size={22} />
+              <div className="flex items-center gap-3 mb-1.5">
+                <div className="w-10 h-10 rounded-xl bg-[#C64C32] text-white flex items-center justify-center shadow-xs">
+                  <StoneOven size={22} />
+                </div>
+                <h3 className="font-bold text-sm sm:text-base text-[#253D2C]">
+                  {t.pillar2Title}
+                </h3>
               </div>
-              <h3 className="font-bold text-sm sm:text-base text-[#253D2C] mb-1.5">
-                {t.pillar2Title}
-              </h3>
               <p className="text-xs text-[#76816E] leading-relaxed">
                 {t.pillar2Desc}
               </p>
             </div>
 
             <div className="bg-[#FFFFFF] border border-[#C64C32]/15 rounded-2xl p-5 shadow-xs text-start">
-              <div className="w-10 h-10 rounded-xl bg-[#354D37] text-white flex items-center justify-center mb-3 shadow-xs">
-                <ForkKnife size={22} weight="bold" />
+              <div className="flex items-center gap-3 mb-1.5">
+                <div className="w-10 h-10 rounded-xl bg-[#354D37] text-white flex items-center justify-center shadow-xs">
+                  <ForkKnife size={22} weight="bold" />
+                </div>
+                <h3 className="font-bold text-sm sm:text-base text-[#253D2C]">
+                  {t.pillar3Title}
+                </h3>
               </div>
-              <h3 className="font-bold text-sm sm:text-base text-[#253D2C] mb-1.5">
-                {t.pillar3Title}
-              </h3>
               <p className="text-xs text-[#76816E] leading-relaxed">
                 {t.pillar3Desc}
               </p>
