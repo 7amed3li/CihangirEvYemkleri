@@ -3,7 +3,6 @@ import { Inter, Cairo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 import { AppProvider } from "@/context/AppContext";
-import SmartSplash from "@/components/SmartSplash";
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -26,36 +25,17 @@ const cairo = Cairo({
 export default function RootDocument({
   lang,
   dir = "ltr",
-  showSplash = true,
   children,
 }: {
   lang: string;
   dir?: "ltr" | "rtl";
-  showSplash?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <html lang={lang} dir={dir} className={`${inter.variable} ${cairo.variable}`}>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem('cihangir_skip_splash')==='1'||document.cookie.indexOf('cihangir_skip_splash=1')!==-1){document.documentElement.classList.add('splash-dismissed');}}catch(e){}`,
-          }}
-        />
-        {showSplash && (
-          <>
-            <link rel="preload" as="image" href="/splash/red-ring.webp" type="image/webp" />
-            <link rel="preload" as="image" href="/splash/pot-spoon.webp" type="image/webp" />
-            <link rel="preload" as="image" href="/splash/pide.webp" type="image/webp" />
-            <link rel="preload" as="image" href="/splash/typography.webp" type="image/webp" />
-            <link rel="preload" as="image" href="/splash/logo-original.webp" type="image/webp" />
-          </>
-        )}
-      </head>
       <body>
         <AppProvider>
           <CurrencyProvider>
-            {showSplash && <SmartSplash />}
             {children}
             <Analytics />
           </CurrencyProvider>
