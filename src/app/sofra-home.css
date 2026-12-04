@@ -14,7 +14,7 @@
 .sofra-home .intro-note{display:flex;align-items:center;gap:11px}
 .sofra-home .sun-mark{font-size:18px;color:var(--yellow)}
 .sofra-home .intro h1{font:600 clamp(68px,10vw,144px)/.88 var(--serif);letter-spacing:-.075em;margin:34px 0 28px;max-width:770px;position:relative;z-index:1}
-.sofra-home .intro h1 em,.sofra-home .table-heading h2 em{font-weight:600;color:var(--red)}
+.sofra-home .intro h1 em,.sofra-home .table-heading h2 em{font-weight:600}
 .sofra-home .intro-bottom{display:flex;align-items:flex-end;justify-content:space-between;max-width:740px;position:relative;z-index:1}
 .sofra-home .intro-bottom p{font-size:15px;line-height:1.7;color:#596752;margin:0}
 .sofra-home .scroll-cue{display:flex;align-items:center;gap:16px;font:9px var(--mono);letter-spacing:1.3px}
@@ -101,7 +101,7 @@
 .sofra-home .order-button span{font-size:16px}
 .sofra-home .closing-line{min-height:300px;display:flex;align-items:center;justify-content:center;gap:28px;position:relative;background:var(--cream);padding:50px 20px}
 .sofra-home .closing-line p{font:600 clamp(34px,5vw,61px)/1.06 var(--serif);letter-spacing:-.05em;text-align:center;margin:0}
-.sofra-home .closing-line p em{color:var(--red)}
+.sofra-home .closing-line p em{font-weight:600}
 .sofra-home .closing-star{color:var(--yellow);font-size:43px}
 .sofra-home .closing-script{font:italic 22px var(--serif);color:#68745f;align-self:center;transform:rotate(-12deg);margin-top:60px}
 @keyframes sofra-plateArrive{from{opacity:0;translate:0 18px;scale:.92}to{opacity:1;translate:0 0;scale:1}}
@@ -288,7 +288,7 @@
 @keyframes sofra-wobble{0%,100%{transform:rotate(-.6deg)}30%{transform:rotate(1.4deg) scale(1.02)}60%{transform:rotate(-1.4deg)}}
 .sofra-home .receipt-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:14px}
 .sofra-home .receipt-head h3{font:600 34px var(--serif);letter-spacing:-.05em;margin:0;color:var(--ink)}
-.sofra-home .receipt-empty{font:12px/1.8 var(--mono);color:var(--muted);margin:22px 0}.sofra-home .receipt-empty b{color:var(--red);font-size:15px}
+.sofra-home .receipt-empty{font:12px/1.8 var(--mono);color:var(--muted);margin:22px 0}.sofra-home .receipt-empty b{font-size:15px}
 .sofra-home .receipt-list{list-style:none;margin:16px 0 6px;padding:0;display:grid;gap:10px}
 .sofra-home .receipt-list li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;animation:sofra-rise .4s both}
 .sofra-home .r-name{font:600 17px var(--serif)}.sofra-home .r-price{font:13px var(--mono);min-width:72px;text-align:right}

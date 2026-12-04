@@ -172,7 +172,6 @@
 
 .dev-case-study .hero h1 em {
   font-style: italic;
-  color: var(--accent-warm);
 }
 
 .dev-case-study .hero-description {
@@ -511,7 +510,6 @@
 
 .dev-case-study .story-headline em {
   font-style: italic;
-  color: var(--accent);
 }
 
 .dev-case-study .story-copy .lead-copy {
@@ -679,7 +677,6 @@
 
 .dev-case-study .experience-header em {
   font-style: italic;
-  color: var(--accent);
 }
 
 .dev-case-study .experience-intro-text {
@@ -1105,7 +1102,6 @@
 
 .dev-case-study .language-copy em {
   font-style: italic;
-  color: var(--accent-warm);
 }
 
 .dev-case-study .language-copy p {
@@ -1311,7 +1307,6 @@
 
 .dev-case-study .splash-craft-header em {
   font-style: italic;
-  color: var(--accent);
 }
 
 .dev-case-study .splash-craft-header p {
@@ -1553,7 +1548,6 @@
 
 .dev-case-study .engineering-heading em {
   font-style: italic;
-  color: var(--accent);
 }
 
 .dev-case-study .engineering-heading p {
@@ -1746,7 +1740,6 @@
 
 .dev-case-study .closing-section em {
   font-style: italic;
-  color: var(--accent-warm);
 }
 
 .dev-case-study .closing-section p {
