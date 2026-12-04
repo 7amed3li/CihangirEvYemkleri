@@ -3,6 +3,7 @@ import { Inter, Cairo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 import { AppProvider } from "@/context/AppContext";
+import BrandSplash from "@/components/BrandSplash";
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -25,15 +26,18 @@ const cairo = Cairo({
 export default function RootDocument({
   lang,
   dir = "ltr",
+  showSplash = true,
   children,
 }: {
   lang: string;
   dir?: "ltr" | "rtl";
+  showSplash?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <html lang={lang} dir={dir} className={`${inter.variable} ${cairo.variable}`}>
       <body>
+        {showSplash ? <BrandSplash lang={lang} /> : null}
         <AppProvider>
           <CurrencyProvider>
             {children}
