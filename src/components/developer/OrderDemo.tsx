@@ -180,7 +180,7 @@ export default function OrderDemo({ lang }: OrderDemoProps) {
           </div>
           <div>
             <b>{locale === "ar" ? "جاهز للطلب" : locale === "en" ? "Order Ready" : "Siparişe Hazır"}</b>
-            <small>{locale === "ar" ? "توصيل سريع في بيوغلو" : locale === "en" ? "Fast Beyoğlu delivery" : "Hızlı Cihangir teslimatı"}</small>
+            <small>{locale === "ar" ? "استلام سريع من الكاونتر" : locale === "en" ? "Fast counter pick-up" : "Tezgahtan hızlı teslim"}</small>
           </div>
         </div>
         <Link href={`/${lang}/menu`} className="cart-bar-action">

@@ -43,8 +43,8 @@ export default async function CancellationPage({
       : "Yemeklerimiz ve fırın pidelerimiz sipariş anında taze ve sıcak olarak hazırlandığından iptal süreçleri aşağıda belirtilmiştir.",
     sec1Title: isRtl ? "1. إلغاء الطلبات الفورية" : "1. Hazırlık Aşamasında İptal",
     sec1Body: isRtl
-      ? "يمكن للعميل تعديل أو إلغاء الطلب عبر الاتصال الهاتفي الفوري بالمطعم قبل البدء في فرد العجين أو غرف الوجبة وتعبئتها. بمجرد بدء الطهي أو خروج الكابتن للتوصيل، يتعذر الإلغاء."
-      : "Siparişinizi fırına verilmeden veya paketlenmeye başlamadan önce doğrudan telefonla arayarak iptal edebilirsiniz. Hazırlığı tamamlanan veya kuryeye teslim edilen siparişlerde iptal yapılamamaktadır.",
+      ? "يمكن للعميل تعديل أو إلغاء الطلب عبر الاتصال الهاتفي الفوري بالمطعم قبل البدء في فرد العجين أو غرف الوجبة وتعبئتها. بمجرد بدء الطهي أو تسليم الطلب للعميل، يتعذر الإلغاء."
+      : "Siparişinizi fırına verilmeden veya paketlenmeye başlamadan önce doğrudan telefonla arayarak iptal edebilirsiniz. Hazırlığı tamamlanan veya müşteriye teslim edilen siparişlerde iptal yapılamamaktadır.",
     sec2Title: isRtl ? "2. المنتجات التالفة أو الخطأ في الطلب" : "2. Yanlış veya Hasarlı Teslimat",
     sec2Body: isRtl
       ? "في حال وجود أي خطأ غير مقصود في الصنف المستلم، نرجو إبلاغ طاقم المطعم فوراً هاتفياً لنقوم بإعادة تحضير الطبق الصحيح أو تسوية الأمر بما يرضي العميل."

@@ -326,8 +326,11 @@ async function runSeoSuite() {
     "Unverified properties detected in restaurant schema"
   );
   assert(
-    restaurantSchema.openingHoursSpecification.length > 0 &&
-      restaurantSchema.openingHoursSpecification[0].opens === RESTAURANT_CONFIG.hours.openTime,
+    restaurantSchema.openingHoursSpecification.length === 2 &&
+      restaurantSchema.openingHoursSpecification[0].opens === RESTAURANT_CONFIG.hours.weekday.openTime &&
+      restaurantSchema.openingHoursSpecification[0].closes === RESTAURANT_CONFIG.hours.weekday.closeTime &&
+      restaurantSchema.openingHoursSpecification[1].opens === RESTAURANT_CONFIG.hours.sunday.openTime &&
+      restaurantSchema.openingHoursSpecification[1].closes === RESTAURANT_CONFIG.hours.sunday.closeTime,
     "Schema.org: Opening hours align with verified restaurant operational hours",
     "Opening hours mismatch"
   );

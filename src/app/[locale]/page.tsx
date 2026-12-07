@@ -276,13 +276,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       icon: <CookingPot size={26} />,
     },
     {
-      title: locale === "ar" ? "توصيل بيوغلو وجيهانغير" : locale === "en" ? "Local Beyoğlu Delivery" : "Hızlı Yerel Teslimat",
+      title: locale === "ar" ? "استلام من المطعم" : locale === "en" ? "Takeaway" : "Gel-al",
       desc:
         locale === "ar"
-          ? "توصيل سريع ساخن ومحكم لجميع شوارع جيهانغير ومحيط بيوغلو."
+          ? "اطلب بالهاتف واستلم طلبك ساخنا من الكاونتر. لا يوجد توصيل بالمندوب."
           : locale === "en"
-          ? "Fast, piping-hot delivery across Cihangir & central Beyoğlu."
-          : "Cihangir ve Beyoğlu çevresine sıcacık paket servis veya gel-al.",
+          ? "Order by phone, pick it up hot from the counter. We do not deliver by courier."
+          : "Siparişini telefonda ver, tezgahtan sıcacık al. Kurye ile teslimatımız yok.",
       icon: <Truck size={26} />,
     },
     {

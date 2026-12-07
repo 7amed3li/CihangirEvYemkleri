@@ -112,52 +112,52 @@ export const PAGES_META: Record<string, Record<Locale, PageMeta>> = {
   },
   delivery: {
     tr: {
-      title: "Teslimat & Gel-Al | Cihangir Ev Yemekleri",
+      title: "Gel-Al | Cihangir Ev Yemekleri",
       description:
-        "Gel-Al ve yerel paket servis bilgilendirmesi. Cihangir ve Beyoğlu çevresi sipariş detayları.",
+        "Siparişini telefonda ver, tezgahtan sıcacık al. Kurye ile teslimatımız yok. Cihangir, Beyoğlu, İstanbul.",
     },
     en: {
-      title: "Delivery & Pick-up | Cihangir Home Kitchen",
+      title: "Takeaway | Cihangir Home Kitchen",
       description:
-        "Pick-up and local neighborhood delivery details in Cihangir, Beyoğlu, Istanbul.",
+        "Order by phone, pick it up hot from the counter. We do not deliver by courier. Cihangir, Beyoğlu, Istanbul.",
     },
     ar: {
-      title: "التوصيل والاستلام (Gel-Al) | جيهانغير للمطبخ البيتي",
+      title: "استلام من المطعم | جيهانغير للمطبخ البيتي",
       description:
-        "معلومات استلام الطلبات من المطعم وخدمة التوصيل المحلي في جيهانغير وبيوغلو بإسطنبول.",
+        "اطلب بالهاتف واستلم طلبك ساخنا من الكاونتر. لا يوجد توصيل بالمندوب. جيهانغير، بيوغلو، إسطنبول.",
     },
     ru: {
-      title: "Доставка и самовывоз | Cihangir Ev Yemekleri",
+      title: "Самовывоз | Cihangir Ev Yemekleri",
       description:
-        "Информация о самовывозе и доставке по району Джихангир и Бейоглу.",
+        "Закажите по телефону и заберите горячим со стойки. Доставки курьером нет. Джихангир, Бейоглу, Стамбул.",
     },
     fa: {
-      title: "ارسال و تحویل حضوری | جیهانگیر",
-      description: "اطلاعات تحویل حضوری و ارسال محلی در جیهانگیر و بیوغلو.",
+      title: "تحویل حضوری | جیهانگیر",
+      description: "با تلفن سفارش بده و غذای داغ را از پیشخوان تحویل بگیر. پیک نداریم.",
     },
     fr: {
-      title: "Livraison & À Emporter | Cihangir Cuisine Maison",
+      title: "À emporter | Cihangir Cuisine Maison",
       description:
-        "Informations sur la vente à emporter et la livraison locale à Cihangir, Istanbul.",
+        "Commandez par téléphone et récupérez votre plat chaud au comptoir. Pas de livraison par coursier. Cihangir, Istanbul.",
     },
     de: {
-      title: "Lieferung & Abholung | Cihangir Hausküche",
+      title: "Abholung | Cihangir Hausküche",
       description:
-        "Informationen zu Abholung und lokaler Lieferung im Viertel Cihangir, Istanbul.",
+        "Per Telefon bestellen und heiß an der Theke abholen. Kein Kurierdienst. Cihangir, Istanbul.",
     },
     it: {
-      title: "Consegna e Asporto | Cihangir Cucina Casalinga",
+      title: "Asporto | Cihangir Cucina Casalinga",
       description:
-        "Informazioni su asporto e consegna locale a Cihangir, Beyoğlu, Istanbul.",
+        "Ordina per telefono e ritira caldo al banco. Non facciamo consegne con corriere. Cihangir, Beyoğlu, Istanbul.",
     },
     es: {
-      title: "Entrega y Para Llevar | Cihangir Cocina Casera",
+      title: "Para llevar | Cihangir Cocina Casera",
       description:
-        "Información sobre pedidos para llevar y entrega local en Cihangir, Estambul.",
+        "Pide por teléfono y recoge tu plato caliente en el mostrador. No hay reparto a domicilio. Cihangir, Estambul.",
     },
     zh: {
-      title: "外送与自提 | 贾汉吉尔家常菜",
-      description: "贾汉吉尔和贝伊奥卢周边的自提与本地送餐服务说明。",
+      title: "自提 | 贾汉吉尔家常菜",
+      description: "电话下单，到柜台取热腾腾的饭菜。我们不提供快递配送。",
     },
   },
   faq: {

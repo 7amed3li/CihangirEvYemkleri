@@ -408,7 +408,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "Çalışma saatleriniz nedir?",
-        a: `Restoranımız haftanın 7 günü ${RESTAURANT_CONFIG.hours.openTime} - ${RESTAURANT_CONFIG.hours.closeTime} saatleri arasında kesintisiz hizmet vermektedir.`,
+        a: "Restoranımız Pazartesi - Cumartesi 10:00 - 01:00, Pazar günü ise 10:30 - 00:00 saatleri arasında hizmet vermektedir.",
       },
       {
         q: "Hangi ödeme yöntemlerini kabul ediyorsunuz?",
@@ -437,7 +437,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "What are your opening hours?",
-        a: `We are open 7 days a week from ${RESTAURANT_CONFIG.hours.openTime} to ${RESTAURANT_CONFIG.hours.closeTime}.`,
+        a: "We are open Monday to Saturday from 10:00 to 01:00, and on Sunday from 10:30 to 00:00.",
       },
       {
         q: "Which payment methods are accepted?",
@@ -466,7 +466,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "ما هي ساعات العمل؟",
-        a: `المطعم يفتح أبوابه يومياً من الساعة ${RESTAURANT_CONFIG.hours.openTime} صباحاً وحتى ${RESTAURANT_CONFIG.hours.closeTime} مساءً.`,
+        a: "يفتح المطعم من الإثنين إلى السبت من الساعة 10:00 حتى 01:00، ويوم الأحد من 10:30 حتى 00:00.",
       },
       {
         q: "ما هي طرق الدفع المتاحة؟",
@@ -495,7 +495,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "Каковы часы работы?",
-        a: `Мы работаем ежедневно без выходных с ${RESTAURANT_CONFIG.hours.openTime} до ${RESTAURANT_CONFIG.hours.closeTime}.`,
+        a: "Мы работаем с понедельника по субботу с 10:00 до 01:00, а в воскресенье с 10:30 до 00:00.",
       },
       {
         q: "Какие способы оплаты вы принимаете?",
@@ -524,7 +524,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "ساعات کاری رستوران چگونه است؟",
-        a: `همه روزه از ساعت ${RESTAURANT_CONFIG.hours.openTime} صبح تا ${RESTAURANT_CONFIG.hours.closeTime} شب آماده پذیرایی هستیم.`,
+        a: "از دوشنبه تا شنبه از ساعت 10:00 تا 01:00 و یکشنبه از 10:30 تا 00:00 آماده پذیرایی هستیم.",
       },
       {
         q: "روش‌های پرداخت چیست؟",
@@ -553,7 +553,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "Quels sont vos horaires d'ouverture ?",
-        a: `Nous sommes ouverts tous les jours de ${RESTAURANT_CONFIG.hours.openTime} à ${RESTAURANT_CONFIG.hours.closeTime}.`,
+        a: "Nous sommes ouverts du lundi au samedi de 10h00 à 01h00, et le dimanche de 10h30 à 00h00.",
       },
       {
         q: "Quels moyens de paiement acceptez-vous ?",
@@ -582,7 +582,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "Wie lauten die Öffnungszeiten?",
-        a: `Täglich von ${RESTAURANT_CONFIG.hours.openTime} bis ${RESTAURANT_CONFIG.hours.closeTime} geöffnet.`,
+        a: "Montag bis Samstag von 10:00 bis 01:00 Uhr und sonntags von 10:30 bis 00:00 Uhr geöffnet.",
       },
       {
         q: "Welche Zahlungsmittel werden akzeptiert?",
@@ -611,7 +611,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "Quali sono gli orari di apertura?",
-        a: `Aperti tutti i giorni dalle ${RESTAURANT_CONFIG.hours.openTime} alle ${RESTAURANT_CONFIG.hours.closeTime}.`,
+        a: "Aperti dal lunedì al sabato dalle 10:00 alle 01:00 e la domenica dalle 10:30 alle 00:00.",
       },
       {
         q: "Quali metodi di pagamento accettate?",
@@ -640,7 +640,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "¿Cuál es el horario de apertura?",
-        a: `Abrimos todos los días de ${RESTAURANT_CONFIG.hours.openTime} a ${RESTAURANT_CONFIG.hours.closeTime}.`,
+        a: "Abrimos de lunes a sábado de 10:00 a 01:00 y los domingos de 10:30 a 00:00.",
       },
       {
         q: "¿Qué métodos de pago aceptan?",
@@ -669,7 +669,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "营业时间是什么时候？",
-        a: `每周7天无休营业，时间为早 ${RESTAURANT_CONFIG.hours.openTime} 至晚 ${RESTAURANT_CONFIG.hours.closeTime}。`,
+        a: "周一至周六营业时间为10:00至01:00，周日为10:30至00:00。",
       },
       {
         q: "支持哪些付款方式？",
@@ -900,7 +900,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactContent> = {
     openMap: "Google Haritalar'da Aç",
     addressTitle: "Restoran Adresi",
     hoursTitle: "Çalışma Saatleri",
-    deliveryNoticeTitle: "Sipariş ve Paket Servis",
+    deliveryNoticeTitle: "Sipariş ve Gel-Al",
     deliveryNoticeDesc: "Günlük taze tencere yemekleri ve sıcak pideler için doğrudan telefonla arayarak anlık durumu teyit edebilirsiniz.",
     formTitle: "İletişim Formu (Öneri & Soru)",
     formNotice: "Not: Bu form genel soru ve öneriler içindir. Hızlı yemek siparişleri için lütfen doğrudan telefonla arayınız.",
@@ -920,7 +920,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactContent> = {
     openMap: "Open in Google Maps",
     addressTitle: "Restaurant Address",
     hoursTitle: "Working Hours",
-    deliveryNoticeTitle: "Takeaway & Delivery Notice",
+    deliveryNoticeTitle: "Takeaway Notice",
     deliveryNoticeDesc: "For instant orders of today's fresh dishes and hot pide, please call our order line directly.",
     formTitle: "Send a Message",
     formNotice: "Note: This form is for general inquiries. For urgent food orders, please call us directly.",
@@ -940,7 +940,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactContent> = {
     openMap: "فتح الموقع في خرائط Google",
     addressTitle: "العنوان الفعلي",
     hoursTitle: "ساعات العمل الرسمية",
-    deliveryNoticeTitle: "ملاحظة التوصيل والطلبات",
+    deliveryNoticeTitle: "ملاحظة الطلبات والاستلام",
     deliveryNoticeDesc: "للطلبات العاجلة والوجبات اليومية الطازجة، يُرجى الاتصال المباشر على رقم المطعم لتأكيد توفر الأصناف والمدة.",
     formTitle: "إرسال رسالة أو استفسار",
     formNotice: "ملاحظة: هذا النموذج مخصص للاقتراحات والاستفسارات العامة. لتثبيت الطلبات الفورية، يُرجى الاتصال بالهاتف مباشرة.",
@@ -1080,7 +1080,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactContent> = {
     openMap: "在谷歌地图中打开",
     addressTitle: "餐厅实际地址",
     hoursTitle: "营业时间",
-    deliveryNoticeTitle: "订餐与外送温馨提示",
+    deliveryNoticeTitle: "订餐与自提温馨提示",
     deliveryNoticeDesc: "如需订购今日新鲜热菜与现烤皮得，建议直接拨打订餐热线以确认菜品出炉时间。",
     formTitle: "发送留言与建议",
     formNotice: "注：此表单仅供一般咨询与建议，如需即时点餐送餐请直接致电前台。",

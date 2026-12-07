@@ -39,9 +39,15 @@ export function buildRestaurantSchema(locale: string, description: string) {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: DAYS,
-        opens: c.hours.openTime,
-        closes: c.hours.closeTime,
+        dayOfWeek: DAYS.slice(0, 6),
+        opens: c.hours.weekday.openTime,
+        closes: c.hours.weekday.closeTime,
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: "Sunday",
+        opens: c.hours.sunday.openTime,
+        closes: c.hours.sunday.closeTime,
       },
     ],
     hasMenu: localizedUrl(locale, "/menu"),

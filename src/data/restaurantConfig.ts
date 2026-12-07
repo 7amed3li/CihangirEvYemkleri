@@ -37,8 +37,8 @@ export interface RestaurantConfig {
     notes: string;
   };
   hours: {
-    openTime: string;
-    closeTime: string;
+    weekday: { openTime: string; closeTime: string }; // Monday - Saturday
+    sunday: { openTime: string; closeTime: string };
     display: string;
     days: string;
   };
@@ -96,9 +96,9 @@ export const RESTAURANT_CONFIG: RestaurantConfig = {
       "Sabit hat numarasıdır. WhatsApp sipariş hattı işletme tarafından ayrıca belirlendiğinde güncellenmelidir.",
   },
   hours: {
-    openTime: "08:30",
-    closeTime: "22:30",
-    display: "Her gün: 08:30 - 22:30",
+    weekday: { openTime: "10:00", closeTime: "01:00" },
+    sunday: { openTime: "10:30", closeTime: "00:00" },
+    display: "Pazartesi - Cumartesi: 10:00 - 01:00 · Pazar: 10:30 - 00:00",
     days: "Pazartesi - Pazar",
   },
   delivery: {
