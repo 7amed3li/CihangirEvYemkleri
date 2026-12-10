@@ -35,16 +35,16 @@ export async function generateStaticParams() {
 }
 
 const HOME_DESCRIPTIONS: Record<string, string> = {
-  tr: "Anne şefkatiyle pişen taze tencere yemekleri, fırından yeni çıkmış çıtır pideler ve Cihangir'in en samimi esnaf sofrası. Beyoğlu'nda evinizin sıcaklığı.",
-  en: "Fresh home-cooked stews made with love, oven-fresh crispy pides, and Cihangir's warmest neighborhood table. The comforting taste of home in Beyoğlu, Istanbul.",
-  ar: "أطباق بيتيّة يومية طازجة تفيض بدفء البيت، وفطائر بيدة مقرمشة وشهية من قلب جيهانغير. كرم الضيافة وأصالة المائدة في بيوغلو، إسطنبول.",
-  de: "Täglich frisch zubereitete Hausmannskost mit Liebe gekocht, ofenfrische knusprige Pide und Cihangirs herzlichste Nachbarschaftstafel. Beyoğlu, Istanbul.",
-  fr: "Plats mijotés maison préparés avec amour, pides chauds et croustillants et l'atmosphère chaleureuse de Cihangir. La vraie saveur du fait maison à Beyoğlu, Istanbul.",
-  ru: "Домашняя турецкая кухня, приготовленная с душой, горячие хрустящие пиде и самое уютное гостеприимство Джихангира. Бейоглу, Стамбул.",
-  es: "Guisos caseros preparados con amor, pides recién horneados y crujientes, y la calidez del barrio de Cihangir. El sabor de casa en Beyoğlu, Estambul.",
-  it: "Cucina casalinga tradizionale preparata con passione, pide appena sfornato e la calda accoglienza di Cihangir. Il sapore di casa a Beyoğlu, Istanbul.",
-  zh: "每日用心熬煮的温暖家常热菜、新鲜出炉的香脆皮得，以及贾汉吉尔街区最真诚热情的待客之道。贝伊奥卢，伊斯坦布尔。",
-  fa: "خوراک‌های خانگی روزانه با عشق، پیده‌های تازه و ترد، و گرمای صمیمی سفره محلی در قلب جیهانگیر، بیوغلو، استانبول.",
+  tr: "Cihangir'de esnaf lokantası: her sabah pişen tencere yemekleri, karnıyarık, kuru fasulye, Kayseri mantısı, karışık ve kaşarlı pide, mercimek çorbası. Gel-al paket, Pazartesi ile Cumartesi 01.00'e kadar açık.",
+  en: "A neighbourhood home kitchen in Cihangir, Beyoğlu: daily stews, stuffed eggplant, white bean stew, Kayseri manti, mixed and cheese pide, lentil soup. Takeaway pickup, open until 01:00 Monday to Saturday.",
+  ar: "مطبخ بيتي في جيهانغير ببيوغلو: يخنات يومية، باذنجان محشي باللحم، فاصوليا بيضاء، مانتي قيصري، بيدة مشكلة وبيدة بالجبن، شوربة عدس. استلام سفري من المطعم، مفتوح حتى الواحدة ليلاً من الاثنين إلى السبت.",
+  de: "Hausküche im Viertel Cihangir, Beyoğlu: Tagesgerichte, gefüllte Aubergine, weiße Bohnen, Kayseri Manti, gemischte Pide und Käse-Pide, Linsensuppe. Abholung an der Theke, Montag bis Samstag bis 01:00 geöffnet.",
+  fr: "Cuisine maison de quartier à Cihangir, Beyoğlu : plats du jour, aubergine farcie, haricots blancs, manti de Kayseri, pide mixte et pide au fromage, soupe de lentilles. À emporter, ouvert jusqu'à 01h00 du lundi au samedi.",
+  ru: "Домашняя кухня в Джихангире, Бейоглу: блюда дня, фаршированный баклажан, белая фасоль, манты по-кайсерийски, смешанная пиде и пиде с сыром, чечевичный суп. Еда навынос, с понедельника по субботу открыто до 01:00.",
+  es: "Cocina casera de barrio en Cihangir, Beyoğlu: guisos del día, berenjena rellena, alubias blancas, manti de Kayseri, pide mixta y de queso, sopa de lentejas. Para llevar, abierto hasta la 01:00 de lunes a sábado.",
+  it: "Cucina casalinga di quartiere a Cihangir, Beyoğlu: piatti del giorno, melanzana ripiena, fagioli bianchi, manti di Kayseri, pide mista e al formaggio, zuppa di lenticchie. Asporto, aperto fino all'01:00 dal lunedì al sabato.",
+  zh: "Cihangir 街区家常厨房，Beyoğlu 区：每日炖菜、酿茄子、白豆炖菜、开塞利曼特、什锦皮得和芝士皮得、扁豆汤。打包自提，周一至周六营业至凌晨01:00。",
+  fa: "آشپزخانه خانگی محله‌ای در جیهانگیر بیوغلو: خوراک روز، بادمجان شکم‌پر، لوبیای سفید، مانتی قیصری، پیده مخلوط و پنیری، سوپ عدس. دریافت حضوری، دوشنبه تا شنبه تا ساعت ۰۱:۰۰ باز است.",
 };
 
 export async function generateMetadata({
@@ -56,16 +56,16 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
 
   const titles: Record<string, string> = {
-    tr: "Cihangir Ev Yemekleri & Pide | Ana Sayfa",
-    en: "Cihangir Home Kitchen & Pide | Home",
-    ar: "جيهانغير للمطبخ البيتي وفطائر البيدة | الرئيسية",
-    de: "Cihangir Hausküche & Pide | Startseite",
-    fr: "Cihangir Cuisine Maison & Pide | Accueil",
-    ru: "Cihangir Домашняя Кухня & Пиде | Главная",
-    es: "Cihangir Cocina Casera & Pide | Inicio",
-    it: "Cihangir Cucina Casalinga & Pide | Home",
-    zh: "贾汉吉尔家常菜 & 皮得 | 首页",
-    fa: "آشپزخانه خانگی جیهانگیر و پیده | صفحه اصلی",
+    tr: "Cihangir Ev Yemekleri ve Pide | Beyoğlu'nda Tencere Yemeği, Gel-Al",
+    en: "Turkish Home Cooking and Pide in Cihangir, Beyoğlu | Cihangir Ev Yemekleri",
+    ar: "أكل بيتي تركي وبيدة في جيهانغير، بيوغلو | جيهانغير للمطبخ البيتي",
+    de: "Türkische Hausmannskost und Pide in Cihangir, Beyoğlu | Cihangir Ev Yemekleri",
+    fr: "Cuisine maison turque et pide à Cihangir, Beyoğlu | Cihangir Ev Yemekleri",
+    ru: "Турецкая домашняя кухня и пиде в Джихангире, Бейоглу | Cihangir Ev Yemekleri",
+    es: "Cocina casera turca y pide en Cihangir, Beyoğlu | Cihangir Ev Yemekleri",
+    it: "Cucina casalinga turca e pide a Cihangir, Beyoğlu | Cihangir Ev Yemekleri",
+    zh: "Cihangir 土耳其家常菜与皮得，Beyoğlu | Cihangir Ev Yemekleri",
+    fa: "غذای خانگی ترکی و پیده در جیهانگیر، بیوغلو | آشپزخانه خانگی جیهانگیر",
   };
 
   const descriptions = HOME_DESCRIPTIONS;

@@ -10,6 +10,7 @@ import { RESTAURANT_CONFIG } from "@/data/restaurantConfig";
 import { Question, CaretDown, Phone } from "@phosphor-icons/react/dist/ssr";
 
 import { FAQ_PAGE_CONTENT } from "@/data/subpagesContent";
+import { INTENT_FAQ } from "@/data/intentFaq";
 
 export async function generateStaticParams() {
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
@@ -39,6 +40,7 @@ export default async function FaqPage({
   const dict = getDictionary(locale);
   const isRtl = locale === "ar" || locale === "fa";
   const t = FAQ_PAGE_CONTENT[locale as Locale] || FAQ_PAGE_CONTENT.tr;
+  const items = [...t.items, ...(INTENT_FAQ[locale as Locale] || INTENT_FAQ.tr)];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFAF0]" dir={isRtl ? "rtl" : "ltr"}>
@@ -64,7 +66,7 @@ export default async function FaqPage({
 
           {/* Accordion / List */}
           <div className="space-y-4">
-            {t.items.map((faq, index) => (
+            {items.map((faq, index) => (
               <details
                 key={index}
                 className="group bg-[#FFFFFF] border border-[#C64C32]/15 rounded-2xl p-5 shadow-xs text-start open:border-[#C64C32]/50 transition-all"
@@ -81,6 +83,21 @@ export default async function FaqPage({
               </details>
             ))}
           </div>
+
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: items.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.q,
+                  acceptedAnswer: { "@type": "Answer", text: faq.a },
+                })),
+              }),
+            }}
+          />
 
           {/* Contact prompt */}
           <div className="bg-[#FFFFFF] border border-[#C64C32]/20 rounded-2xl p-6 text-center space-y-3 shadow-xs">

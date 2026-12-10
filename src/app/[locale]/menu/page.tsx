@@ -40,16 +40,16 @@ export async function generateMetadata({
   const titles = MENU_TITLES;
 
   const descriptions: Record<string, string> = {
-    tr: "Ana yemekler, çorbalar, pide çeşitleri, tatlılar ve içecekler. Cihangir Ev Yemekleri & Pide menüsü, Beyoğlu, İstanbul.",
-    en: "Main dishes, soups, pide varieties, desserts and drinks. Cihangir Home Kitchen & Pide menu, Beyoğlu, Istanbul.",
-    ar: "الأطباق الرئيسية، الشوربات، فطائر البيدا، الحلويات والمشروبات. قائمة جيهانغير للمطبخ البيتي.",
-    de: "Hauptgerichte, Suppen, Pide, Desserts und Getränke. Cihangir Hausküche & Pide, Beyoğlu, Istanbul.",
-    fr: "Plats principaux, soupes, pide, desserts et boissons. Cihangir Cuisine Maison & Pide, Beyoğlu, Istanbul.",
-    ru: "Главные блюда, супы, пиде, десерты и напитки. Cihangir, Бейоглу, Стамбул.",
-    es: "Platos principales, sopas, pide, postres y bebidas. Cihangir, Beyoğlu, Estambul.",
-    it: "Piatti principali, zuppe, pide, dolci e bevande. Cihangir, Beyoğlu, Istanbul.",
-    zh: "主菜、汤、石炉皮得、甜点和饮料。贾汉吉尔家常菜 & 皮得菜单。",
-    fa: "غذاهای اصلی، سوپ، پیده، دسر و نوشیدنی. منوی جیهانگیر.",
+    tr: "Menü: karnıyarık, kuru fasulye, Kayseri mantısı, biber dolması, İzmir köfte, güveç, karışık pide, kaşarlı pide, kıymalı pide, mercimek ve ezogelin çorbası, az menü. Cihangir, Beyoğlu; gel-al paket yapılır.",
+    en: "Menu: stuffed eggplant, white bean stew, Kayseri manti, stuffed peppers, Izmir meatballs, clay pot stew, mixed pide, cheese pide, minced meat pide, lentil and ezogelin soup, half portions. Cihangir, Beyoğlu, takeaway pickup.",
+    ar: "المنيو: باذنجان محشي باللحم، فاصوليا بيضاء، مانتي قيصري، فلفل محشي، كفتة إزمير، طاجن غوفيتش، بيدة مشكلة، بيدة بالجبن، بيدة باللحم المفروم، شوربة عدس وإيزوجيلين، أنصاف حصص. جيهانغير، بيوغلو، استلام سفري.",
+    de: "Speisekarte: gefüllte Aubergine, weiße Bohnen, Kayseri Manti, gefüllte Paprika, Izmir Köfte, Tontopfgericht, gemischte Pide, Käse-Pide, Hackfleisch-Pide, Linsen- und Ezogelin-Suppe, halbe Portionen. Cihangir, Beyoğlu, Abholung.",
+    fr: "Menu : aubergine farcie, haricots blancs, manti de Kayseri, poivrons farcis, köfte d'Izmir, plat en pot de terre, pide mixte, pide au fromage, pide à la viande hachée, soupe de lentilles et ezogelin, demi-portions. Cihangir, Beyoğlu, à emporter.",
+    ru: "Меню: фаршированный баклажан, белая фасоль, манты по-кайсерийски, фаршированный перец, измирские кёфте, блюдо в глиняном горшке, смешанная пиде, пиде с сыром, пиде с фаршем, чечевичный суп и эзогелин, половинные порции. Джихангир, Бейоглу, навынос.",
+    es: "Menú: berenjena rellena, alubias blancas, manti de Kayseri, pimientos rellenos, köfte de Esmirna, guiso en cazuela de barro, pide mixta, pide de queso, pide de carne picada, sopa de lentejas y ezogelin, medias raciones. Cihangir, Beyoğlu, para llevar.",
+    it: "Menu: melanzana ripiena, fagioli bianchi, manti di Kayseri, peperoni ripieni, köfte di Smirne, stufato in coccio, pide mista, pide al formaggio, pide con carne macinata, zuppa di lenticchie ed ezogelin, mezze porzioni. Cihangir, Beyoğlu, asporto.",
+    zh: "菜单：酿茄子、白豆炖菜、开塞利曼特、酿甜椒、伊兹密尔肉丸、陶罐炖菜、什锦皮得、芝士皮得、肉末皮得、扁豆汤和 Ezogelin 汤、半份菜。Cihangir，Beyoğlu，打包自提。",
+    fa: "منو: بادمجان شکم‌پر، لوبیای سفید، مانتی قیصری، فلفل شکم‌پر، کوفته ازمیر، خوراک گلی، پیده مخلوط، پیده پنیری، پیده گوشت چرخ‌کرده، سوپ عدس و ازوگلین، نیم‌پرس. جیهانگیر، بیوغلو، دریافت حضوری.",
   };
 
   const title = titles[locale] ?? titles.tr;
