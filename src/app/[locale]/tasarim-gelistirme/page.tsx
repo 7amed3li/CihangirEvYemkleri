@@ -19,12 +19,17 @@ export async function generateMetadata({
   const { locale } = await params;
   const content = devCaseStudyContent[locale] || devCaseStudyContent.tr;
 
-  return buildPageMetadata({
-    locale,
-    path: "/tasarim-gelistirme",
-    title: content.meta.title,
-    description: content.meta.description,
-  });
+  return {
+    ...buildPageMetadata({
+      locale,
+      path: "/tasarim-gelistirme",
+      title: content.meta.title,
+      description: content.meta.description,
+    }),
+    // Developer credit page: keep it reachable from the footer link, but
+    // out of the search index and out of the sitemap (see seo.ts).
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function TasarimGelistirmePage({

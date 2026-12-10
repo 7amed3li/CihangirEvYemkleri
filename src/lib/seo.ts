@@ -30,6 +30,13 @@ export const STATIC_PUBLIC_ROUTES = [
   "/tasarim-gelistirme",
 ] as const;
 
+/** Routes intentionally kept out of the sitemap: "/tasarim-gelistirme" is the
+ * developer credit page. It stays reachable from the footer link, but it is
+ * noindexed in its own metadata and is not a search landing page. */
+export const SITEMAP_EXCLUDED_ROUTES: readonly string[] = [
+  "/tasarim-gelistirme",
+];
+
 /** Dish detail routes are generated from the same static data used by generateStaticParams. */
 export function getDishIds(): string[] {
   const ids = menuData.flatMap((c) => c.items.map((i) => i.id)).filter(Boolean);

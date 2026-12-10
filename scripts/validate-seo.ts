@@ -14,6 +14,7 @@ import {
   SITE_URL,
   SITE_NAME,
   STATIC_PUBLIC_ROUTES,
+  SITEMAP_EXCLUDED_ROUTES,
   getDishIds,
   getPublicRoutes,
   buildPageMetadata,
@@ -235,11 +236,23 @@ async function runSeoSuite() {
 
   // TEST 7: XML Sitemap Generation
   const sitemapEntries = sitemap();
-  const expectedSitemapCount = publicRoutes.length * SUPPORTED_LOCALES.length;
+  const expectedSitemapCount =
+    (publicRoutes.length - SITEMAP_EXCLUDED_ROUTES.length) *
+    SUPPORTED_LOCALES.length;
   assert(
     sitemapEntries.length === expectedSitemapCount,
     `XML Sitemap: Emits exact full route set (${expectedSitemapCount} entries)`,
     `Expected ${expectedSitemapCount}, got ${sitemapEntries.length}`
+  );
+  assert(
+    SITEMAP_EXCLUDED_ROUTES.every(
+      (route) =>
+        !sitemapEntries.some((entry) =>
+          entry.url.endsWith(`${route}`)
+        )
+    ),
+    "XML Sitemap: Excluded routes stay out of the sitemap",
+    `Excluded route present: ${SITEMAP_EXCLUDED_ROUTES.join(", ")}`
   );
 
   let sitemapEntriesClean = true;
