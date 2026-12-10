@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
+import { getDictionary } from "@/i18n/translations";
 import { Plus, Minus, CaretRight } from "@phosphor-icons/react";
 import { CookingPot, StoneOven } from "./BrandIcons";
 import { Coffee, CupSoda, GlassWater } from "lucide-react";
@@ -216,7 +217,7 @@ export default function FoodCard({ item }: MenuItemProps) {
             ) : qty === 0 ? (
               <button
                 onClick={handleAdd}
-                aria-label="Add to cart"
+                aria-label={getDictionary(activeLang).addToCart}
                 className="w-8 h-8 flex items-center justify-center rounded-md border border-[#253D2C]/40 text-[#596752] hover:bg-[#C64C32] hover:text-white transition-colors cursor-pointer"
               >
                 <Plus size={16} weight="bold" />
@@ -228,7 +229,7 @@ export default function FoodCard({ item }: MenuItemProps) {
               >
                 <button
                   onClick={handleRemove}
-                  aria-label="Decrease quantity"
+                  aria-label={getDictionary(activeLang).aria.decreaseQuantity}
                   className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md text-[#253D2C] hover:text-[#C64C32] transition-colors cursor-pointer"
                 >
                   <Minus size={14} weight="bold" />
@@ -238,7 +239,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                 </span>
                 <button
                   onClick={handleAdd}
-                  aria-label="Increase quantity"
+                  aria-label={getDictionary(activeLang).aria.increaseQuantity}
                   className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md text-[#253D2C] hover:text-[#354D37] transition-colors cursor-pointer"
                 >
                   <Plus size={14} weight="bold" />
@@ -431,7 +432,7 @@ export default function FoodCard({ item }: MenuItemProps) {
             ) : qty === 0 ? (
               <button
                 onClick={handleAdd}
-                aria-label="Add to cart"
+                aria-label={getDictionary(activeLang).addToCart}
                 className="w-8 h-8 flex items-center justify-center rounded-md border border-[#253D2C]/40 text-[#596752] hover:bg-[#C64C32] hover:text-white transition-colors"
               >
                 <Plus size={16} weight="bold" />
@@ -443,7 +444,7 @@ export default function FoodCard({ item }: MenuItemProps) {
               >
                 <button
                   onClick={handleRemove}
-                  aria-label="Decrease quantity"
+                  aria-label={getDictionary(activeLang).aria.decreaseQuantity}
                   className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md text-[#253D2C] hover:text-[#C64C32] transition-colors"
                 >
                   <Minus size={14} weight="bold" />
@@ -453,7 +454,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                 </span>
                 <button
                   onClick={handleAdd}
-                  aria-label="Increase quantity"
+                  aria-label={getDictionary(activeLang).aria.increaseQuantity}
                   className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md text-[#253D2C] hover:text-[#354D37] transition-colors"
                 >
                   <Plus size={14} weight="bold" />

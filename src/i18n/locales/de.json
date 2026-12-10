@@ -140,5 +140,22 @@
   "backToMenu": "Zurück zur Karte",
   "myList": "Meine Auswahl",
   "showWaiter": "Zeigen Sie diese Liste dem Kellner",
-  "estimatedTotal": "Geschätzte Summe:"
+  "estimatedTotal": "Geschätzte Summe:",
+  "aria": {
+    "closeCart": "Warenkorb schließen",
+    "decreaseQuantity": "Menge verringern",
+    "increaseQuantity": "Menge erhöhen",
+    "copyLink": "Link kopieren",
+    "closeModal": "Fenster schließen",
+    "viewFullscreen": "Im Vollbild ansehen",
+    "scrollLeft": "Nach links scrollen",
+    "scrollRight": "Nach rechts scrollen",
+    "share": "Teilen",
+    "navigationMenu": "Navigationsmenü",
+    "currency": "Währung",
+    "language": "Sprache",
+    "interactiveSelection": "Interaktive Gerichteauswahl",
+    "foodCategories": "Gerichtekategorien",
+    "info": "Informationen"
+  }
 }

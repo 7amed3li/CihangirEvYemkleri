@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useAppContext } from "@/context/AppContext";
+import { getDictionary } from "@/i18n/translations";
 import { Plus, Minus, ShareNetwork, Check } from "@phosphor-icons/react";
 import { Wheat } from "lucide-react";
 
@@ -114,7 +115,7 @@ export default function DishDetailClient({
 
           <button
             onClick={handleCopyLink}
-            aria-label="Share"
+            aria-label={getDictionary(locale).aria.share}
             className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F6F1E7] hover:bg-[#C64C32] hover:text-white text-[#253D2C] text-xs font-bold transition-all border border-[#253D2C]/14 cursor-pointer shadow-2xs"
           >
             {isCopied ? (

@@ -140,5 +140,22 @@
   "backToMenu": "Retour au Menu",
   "myList": "Ma Liste",
   "showWaiter": "Présentez cette liste au serveur pour commander",
-  "estimatedTotal": "Total Estimé :"
+  "estimatedTotal": "Total Estimé :",
+  "aria": {
+    "closeCart": "Fermer le panier",
+    "decreaseQuantity": "Diminuer la quantité",
+    "increaseQuantity": "Augmenter la quantité",
+    "copyLink": "Copier le lien",
+    "closeModal": "Fermer la fenêtre",
+    "viewFullscreen": "Voir en plein écran",
+    "scrollLeft": "Faire défiler à gauche",
+    "scrollRight": "Faire défiler à droite",
+    "share": "Partager",
+    "navigationMenu": "Menu de navigation",
+    "currency": "Devise",
+    "language": "Langue",
+    "interactiveSelection": "Sélection interactive des plats",
+    "foodCategories": "Catégories de plats",
+    "info": "Informations"
+  }
 }

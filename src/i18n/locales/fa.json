@@ -140,5 +140,22 @@
   "backToMenu": "بازگشت به منو",
   "myList": "لیست من",
   "showWaiter": "برای ثبت سفارش این لیست را به گارسون نشان دهید",
-  "estimatedTotal": "مجموع تقریبی:"
+  "estimatedTotal": "مجموع تقریبی:",
+  "aria": {
+    "closeCart": "بستن سبد خرید",
+    "decreaseQuantity": "کم کردن تعداد",
+    "increaseQuantity": "زیاد کردن تعداد",
+    "copyLink": "کپی پیوند",
+    "closeModal": "بستن پنجره",
+    "viewFullscreen": "نمایش تمام‌صفحه",
+    "scrollLeft": "پیمایش به چپ",
+    "scrollRight": "پیمایش به راست",
+    "share": "اشتراک‌گذاری",
+    "navigationMenu": "منوی ناوبری",
+    "currency": "ارز",
+    "language": "زبان",
+    "interactiveSelection": "انتخاب تعاملی غذا",
+    "foodCategories": "دسته‌بندی غذاها",
+    "info": "اطلاعات"
+  }
 }

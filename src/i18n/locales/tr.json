@@ -140,5 +140,22 @@
   "backToMenu": "Menüye Dön",
   "myList": "Listem",
   "showWaiter": "Siparişinizi vermek için bu listeyi garsona gösterin",
-  "estimatedTotal": "Tahmini Toplam:"
+  "estimatedTotal": "Tahmini Toplam:",
+  "aria": {
+    "closeCart": "Sepeti kapat",
+    "decreaseQuantity": "Adedi azalt",
+    "increaseQuantity": "Adedi artır",
+    "copyLink": "Bağlantıyı kopyala",
+    "closeModal": "Pencereyi kapat",
+    "viewFullscreen": "Tam ekran görüntüle",
+    "scrollLeft": "Sola kaydır",
+    "scrollRight": "Sağa kaydır",
+    "share": "Paylaş",
+    "navigationMenu": "Gezinme menüsü",
+    "currency": "Para birimi",
+    "language": "Dil",
+    "interactiveSelection": "Etkileşimli yemek seçimi",
+    "foodCategories": "Yemek kategorileri",
+    "info": "Bilgi"
+  }
 }

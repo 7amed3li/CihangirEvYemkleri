@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useAppContext } from "@/context/AppContext";
+import { getDictionary } from "@/i18n/translations";
 import { useMounted } from "@/hooks/useMounted";
 import {
   X,
@@ -193,7 +194,7 @@ export default function CartDrawer() {
 
                 <button
                   onClick={() => setIsCartOpen(false)}
-                  aria-label="Close cart"
+                  aria-label={getDictionary(lang).aria.closeCart}
                   className="w-8 h-8 rounded-lg bg-[#F6F1E7] hover:bg-[#C64C32] hover:text-white text-[#253D2C] flex items-center justify-center transition-colors"
                 >
                   <X size={18} weight="bold" />
@@ -274,7 +275,7 @@ export default function CartDrawer() {
                         <div className="flex items-center bg-[#F6F1E7] rounded-lg border border-[#253D2C]/17 px-1 py-0.5 gap-1 shrink-0">
                           <button
                             onClick={() => removeFromCart(item.id)}
-                            aria-label="Decrease quantity"
+                            aria-label={getDictionary(lang).aria.decreaseQuantity}
                             className="w-6 h-6 flex items-center justify-center rounded text-[#253D2C] hover:text-[#C64C32] transition-colors"
                           >
                             <Minus size={12} weight="bold" />
@@ -291,7 +292,7 @@ export default function CartDrawer() {
                                 image: item.image,
                               })
                             }
-                            aria-label="Increase quantity"
+                            aria-label={getDictionary(lang).aria.increaseQuantity}
                             className="w-6 h-6 flex items-center justify-center rounded text-[#253D2C] hover:text-[#354D37] transition-colors"
                           >
                             <Plus size={12} weight="bold" />

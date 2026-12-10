@@ -72,7 +72,7 @@ export default function Header({ locale, dict }: HeaderProps) {
                   ? "border-[#C64C32] bg-[#C64C32]/10 text-[#C64C32]"
                   : "border-[#C64C32]/25 bg-[#FFFFFF] hover:bg-[#FFFAF0]"
               }`}
-              aria-label="Navigation Menu"
+              aria-label={dict.aria.navigationMenu}
             >
               <MenuIcon size={19} />
             </button>

@@ -140,5 +140,22 @@
   "backToMenu": "返回菜单",
   "myList": "我的点单",
   "showWaiter": "点餐时请向服务员出示此清单",
-  "estimatedTotal": "预估总计:"
+  "estimatedTotal": "预估总计:",
+  "aria": {
+    "closeCart": "关闭购物车",
+    "decreaseQuantity": "减少数量",
+    "increaseQuantity": "增加数量",
+    "copyLink": "复制链接",
+    "closeModal": "关闭窗口",
+    "viewFullscreen": "全屏查看",
+    "scrollLeft": "向左滚动",
+    "scrollRight": "向右滚动",
+    "share": "分享",
+    "navigationMenu": "导航菜单",
+    "currency": "货币",
+    "language": "语言",
+    "interactiveSelection": "互动选菜",
+    "foodCategories": "菜品分类",
+    "info": "信息"
+  }
 }

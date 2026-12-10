@@ -140,5 +140,22 @@
   "backToMenu": "العودة للمنيو",
   "myList": "قائمتي",
   "showWaiter": "اعرض هذه القائمة للجرسون لإتمام طلبك",
-  "estimatedTotal": "المجموع التقديري:"
+  "estimatedTotal": "المجموع التقديري:",
+  "aria": {
+    "closeCart": "إغلاق السلة",
+    "decreaseQuantity": "تقليل الكمية",
+    "increaseQuantity": "زيادة الكمية",
+    "copyLink": "نسخ الرابط",
+    "closeModal": "إغلاق النافذة",
+    "viewFullscreen": "عرض بملء الشاشة",
+    "scrollLeft": "التمرير لليسار",
+    "scrollRight": "التمرير لليمين",
+    "share": "مشاركة",
+    "navigationMenu": "قائمة التنقل",
+    "currency": "العملة",
+    "language": "اللغة",
+    "interactiveSelection": "اختيار تفاعلي للأطباق",
+    "foodCategories": "فئات الطعام",
+    "info": "معلومات"
+  }
 }

@@ -140,5 +140,22 @@
   "backToMenu": "Назад в меню",
   "myList": "Мой заказ",
   "showWaiter": "Покажите этот список официанту для заказа",
-  "estimatedTotal": "Примерная сумма:"
+  "estimatedTotal": "Примерная сумма:",
+  "aria": {
+    "closeCart": "Закрыть корзину",
+    "decreaseQuantity": "Уменьшить количество",
+    "increaseQuantity": "Увеличить количество",
+    "copyLink": "Копировать ссылку",
+    "closeModal": "Закрыть окно",
+    "viewFullscreen": "Открыть на весь экран",
+    "scrollLeft": "Прокрутить влево",
+    "scrollRight": "Прокрутить вправо",
+    "share": "Поделиться",
+    "navigationMenu": "Меню навигации",
+    "currency": "Валюта",
+    "language": "Язык",
+    "interactiveSelection": "Интерактивный выбор блюд",
+    "foodCategories": "Категории блюд",
+    "info": "Информация"
+  }
 }

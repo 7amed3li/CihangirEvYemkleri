@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
+import { getDictionary } from "@/i18n/translations";
 import { MenuCategory } from "@/data/menuData";
 import { CaretLeft, CaretRight, ForkKnife, Coffee } from "@phosphor-icons/react";
 import { CupSoda, Soup, Salad, Wheat, CakeSlice, UtensilsCrossed } from "lucide-react";
@@ -139,7 +140,7 @@ export default function MenuCategoryBar({
             {canScrollLeft && (
               <button
                 onClick={() => scroll(-1)}
-                aria-label="Scroll left"
+                aria-label={getDictionary(activeLang).aria.scrollLeft}
                 className="absolute start-0 top-0 bottom-0 z-10 w-7 sm:w-9 flex items-center justify-center bg-gradient-to-r from-[#FFFAF0] via-[#FFFAF0]/90 to-transparent md:hidden"
               >
                 <CaretLeft size={18} weight="bold" className="text-[#253D2C]" />
@@ -150,7 +151,7 @@ export default function MenuCategoryBar({
             {canScrollRight && (
               <button
                 onClick={() => scroll(1)}
-                aria-label="Scroll right"
+                aria-label={getDictionary(activeLang).aria.scrollRight}
                 className="absolute end-0 top-0 bottom-0 z-10 w-7 sm:w-9 flex items-center justify-center bg-gradient-to-l from-[#FFFAF0] via-[#FFFAF0]/90 to-transparent md:hidden"
               >
                 <CaretRight size={18} weight="bold" className="text-[#253D2C]" />

@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { SUPPORTED_LOCALES, Locale } from "@/i18n/translations";
+import { SUPPORTED_LOCALES, Locale, getDictionary } from "@/i18n/translations";
 import FlagIcon from "./FlagIcon";
 
 export const LOCALE_NAMES: Record<Locale, string> = {
@@ -90,7 +90,7 @@ export default function LanguageSwitcher({ currentLocale }: { currentLocale: str
     <div className="relative inline-block" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={`Language: ${currentLabel}`}
+        aria-label={`${getDictionary(currentLocale).aria.language}: ${currentLabel}`}
         className="flex items-center gap-1.5 h-9 px-2 sm:px-2.5 rounded-lg border border-[#354D37]/35 bg-[#FFFAF0] hover:bg-[#F6F1E7] text-[#253D2C] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
       >
         <FlagIcon country={currentFlagCode} size={16} />

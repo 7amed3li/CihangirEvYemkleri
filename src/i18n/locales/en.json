@@ -140,5 +140,22 @@
   "backToMenu": "Back to Menu",
   "myList": "My List",
   "showWaiter": "Show this list to the waiter to order",
-  "estimatedTotal": "Estimated Total:"
+  "estimatedTotal": "Estimated Total:",
+  "aria": {
+    "closeCart": "Close cart",
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity",
+    "copyLink": "Copy link",
+    "closeModal": "Close modal",
+    "viewFullscreen": "View fullscreen",
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right",
+    "share": "Share",
+    "navigationMenu": "Navigation Menu",
+    "currency": "Currency",
+    "language": "Language",
+    "interactiveSelection": "Interactive dish selection",
+    "foodCategories": "Food categories",
+    "info": "Information"
+  }
 }

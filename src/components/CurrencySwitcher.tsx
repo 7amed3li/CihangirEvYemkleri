@@ -3,6 +3,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useCurrency, CurrencyCode } from "@/context/CurrencyContext";
 import FlagIcon from "./FlagIcon";
+import { useAppContext } from "@/context/AppContext";
+import { getDictionary } from "@/i18n/translations";
 
 const CURRENCIES: {
   code: CurrencyCode;
@@ -20,6 +22,7 @@ const CURRENCIES: {
 
 export default function CurrencySwitcher() {
   const { currency, changeCurrency } = useCurrency();
+  const { lang } = useAppContext();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -41,7 +44,7 @@ export default function CurrencySwitcher() {
     <div className="relative inline-block" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={`Currency: ${currency}`}
+        aria-label={`${getDictionary(lang).aria.currency}: ${currency}`}
         className="flex items-center gap-1.5 h-9 px-2 sm:px-2.5 rounded-lg border border-[#253D2C]/24 bg-[#FFFAF0] hover:bg-[#F6F1E7] text-[#253D2C] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
       >
         <FlagIcon country={currentObj.country} size={17} />

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
+import { getDictionary } from "@/i18n/translations";
 import { menuData } from "@/data/menuData";
 import { CookingPot, StoneOven } from "./BrandIcons";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
@@ -169,7 +170,7 @@ export default function FeaturedDishesShowcase({ items }: FeaturedDishesShowcase
             {canScrollLeft && (
               <button
                 onClick={() => scroll(-1)}
-                aria-label="Scroll left"
+                aria-label={getDictionary(activeLang).aria.scrollLeft}
                 className="absolute -start-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#FFFAF0] border border-[#253D2C]/30 shadow-md flex items-center justify-center text-[#253D2C] hover:bg-[#F6F1E7] transition-all cursor-pointer"
               >
                 <CaretLeft size={18} weight="bold" />
@@ -180,7 +181,7 @@ export default function FeaturedDishesShowcase({ items }: FeaturedDishesShowcase
             {canScrollRight && (
               <button
                 onClick={() => scroll(1)}
-                aria-label="Scroll right"
+                aria-label={getDictionary(activeLang).aria.scrollRight}
                 className="absolute -end-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#FFFAF0] border border-[#253D2C]/30 shadow-md flex items-center justify-center text-[#253D2C] hover:bg-[#F6F1E7] transition-all cursor-pointer"
               >
                 <CaretRight size={18} weight="bold" />

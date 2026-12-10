@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useAppContext } from "@/context/AppContext";
+import { getDictionary } from "@/i18n/translations";
 import { useMounted } from "@/hooks/useMounted";
 import { useParams } from "next/navigation";
 import { X, MagnifyingGlassPlus, Plus, Minus, ShareNetwork, Check } from "@phosphor-icons/react";
@@ -139,7 +140,7 @@ export default function DishModal({
             <div className="absolute top-4 end-4 z-50 flex items-center gap-2">
               <button
                 onClick={handleCopyLink}
-                aria-label="Copy link"
+                aria-label={getDictionary(activeLang).aria.copyLink}
                 className="w-9 h-9 flex items-center justify-center rounded-md bg-[#F6F1E7] text-[#253D2C] hover:text-[#C64C32] transition-colors border border-[#253D2C]/14 shadow-xs"
               >
                 {isCopied ? (
@@ -150,7 +151,7 @@ export default function DishModal({
               </button>
               <button
                 onClick={() => setIsOpen(false)}
-                aria-label="Close modal"
+                aria-label={getDictionary(activeLang).aria.closeModal}
                 className="w-9 h-9 flex items-center justify-center rounded-md bg-[#F6F1E7] text-[#253D2C] hover:text-[#C64C32] transition-colors border border-[#253D2C]/14 shadow-xs"
               >
                 <X size={18} weight="bold" />
@@ -169,7 +170,7 @@ export default function DishModal({
                 />
                 <button
                   onClick={() => setIsFullscreenImage(true)}
-                  aria-label="View fullscreen"
+                  aria-label={getDictionary(activeLang).aria.viewFullscreen}
                   className="absolute bottom-4 end-4 z-20 w-9 h-9 flex items-center justify-center rounded-md bg-[#253D2C] text-white hover:bg-[#C64C32] transition-all shadow-md"
                 >
                   <MagnifyingGlassPlus size={16} weight="bold" />
