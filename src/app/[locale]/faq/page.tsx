@@ -4,10 +4,11 @@ import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FaqAccordion from "@/components/FaqAccordion";
 import { getDictionary, SUPPORTED_LOCALES, Locale } from "@/i18n/translations";
 import { PAGES_META } from "@/data/pagesContent";
 import { RESTAURANT_CONFIG } from "@/data/restaurantConfig";
-import { Question, CaretDown, Phone } from "@phosphor-icons/react/dist/ssr";
+import { Phone } from "@phosphor-icons/react/dist/ssr";
 
 import { FAQ_PAGE_CONTENT } from "@/data/subpagesContent";
 import { INTENT_FAQ } from "@/data/intentFaq";
@@ -65,24 +66,7 @@ export default async function FaqPage({
           </div>
 
           {/* Accordion / List */}
-          <div className="space-y-4">
-            {items.map((faq, index) => (
-              <details
-                key={index}
-                className="group bg-[#FFFFFF] border border-[#C64C32]/15 rounded-2xl p-5 shadow-xs text-start open:border-[#C64C32]/50 transition-all"
-              >
-                <summary className="font-bold text-sm sm:text-base text-[#253D2C] cursor-pointer flex items-center justify-between gap-3 list-none select-none">
-                  <span style={{ fontFamily: "var(--font-cairo)" }}>{faq.q}</span>
-                  <span className="w-7 h-7 rounded-full bg-[#FFFAF0] text-[#C64C32] flex items-center justify-center shrink-0 group-open:rotate-180 transition-transform">
-                    <CaretDown size={14} weight="bold" />
-                  </span>
-                </summary>
-                <p className="text-xs sm:text-sm text-[#596752] leading-relaxed mt-3 pt-3 border-t border-[#C64C32]/10">
-                  {faq.a}
-                </p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion items={items} />
 
           <script
             type="application/ld+json"
