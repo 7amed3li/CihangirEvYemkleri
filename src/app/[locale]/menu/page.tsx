@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MenuClient from "./MenuClient";
-import { getDictionary, SUPPORTED_LOCALES } from "@/i18n/translations";
+import { SUPPORTED_LOCALES } from "@/i18n/translations";
 import { buildPageMetadata } from "@/lib/seo";
 import {
   getDatabaseMenu,
@@ -63,19 +63,42 @@ export default async function MenuPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const dict = getDictionary(locale);
 
   // Fetch live categories, daily menu, and offers in parallel
-  const [{ categories }, dailyMenu, offers] = await Promise.all([
+  const [{ categories: allCategories }, dailyMenu, offers] = await Promise.all([
     getDatabaseMenu(),
     getPublishedDailyMenu(locale),
     getActivePublicOffers(locale),
   ]);
 
+  // Send the browser only this page's language plus Turkish titles.
+  // The full ten-locale name and description table for every dish
+  // used to ride inside the HTML of every menu visit.
+  const categories = allCategories.map((cat) => ({
+    ...cat,
+    category: {
+      tr: cat.category.tr,
+      en: (cat.category as any)[locale] || cat.category.en || cat.category.tr,
+      [locale]: (cat.category as any)[locale] || cat.category.tr,
+    },
+    items: cat.items.map((item) => ({
+      ...item,
+      name: {
+        tr: item.name.tr,
+        en: (item.name as any)[locale] || item.name.en || item.name.tr,
+        [locale]: (item.name as any)[locale] || item.name.tr,
+      },
+      descriptions: {
+        tr: item.descriptions?.tr,
+        [locale]: item.descriptions?.[locale as keyof typeof item.descriptions],
+      },
+    })),
+  }));
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F1E7]">
       {/* Sticky Ottoman Header */}
-      <Header locale={locale} dict={dict} />
+      <Header locale={locale} />
 
       {/* Main Interactive Menu Client */}
       <main className="flex-1">
@@ -83,7 +106,6 @@ export default async function MenuPage({
           {(MENU_TITLES[locale] ?? MENU_TITLES.tr).replace(" | ", " · ")}
         </h1>
         <MenuClient
-          dict={dict}
           categories={categories}
           dailyMenu={dailyMenu}
           offers={offers}
@@ -91,7 +113,7 @@ export default async function MenuPage({
       </main>
 
       {/* Ottoman Divider & Footer */}
-      <Footer locale={locale} dict={dict} />
+      <Footer locale={locale} />
     </div>
   );
 }

@@ -100,7 +100,7 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
         {/* Brand / Logo */}
         <div>
           <div className="px-5 py-6 border-b border-white/10 flex items-center justify-between">
-            <Link
+            <Link prefetch={false}
               href="/admin"
               onClick={() => setMobileOpen(false)}
               className="flex items-center gap-3 group"
@@ -133,7 +133,7 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
                   : pathname.startsWith(item.href);
 
               return (
-                <Link
+                <Link prefetch={false}
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
@@ -154,7 +154,7 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
         {/* Bottom Section */}
         <div className="p-4 border-t border-white/10 space-y-3">
           {/* Public Menu link */}
-          <Link
+          <Link prefetch={false}
             href="/tr/menu"
             target="_blank"
             className="flex items-center justify-between px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-[#EDE3CE]/80 transition-colors"

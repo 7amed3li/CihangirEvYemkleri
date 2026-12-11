@@ -1,4 +1,8 @@
 import { NextResponse } from "next/server";
+import {
+  DEFAULT_FALLBACK_RATES as FALLBACK_RATES,
+  LEGAL_CURRENCY_DISCLAIMER,
+} from "@/lib/rates";
 
 // Server-side cached exchange rate proxy.
 // Fetches from the internet AT MOST once every 12 hours.
@@ -11,25 +15,8 @@ const cacheHeaders = {
   "Cache-Control": "public, max-age=0, s-maxage=43200, stale-while-revalidate=43200",
 };
 
-export const LEGAL_CURRENCY_DISCLAIMER = {
-  tr: "Menüdeki tüm döviz karşılıkları yalnızca anlık yaklaşık bilgilendirme amaçlıdır. Yasal ve bağlayıcı hesaplama masada sadece Türk Lirası (₺) üzerinden tahsil edilir.",
-  en: "All foreign currency amounts are purely approximate indicative estimates. Legally binding bills and payments are settled strictly in Turkish Lira (₺).",
-  ar: "جميع الأسعار بالعملات الأجنبية هي أسعار تقريبية إرشادية فقط. الحساب الرسمي والملزم قانونياً يُدفع حصراً بالليرة التركية (₺) في المطعم.",
-  ru: "Все цены в иностранной валюте являются ориентировочными. Официальный и юридически обязательный расчет производится строго в турецких лирах (₺).",
-};
-
-export const DEFAULT_FALLBACK_RATES = {
-  rates: {
-    TRY: { symbol: "₺", rate: 1 },
-    USD: { symbol: "$", rate: 0.0201 },
-    EUR: { symbol: "€", rate: 0.018 },
-    GBP: { symbol: "£", rate: 0.0151 },
-    RUB: { symbol: "₽", rate: 1.62 },
-    SAR: { symbol: "ر.س", rate: 0.0752 },
-  },
-  source: "fallback",
-  isLive: false,
-  disclaimer: LEGAL_CURRENCY_DISCLAIMER,
+const DEFAULT_FALLBACK_RATES = {
+  ...FALLBACK_RATES,
   lastUpdated: new Date().toISOString().split("T")[0],
   fetchedAt: new Date().toISOString(),
 };

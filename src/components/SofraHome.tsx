@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { dishes, modes, type Dish, type FoodMode } from "@/data/sofraMenu";
-import { SOFRA_TRANSLATIONS } from "@/data/sofraTranslations";
-import { getDictionary, Locale } from "@/i18n/translations";
+import type { SofraText } from "@/data/sofraTranslations";
+import { clientLabels } from "@/i18n/clientLabels";
 import "@/app/sofra-home.css";
 
 function price(value: number) {
@@ -21,8 +22,15 @@ const ROTATIONS = [-4, 3, -2, 4, -3, 2];
 
 type Pos = { x: number; y: number };
 
-export default function SofraHome({ locale = "tr" }: { locale?: string }) {
-  const st = SOFRA_TRANSLATIONS[locale as Locale] || SOFRA_TRANSLATIONS.tr;
+export default function SofraHome({
+  locale = "tr",
+  st,
+  prices,
+}: {
+  locale?: string;
+  st: SofraText;
+  prices?: Record<string, number>;
+}) {
   const isRtl = locale === "ar" || locale === "fa";
 
   const [mode, setMode] = useState<FoodMode>("all");
@@ -45,12 +53,14 @@ export default function SofraHome({ locale = "tr" }: { locale?: string }) {
       const td = st.dishes[d.id];
       return {
         ...d,
+        // Live database price when the server could load it.
+        price: prices?.[d.id] ?? d.price,
         name: td?.name || d.name,
         note: td?.note || d.note,
         description: td?.description || d.description,
       };
     });
-  }, [st]);
+  }, [st, prices]);
 
   const localizedModes = useMemo(() => {
     return modes.map((m) => {
@@ -176,7 +186,7 @@ export default function SofraHome({ locale = "tr" }: { locale?: string }) {
           <a href="#sofra" className="scroll-cue"><span>{st.scrollCue}</span><span className="scroll-arrow">↓</span></a>
         </div>
         <div className="intro-cta">
-          <Link href={`/${locale}/menu`} className="cta cta-menu">
+          <Link prefetch={false} href={`/${locale}/menu`} className="cta cta-menu">
             <span className="cta-icon">✳</span>
             <span className="cta-text"><small>{st.ctaMenuSmall}</small><b>{st.ctaMenuBold}</b></span>
             <span className="cta-arrow">{isRtl ? "←" : "→"}</span>
@@ -205,14 +215,14 @@ export default function SofraHome({ locale = "tr" }: { locale?: string }) {
         </div>
       </div>
 
-      <section className="table-section" id="sofra" aria-label={getDictionary(locale).aria.interactiveSelection}>
+      <section className="table-section" id="sofra" aria-label={clientLabels(locale).aria.interactiveSelection}>
         <div className="table-heading">
           <div><span className="eyebrow">{st.tableEyebrow}</span><h2>{st.tableTitle}</h2></div>
           <span className="table-count">{st.fromMenu}<br /><b>{visible.length.toString().padStart(2, "0")} {st.dishesCountSuffix}</b></span>
         </div>
-        <div className="mode-picker" role="tablist" aria-label={getDictionary(locale).aria.foodCategories}>
+        <div className="mode-picker" role="group" aria-label={clientLabels(locale).aria.foodCategories}>
           {localizedModes.map((item) => (
-            <button key={item.id} type="button" role="tab" aria-selected={mode === item.id} className={`mode-tab ${mode === item.id ? "is-active" : ""}`} onClick={() => { setMode(item.id); setActive(null); setMoved({}); }}>
+            <button key={item.id} type="button" aria-pressed={mode === item.id} className={`mode-tab ${mode === item.id ? "is-active" : ""}`} onClick={() => { setMode(item.id); setActive(null); setMoved({}); }}>
               <span>{item.label}</span><small>{item.tiny}</small>
             </button>
           ))}
@@ -231,22 +241,45 @@ export default function SofraHome({ locale = "tr" }: { locale?: string }) {
           {visible.map((dish, index) => {
             const p = posOf(dish, index);
             return (
-              <button
+              <div
                 key={dish.id}
                 className={`dish-object free ${active?.id === dish.id ? "dish-selected" : ""} ${dragId === dish.id ? "is-dragging" : ""}`}
                 style={{ left: `${p.x}%`, top: `${p.y}%`, zIndex: topId === dish.id ? 20 : 3, ["--rot" as string]: `${ROTATIONS[index % ROTATIONS.length]}deg` }}
-                type="button"
-                onPointerDown={(e) => onDown(e, dish, p)}
-                onPointerMove={onMove}
-                onPointerUp={() => onUp(dish)}
-                onPointerCancel={() => { drag.current = null; setDragId(null); }}
-                onClick={() => { if (!wasDragging.current) setActive(dish); }}
-                aria-label={`${dish.name}, ${price(dish.price)}`}
               >
-                <span role="button" tabIndex={-1} className="quick-add" aria-label={`${dish.name}`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); addToTable(dish); }}>{table[dish.id] ? table[dish.id] : "+"}</span>
-                <span className="dish-art-wrap"><img src={dish.art} alt={dish.name} className="dish-art" draggable={false} /><span className="dish-halo" /></span>
-                <span className="dish-tag"><small>{dish.note}</small><b>{dish.name}</b><i>{price(dish.price)}</i></span>
-              </button>
+                <button
+                  className="dish-main"
+                  type="button"
+                  onPointerDown={(e) => onDown(e, dish, p)}
+                  onPointerMove={onMove}
+                  onPointerUp={() => onUp(dish)}
+                  onPointerCancel={() => { drag.current = null; setDragId(null); }}
+                  onClick={() => { if (!wasDragging.current) setActive(dish); }}
+                >
+                  <span className="dish-art-wrap">
+                    <Image
+                      src={dish.art}
+                      alt={dish.name}
+                      width={352}
+                      height={284}
+                      sizes="(max-width: 800px) 155px, 176px"
+                      loading="lazy"
+                      className="dish-art"
+                      draggable={false}
+                    />
+                    <span className="dish-halo" />
+                  </span>
+                  <span className="dish-tag"><small>{dish.note}</small><b>{dish.name}</b><i>{price(dish.price)}</i></span>
+                </button>
+                <button
+                  type="button"
+                  className="quick-add"
+                  aria-label={`${clientLabels(locale).addToCart}: ${dish.name} ${table[dish.id] ? table[dish.id] : "+"}`}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={(e) => { e.stopPropagation(); addToTable(dish); }}
+                >
+                  {table[dish.id] ? table[dish.id] : "+"}
+                </button>
+              </div>
             );
           })}
           <div className="scene-note note-top" style={{ whiteSpace: "pre-line" }}>{st.sceneNoteTop}</div>
@@ -266,7 +299,7 @@ export default function SofraHome({ locale = "tr" }: { locale?: string }) {
         <div className={`dish-detail ${active ? "detail-open" : ""}`} aria-live="polite" aria-hidden={!active}>
           {active && (
             <>
-              <button className="detail-close" type="button" onClick={() => setActive(null)} aria-label={getDictionary(locale).close}>×</button>
+              <button className="detail-close" type="button" onClick={() => setActive(null)} aria-label={clientLabels(locale).close}>×</button>
               <span className="eyebrow">{active.note}</span>
               <div className="detail-main"><div><h3>{active.name}</h3><p>{active.description}</p></div><strong>{price(active.price)}</strong></div>
               <div className="detail-actions">
@@ -289,9 +322,9 @@ export default function SofraHome({ locale = "tr" }: { locale?: string }) {
                 <li key={d.id}>
                   <span className="r-name">{d.name}</span>
                   <span className="r-qty">
-                    <button type="button" onClick={() => changeQty(d.id, -1)} aria-label={getDictionary(locale).aria.decreaseQuantity}>−</button>
+                    <button type="button" onClick={() => changeQty(d.id, -1)} aria-label={clientLabels(locale).aria.decreaseQuantity}>−</button>
                     <b>{table[d.id]}</b>
-                    <button type="button" onClick={() => changeQty(d.id, 1)} aria-label={getDictionary(locale).aria.increaseQuantity}>+</button>
+                    <button type="button" onClick={() => changeQty(d.id, 1)} aria-label={clientLabels(locale).aria.increaseQuantity}>+</button>
                   </span>
                   <span className="r-price">{price(d.price * table[d.id])}</span>
                 </li>
@@ -307,7 +340,7 @@ export default function SofraHome({ locale = "tr" }: { locale?: string }) {
         </div>
       </section>
 
-      <section className="info-strip" aria-label={getDictionary(locale).aria.info}>
+      <section className="info-strip" aria-label={clientLabels(locale).aria.info}>
         <div className="info-card"><span className="info-num">01</span><h3>{st.infoCard1Title}</h3><p>{st.infoCard1Desc}</p></div>
         <div className="info-card"><span className="info-num">02</span><h3>{st.infoCard2Title}</h3><p>{st.infoCard2Desc}</p></div>
         <div className="info-card"><span className="info-num">03</span><h3>{st.infoCard3Title}</h3><p>{st.infoCard3Desc}</p></div>

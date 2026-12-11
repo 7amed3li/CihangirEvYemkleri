@@ -5,7 +5,7 @@ import { SUPPORTED_LOCALES } from "@/i18n/translations";
 import RootDocument from "@/components/RootDocument";
 import { SITE_URL, SITE_NAME, isRtlLocale, isSupportedLocale } from "@/lib/seo";
 
-import CartDrawer from "@/components/CartDrawer";
+import LazyCartDrawer from "@/components/LazyCartDrawer";
 
 // Unknown first segments (e.g. /xx) are not valid locales → 404.
 export const dynamicParams = false;
@@ -61,7 +61,7 @@ export default async function LocaleLayout({
         }}
       >
         {children}
-        <CartDrawer />
+        <LazyCartDrawer />
       </div>
     </RootDocument>
   );

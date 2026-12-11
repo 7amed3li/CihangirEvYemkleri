@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useAppContext } from "@/context/AppContext";
-import { getDictionary } from "@/i18n/translations";
+import { clientLabels } from "@/i18n/clientLabels";
 import { useMounted } from "@/hooks/useMounted";
 import {
   X,
@@ -184,7 +184,7 @@ export default function CartDrawer() {
                       {cartTitle}
                     </h2>
                     <span
-                      className="text-[11px] text-[#76816E] font-medium"
+                      className="text-[11px] text-[#5F6B55] font-medium"
                       style={{ fontFamily: "var(--font-inter)" }}
                     >
                       {cartCount} {lang === "ar" ? "أصناف محددة" : lang === "en" ? "items in basket" : "ürün"}
@@ -194,7 +194,7 @@ export default function CartDrawer() {
 
                 <button
                   onClick={() => setIsCartOpen(false)}
-                  aria-label={getDictionary(lang).aria.closeCart}
+                  aria-label={clientLabels(lang).aria.closeCart}
                   className="w-8 h-8 rounded-lg bg-[#F6F1E7] hover:bg-[#C64C32] hover:text-white text-[#253D2C] flex items-center justify-center transition-colors"
                 >
                   <X size={18} weight="bold" />
@@ -212,7 +212,7 @@ export default function CartDrawer() {
               {/* Drawer Body: Items List */}
               <div className="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar">
                 {cart.length === 0 ? (
-                  <div className="h-full flex flex-col items-center justify-center text-center p-6 text-[#76816E]">
+                  <div className="h-full flex flex-col items-center justify-center text-center p-6 text-[#5F6B55]">
                     <div className="w-16 h-16 rounded-full bg-[#F6F1E7] flex items-center justify-center text-[#596752] mb-3">
                       <CookingPot size={32} />
                     </div>
@@ -222,7 +222,7 @@ export default function CartDrawer() {
                     >
                       {emptyText}
                     </p>
-                    <p className="text-xs text-[#76816E] max-w-xs">{emptySub}</p>
+                    <p className="text-xs text-[#5F6B55] max-w-xs">{emptySub}</p>
                   </div>
                 ) : (
                   cart.map((item) => {
@@ -275,7 +275,7 @@ export default function CartDrawer() {
                         <div className="flex items-center bg-[#F6F1E7] rounded-lg border border-[#253D2C]/17 px-1 py-0.5 gap-1 shrink-0">
                           <button
                             onClick={() => removeFromCart(item.id)}
-                            aria-label={getDictionary(lang).aria.decreaseQuantity}
+                            aria-label={clientLabels(lang).aria.decreaseQuantity}
                             className="w-6 h-6 flex items-center justify-center rounded text-[#253D2C] hover:text-[#C64C32] transition-colors"
                           >
                             <Minus size={12} weight="bold" />
@@ -292,7 +292,7 @@ export default function CartDrawer() {
                                 image: item.image,
                               })
                             }
-                            aria-label={getDictionary(lang).aria.increaseQuantity}
+                            aria-label={clientLabels(lang).aria.increaseQuantity}
                             className="w-6 h-6 flex items-center justify-center rounded text-[#253D2C] hover:text-[#354D37] transition-colors"
                           >
                             <Plus size={12} weight="bold" />
@@ -311,7 +311,7 @@ export default function CartDrawer() {
                   <div className="flex flex-col gap-0.5">
                     <div className="flex items-center justify-between">
                       <span
-                        className="text-sm font-bold text-[#76816E]"
+                        className="text-sm font-bold text-[#5F6B55]"
                         style={{ fontFamily: "var(--font-cairo)" }}
                       >
                         {lang === "ar" ? "المجموع بالليرة التركية:" : lang === "en" ? "Total in TRY:" : "Toplam Tutar (TRY):"}
@@ -343,7 +343,7 @@ export default function CartDrawer() {
                     )}
                   </div>
 
-                  <p className="text-[11px] text-[#76816E] leading-tight text-center">
+                  <p className="text-[11px] text-[#5F6B55] leading-tight text-center">
                     {lang === "ar"
                       ? "يتم الدفع بالليرة التركية نقداً أو بالبطاقة عند الطاولة أو عند الاستلام سفري (Gel-Al)."
                       : lang === "en"

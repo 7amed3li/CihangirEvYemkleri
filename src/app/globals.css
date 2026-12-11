@@ -11,7 +11,7 @@
   --gold: #C64C32;           /* Ottoman Hearth Gold */
   --secondary: #354D37;      /* Fresh Parsley & Herb Green */
   --text: #253D2C;           /* Deep Roasted Espresso Text */
-  --text-secondary: #76816E; /* Warm Roasted Taupe */
+  --text-secondary: #5F6B55; /* Warm Roasted Taupe */
   --error: #C64C32;          /* Rich Crimson Red */
   
   /* Legacy mapping aliases */
@@ -21,7 +21,7 @@
   --teal-dim: #A83F29;
   --copper: #C64C32;
   --cream: #253D2C;
-  --cream-dim: #76816E;
+  --cream-dim: #5F6B55;
   --brick: #C64C32;
   --ink-text: #FFFAF0;
 

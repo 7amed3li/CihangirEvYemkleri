@@ -3,14 +3,15 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
-import { getDictionary } from "@/i18n/translations";
+import { clientLabels } from "@/i18n/clientLabels";
 import { Plus, Minus, CaretRight } from "@phosphor-icons/react";
 import { CookingPot, StoneOven } from "./BrandIcons";
 import { Coffee, CupSoda, GlassWater } from "lucide-react";
-import DishModal from "./DishModal";
-import { getDishDisplay } from "@/data/dishTranslations";
+import dynamic from "next/dynamic";
+
+const DishModal = dynamic(() => import("./DishModal"), { ssr: false });
+import { getDishDisplay } from "@/lib/dishDisplay";
 
 const HOT_BEVERAGES = new Set(["cay", "turk-kahvesi", "nescafe", "bitki-caylari"]);
 const COLD_BEVERAGES = new Set(["ayran", "cola", "fanta", "meyve-sulari", "soda", "su"]);
@@ -40,11 +41,7 @@ export default function FoodCard({ item }: MenuItemProps) {
     useAppContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [imageError, setImageError] = useState(false);
-  const params = useParams();
-  const activeLang =
-    (typeof params?.locale === "string" ? params.locale : null) ||
-    lang ||
-    "tr";
+  const activeLang = lang || "tr";
 
   const { turkishTitle, localizedName, localizedDesc, formattedDesc } =
     getDishDisplay(item, activeLang);
@@ -107,7 +104,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                     className="font-bold text-base sm:text-lg text-[#253D2C] leading-snug group-hover:text-[#C64C32] transition-colors text-start"
                     style={{ fontFamily: "var(--font-cairo)" }}
                   >
-                    <Link
+                    <Link prefetch={false}
                       href={`/${activeLang}/dish/${item.id}`}
                       onClick={(e) => {
                         if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
@@ -127,7 +124,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                     </span>
                   )}
                   {item.tags?.includes("signature") && (
-                    <span className="px-2 py-0.5 text-[9px] uppercase tracking-wider text-[#E4EADB] bg-[#C64C32] rounded-[3px] font-bold shadow-2xs">
+                    <span className="px-2 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#C64C32] rounded-[3px] font-bold shadow-2xs">
                       {activeLang === "ar" ? "مميز" : "Şef"}
                     </span>
                   )}
@@ -181,7 +178,7 @@ export default function FoodCard({ item }: MenuItemProps) {
             {formattedDesc && (
               <div className="mt-1">
                 <p
-                  className="text-xs text-[#76816E] line-clamp-2 leading-relaxed font-medium text-start"
+                  className="text-xs text-[#5F6B55] line-clamp-2 leading-relaxed font-medium text-start"
                   style={{ fontFamily: isRTL ? "var(--font-cairo)" : "var(--font-inter)" }}
                 >
                   {localizedDesc}
@@ -217,7 +214,7 @@ export default function FoodCard({ item }: MenuItemProps) {
             ) : qty === 0 ? (
               <button
                 onClick={handleAdd}
-                aria-label={getDictionary(activeLang).addToCart}
+                aria-label={clientLabels(activeLang).addToCart}
                 className="w-8 h-8 flex items-center justify-center rounded-md border border-[#253D2C]/40 text-[#596752] hover:bg-[#C64C32] hover:text-white transition-colors cursor-pointer"
               >
                 <Plus size={16} weight="bold" />
@@ -229,7 +226,7 @@ export default function FoodCard({ item }: MenuItemProps) {
               >
                 <button
                   onClick={handleRemove}
-                  aria-label={getDictionary(activeLang).aria.decreaseQuantity}
+                  aria-label={clientLabels(activeLang).aria.decreaseQuantity}
                   className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md text-[#253D2C] hover:text-[#C64C32] transition-colors cursor-pointer"
                 >
                   <Minus size={14} weight="bold" />
@@ -239,7 +236,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                 </span>
                 <button
                   onClick={handleAdd}
-                  aria-label={getDictionary(activeLang).aria.increaseQuantity}
+                  aria-label={clientLabels(activeLang).aria.increaseQuantity}
                   className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md text-[#253D2C] hover:text-[#354D37] transition-colors cursor-pointer"
                 >
                   <Plus size={14} weight="bold" />
@@ -322,12 +319,12 @@ export default function FoodCard({ item }: MenuItemProps) {
               </span>
             )}
             {item.tags?.includes("signature") && (
-              <span className="px-2 py-0.5 text-[9px] uppercase tracking-wider text-[#E4EADB] bg-[#C64C32] rounded-[3px] font-bold shadow-2xs">
+              <span className="px-2 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#C64C32] rounded-[3px] font-bold shadow-2xs">
                 {activeLang === "ar" ? "مميز" : "Şef"}
               </span>
             )}
             {item.tags?.includes("spicy") && (
-              <span className="px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-[#E4EADB] bg-[#C64C32] rounded-[3px] font-bold shadow-2xs">
+              <span className="px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#C64C32] rounded-[3px] font-bold shadow-2xs">
                 Acılı
               </span>
             )}
@@ -354,7 +351,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                 className="font-bold text-sm sm:text-base text-[#253D2C] leading-snug group-hover:text-[#C64C32] transition-colors text-start"
                 style={{ fontFamily: "var(--font-cairo)" }}
               >
-                <Link
+                <Link prefetch={false}
                   href={`/${activeLang}/dish/${item.id}`}
                   onClick={(e) => {
                     if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
@@ -380,7 +377,7 @@ export default function FoodCard({ item }: MenuItemProps) {
             {formattedDesc && (
               <div className="mt-1">
                 <p
-                  className="text-xs text-[#76816E] line-clamp-2 leading-relaxed font-medium text-start"
+                  className="text-xs text-[#5F6B55] line-clamp-2 leading-relaxed font-medium text-start"
                   style={{ fontFamily: isRTL ? "var(--font-cairo)" : "var(--font-inter)" }}
                 >
                   {activeLang !== "tr" ? (
@@ -392,7 +389,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                     localizedDesc
                   )}
                 </p>
-                <Link
+                <Link prefetch={false}
                   href={`/${activeLang}/dish/${item.id}`}
                   onClick={(e) => {
                     if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
@@ -432,7 +429,7 @@ export default function FoodCard({ item }: MenuItemProps) {
             ) : qty === 0 ? (
               <button
                 onClick={handleAdd}
-                aria-label={getDictionary(activeLang).addToCart}
+                aria-label={clientLabels(activeLang).addToCart}
                 className="w-8 h-8 flex items-center justify-center rounded-md border border-[#253D2C]/40 text-[#596752] hover:bg-[#C64C32] hover:text-white transition-colors"
               >
                 <Plus size={16} weight="bold" />
@@ -444,7 +441,7 @@ export default function FoodCard({ item }: MenuItemProps) {
               >
                 <button
                   onClick={handleRemove}
-                  aria-label={getDictionary(activeLang).aria.decreaseQuantity}
+                  aria-label={clientLabels(activeLang).aria.decreaseQuantity}
                   className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md text-[#253D2C] hover:text-[#C64C32] transition-colors"
                 >
                   <Minus size={14} weight="bold" />
@@ -454,7 +451,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                 </span>
                 <button
                   onClick={handleAdd}
-                  aria-label={getDictionary(activeLang).aria.increaseQuantity}
+                  aria-label={clientLabels(activeLang).aria.increaseQuantity}
                   className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md text-[#253D2C] hover:text-[#354D37] transition-colors"
                 >
                   <Plus size={14} weight="bold" />

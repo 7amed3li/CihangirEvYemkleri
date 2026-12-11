@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useCurrency, CurrencyCode } from "@/context/CurrencyContext";
 import FlagIcon from "./FlagIcon";
 import { useAppContext } from "@/context/AppContext";
-import { getDictionary } from "@/i18n/translations";
+import { clientLabels } from "@/i18n/clientLabels";
 
 const CURRENCIES: {
   code: CurrencyCode;
@@ -44,14 +44,14 @@ export default function CurrencySwitcher() {
     <div className="relative inline-block" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={`${getDictionary(lang).aria.currency}: ${currency}`}
+        aria-label={`${clientLabels(lang).aria.currency}: ${currency}`}
         className="flex items-center gap-1.5 h-9 px-2 sm:px-2.5 rounded-lg border border-[#253D2C]/24 bg-[#FFFAF0] hover:bg-[#F6F1E7] text-[#253D2C] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
       >
         <FlagIcon country={currentObj.country} size={17} />
         <span className="font-bold text-[#596752]">{currentObj.symbol}</span>
         <span className="hidden sm:inline font-semibold text-[#253D2C] text-xs">{currentObj.code}</span>
         <span
-          className={`text-[8px] text-[#76816E] transition-transform duration-200 ${
+          className={`text-[8px] text-[#5F6B55] transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}
         >
@@ -63,7 +63,7 @@ export default function CurrencySwitcher() {
         <div className="absolute top-[calc(100%+6px)] end-0 w-44 bg-[#FFFAF0] border border-[#253D2C]/20 rounded-xl shadow-xl z-50 p-1.5 backdrop-blur-md">
           <div className="px-2 py-1 text-[10px] font-bold text-[#C64C32] uppercase tracking-wider border-b border-[#253D2C]/12 mb-1 flex items-center justify-between">
             <span>Döviz / Currency</span>
-            <span className="text-[9px] font-normal text-[#76816E]">Tahmini / Est.</span>
+            <span className="text-[9px] font-normal text-[#5F6B55]">Tahmini / Est.</span>
           </div>
 
           <div className="flex flex-col gap-0.5">
@@ -87,7 +87,7 @@ export default function CurrencySwitcher() {
                     <span>{c.code}</span>
                     <span
                       className={`text-[11px] ${
-                        isSelected ? "text-[#F6F1E7]" : "text-[#76816E]"
+                        isSelected ? "text-[#F6F1E7]" : "text-[#5F6B55]"
                       }`}
                     >
                       ({c.symbol})
@@ -99,7 +99,7 @@ export default function CurrencySwitcher() {
             })}
           </div>
 
-          <div className="mt-1 pt-1.5 border-t border-[#253D2C]/10 px-1 text-[9px] text-[#76816E] leading-tight text-center">
+          <div className="mt-1 pt-1.5 border-t border-[#253D2C]/10 px-1 text-[9px] text-[#5F6B55] leading-tight text-center">
             <span>Kurlar tahmini göstergedir. Yasal hesap ve ödeme masada <strong>Türk Lirası (₺)</strong> iledir.</span>
           </div>
         </div>

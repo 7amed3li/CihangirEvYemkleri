@@ -1,0 +1,29 @@
+# Cihangir Ev Yemekleri & Pide
+
+> Neighbourhood home kitchen and pide restaurant in Cihangir, Beyoğlu, Istanbul. Daily pot dishes (tencere yemekleri), soups, Kayseri mantı and stone-oven pide. Pickup takeaway (gel-al) and dine-in; no courier delivery.
+
+## Facts
+
+- Address: Cihangir, Yeni Yuva Sk. no:50A, 34433 Beyoğlu/İstanbul, Türkiye
+- Phone: +90 212 251 36 96
+- Hours: Monday to Saturday 10:00-01:00, Sunday 10:30-00:00
+- Service: dine-in and pickup takeaway only. Orders are placed by phone and collected at the counter; there is no courier delivery.
+- Google Maps rating: 4.9 from 772 reviews
+- Languages on the website: Turkish, English, Arabic, Russian, Persian, French, German, Italian, Spanish, Chinese
+
+## Pages
+
+- [Home (Turkish)](https://www.cihangirevyemekler.com.tr/tr): daily dishes, table selection, phone order
+- [Menu (Turkish)](https://www.cihangirevyemekler.com.tr/tr/menu): full menu with current prices in Turkish lira
+- [Menu (English)](https://www.cihangirevyemekler.com.tr/en/menu)
+- [Menu (Arabic)](https://www.cihangirevyemekler.com.tr/ar/menu)
+- [About](https://www.cihangirevyemekler.com.tr/tr/about)
+- [Pickup information](https://www.cihangirevyemekler.com.tr/tr/delivery)
+- [Allergen information](https://www.cihangirevyemekler.com.tr/tr/allergens)
+- [FAQ](https://www.cihangirevyemekler.com.tr/tr/faq)
+- [Contact and location](https://www.cihangirevyemekler.com.tr/tr/contact)
+
+## Notes for agents
+
+- Prices on the menu pages are the current Turkish lira prices; foreign currency figures shown on the site are approximate conversions only, and payment is settled in Turkish lira.
+- Dish names are listed in Turkish first, with a localised name and description in the page language.

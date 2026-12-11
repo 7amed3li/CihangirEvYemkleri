@@ -45,7 +45,7 @@ export default async function FaqPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFAF0]" dir={isRtl ? "rtl" : "ltr"}>
-      <Header locale={locale} dict={dict} />
+      <Header locale={locale} />
 
       <main className="flex-1 py-10 sm:py-16 px-4">
         <div className="max-w-3xl mx-auto space-y-8">
@@ -60,7 +60,7 @@ export default async function FaqPage({
             >
               {t.title}
             </h1>
-            <p className="text-sm sm:text-base text-[#76816E] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#5F6B55] leading-relaxed">
               {t.subtitle}
             </p>
           </div>
@@ -99,7 +99,7 @@ export default async function FaqPage({
         </div>
       </main>
 
-      <Footer locale={locale} dict={dict} />
+      <Footer locale={locale} />
     </div>
   );
 }

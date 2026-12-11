@@ -21,13 +21,13 @@ export default function NotFound() {
           Sayfa Bulunamadı
         </h1>
 
-        <p className="text-xs sm:text-sm text-[#76816E] leading-relaxed mb-8">
+        <p className="text-xs sm:text-sm text-[#5F6B55] leading-relaxed mb-8">
           Aradığınız yemek veya sayfa taşınmış veya artık mevcut olmayabilir.
           Lezzetli menümüzü keşfetmeye devam edebilirsiniz.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 w-full">
-          <Link
+          <Link prefetch={false}
             href="/tr"
             className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#FFFAF0] border border-[#253D2C]/30 text-[#253D2C] hover:bg-[#F6F1E7] font-bold text-xs sm:text-sm transition-all"
           >
@@ -35,7 +35,7 @@ export default function NotFound() {
             <span>Ana Sayfa</span>
           </Link>
 
-          <Link
+          <Link prefetch={false}
             href="/tr/menu"
             className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#354D37] hover:bg-[#293F30] text-white font-bold text-xs sm:text-sm transition-all shadow-md"
           >

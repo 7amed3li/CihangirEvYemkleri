@@ -1,24 +1,29 @@
 "use client";
 
 import React from "react";
-import * as Flags from "country-flag-icons/react/3x2";
+import {
+  TR, GB, SA, RU, IR, FR, DE, IT, ES, CN, US, EU,
+} from "country-flag-icons/react/3x2";
 
 /**
- * Renders a proper SVG country flag from the `country-flag-icons` library.
- * Pass an ISO 3166-1 alpha-2 country code (e.g. "TR", "SA", "GB").
+ * Renders an SVG country flag for the codes this site actually uses
+ * (ten locales plus the currency switcher). Named imports keep the
+ * other ~250 flags out of the browser bundle.
  */
+const FLAGS: Record<string, React.ComponentType<{ width: number; height: number; className?: string }>> = {
+  TR, GB, SA, RU, IR, FR, DE, IT, ES, CN, US, EU,
+};
+
 interface FlagIconProps {
-  country: string; // ISO 3166-1 alpha-2 code (uppercase or lowercase)
+  country: string;
   size?: number;
   className?: string;
 }
 
 export default function FlagIcon({ country, size = 18, className = "" }: FlagIconProps) {
-  const code = country.toUpperCase() as keyof typeof Flags;
-  const FlagComponent = Flags[code] as React.ComponentType<{ width: number; height: number; className?: string }> | undefined;
+  const FlagComponent = FLAGS[country.toUpperCase()];
 
   if (!FlagComponent) {
-    // Fallback: globe using a simple SVG
     return (
       <svg
         width={size}
@@ -28,6 +33,7 @@ export default function FlagIcon({ country, size = 18, className = "" }: FlagIco
         stroke="#D5CFBC"
         strokeWidth="1.5"
         className={`shrink-0 ${className}`}
+        aria-hidden="true"
       >
         <circle cx="12" cy="12" r="10" />
         <path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10A15 15 0 0 1 8 12 15 15 0 0 1 12 2z" />
@@ -44,6 +50,7 @@ export default function FlagIcon({ country, size = 18, className = "" }: FlagIco
         borderRadius: "3px",
         boxShadow: "0 0 0 1px rgba(0,0,0,0.1)",
       }}
+      aria-hidden="true"
     >
       <FlagComponent width={size * 1.4} height={size} className="w-full h-full object-cover" />
     </span>

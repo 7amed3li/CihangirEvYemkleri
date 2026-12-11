@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     // Required because the app now has multiple root layouts ([locale] and admin)
     // so each can server-render its own <html lang>.
     globalNotFound: true,
+    inlineCss: true,
   },
   async redirects() {
     return [

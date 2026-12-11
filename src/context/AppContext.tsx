@@ -8,9 +8,7 @@ import React, {
   useCallback,
   useRef,
 } from "react";
-import { useParams, usePathname } from "next/navigation";
-import { DEFAULT_FALLBACK_RATES } from "@/app/api/rates/route";
-import { DISH_TRANSLATIONS } from "@/data/dishTranslations";
+import { DEFAULT_FALLBACK_RATES } from "@/lib/rates";
 
 export type CurrencyCode = "TRY" | "USD" | "EUR" | "GBP" | "RUB" | "SAR";
 
@@ -59,21 +57,13 @@ export function AppProvider({
   children: React.ReactNode;
   initialLocale?: string;
 }) {
-  const params = useParams();
-  const pathname = usePathname();
-  const routeLocale =
-    (typeof params?.locale === "string" ? params.locale : null) ||
-    (pathname ? pathname.split("/").filter(Boolean)[0] : null) ||
-    initialLocale ||
-    "tr";
-
-  const [lang, setLang] = useState(routeLocale);
+  const [lang, setLang] = useState(initialLocale || "tr");
 
   useEffect(() => {
-    if (routeLocale && routeLocale !== lang) {
-      setLang(routeLocale);
+    if (initialLocale && initialLocale !== lang) {
+      setLang(initialLocale);
     }
-  }, [routeLocale, lang]);
+  }, [initialLocale, lang]);
 
   const [currency, setCurrency] = useState<CurrencyCode>("TRY");
   const [rates, setRates] = useState<Record<CurrencyCode, RateInfo>>(
@@ -110,16 +100,28 @@ export function AppProvider({
         if (Array.isArray(parsed)) {
           const sanitized = parsed.map((i: any) => ({
             ...i,
-            name: DISH_TRANSLATIONS[i.id]?.name?.tr || i.name || i.id,
+            name: i.name || i.id,
           }));
           setCart(sanitized);
         }
       }
     } catch (_) {}
 
-    fetchRates();
-    const interval = setInterval(fetchRates, REFRESH_INTERVAL_MS);
-    return () => clearInterval(interval);
+    // Exchange rates only matter once a non-TRY currency is in use.
+    // Fetching them on every first paint costs a request and main
+    // thread time for the overwhelmingly common TRY visitor, so the
+    // first fetch waits for a saved non-TRY choice or a manual switch.
+    let interval: ReturnType<typeof setInterval> | undefined;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_CURRENCY);
+      if (saved && saved !== "TRY") {
+        fetchRates();
+        interval = setInterval(fetchRates, REFRESH_INTERVAL_MS);
+      }
+    } catch (_) {}
+    return () => {
+      if (interval) clearInterval(interval);
+    };
   }, [fetchRates]);
 
   useEffect(() => {
@@ -130,6 +132,9 @@ export function AppProvider({
 
   const changeCurrency = (c: CurrencyCode) => {
     setCurrency(c);
+    if (c !== "TRY" && ratesSource === "fallback") {
+      fetchRates();
+    }
     try {
       localStorage.setItem(STORAGE_KEY_CURRENCY, c);
     } catch (_) {}
@@ -156,11 +161,9 @@ export function AppProvider({
   const addToCart = useCallback(
     (item: { id: string; name?: string; price: number; image?: string }) => {
       if (item.price == null) return;
-      // Rule: Name in the cart must ALWAYS be in Turkish
-      const turkishName =
-        DISH_TRANSLATIONS[item.id]?.name?.tr ||
-        item.name ||
-        item.id;
+      // Rule: Name in the cart must ALWAYS be in Turkish.
+      // Callers pass the Turkish title as item.name.
+      const turkishName = item.name || item.id;
 
       setCart((prev) => {
         const existing = prev.find((i) => i.id === item.id);

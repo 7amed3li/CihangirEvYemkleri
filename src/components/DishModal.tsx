@@ -4,13 +4,12 @@ import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useAppContext } from "@/context/AppContext";
-import { getDictionary } from "@/i18n/translations";
+import { clientLabels } from "@/i18n/clientLabels";
 import { useMounted } from "@/hooks/useMounted";
-import { useParams } from "next/navigation";
 import { X, MagnifyingGlassPlus, Plus, Minus, ShareNetwork, Check } from "@phosphor-icons/react";
 import { Wheat, Coffee, CupSoda, GlassWater } from "lucide-react";
 import { CookingPot, StoneOven } from "./BrandIcons";
-import { getDishDisplay } from "@/data/dishTranslations";
+import { getDishDisplay } from "@/lib/dishDisplay";
 
 const HOT_BEVERAGES = new Set(["cay", "turk-kahvesi", "nescafe", "bitki-caylari"]);
 const COLD_BEVERAGES = new Set(["ayran", "cola", "fanta", "meyve-sulari", "soda", "su"]);
@@ -52,11 +51,7 @@ export default function DishModal({
   const isMounted = useMounted();
   const [isFullscreenImage, setIsFullscreenImage] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
-  const params = useParams();
-  const activeLang =
-    (typeof params?.locale === "string" ? params.locale : null) ||
-    lang ||
-    "tr";
+  const activeLang = lang || "tr";
 
   const { turkishTitle, localizedName, localizedDesc, formattedDesc } =
     getDishDisplay(item, activeLang);
@@ -140,7 +135,7 @@ export default function DishModal({
             <div className="absolute top-4 end-4 z-50 flex items-center gap-2">
               <button
                 onClick={handleCopyLink}
-                aria-label={getDictionary(activeLang).aria.copyLink}
+                aria-label={clientLabels(activeLang).aria.copyLink}
                 className="w-9 h-9 flex items-center justify-center rounded-md bg-[#F6F1E7] text-[#253D2C] hover:text-[#C64C32] transition-colors border border-[#253D2C]/14 shadow-xs"
               >
                 {isCopied ? (
@@ -151,7 +146,7 @@ export default function DishModal({
               </button>
               <button
                 onClick={() => setIsOpen(false)}
-                aria-label={getDictionary(activeLang).aria.closeModal}
+                aria-label={clientLabels(activeLang).aria.closeModal}
                 className="w-9 h-9 flex items-center justify-center rounded-md bg-[#F6F1E7] text-[#253D2C] hover:text-[#C64C32] transition-colors border border-[#253D2C]/14 shadow-xs"
               >
                 <X size={18} weight="bold" />
@@ -170,7 +165,7 @@ export default function DishModal({
                 />
                 <button
                   onClick={() => setIsFullscreenImage(true)}
-                  aria-label={getDictionary(activeLang).aria.viewFullscreen}
+                  aria-label={clientLabels(activeLang).aria.viewFullscreen}
                   className="absolute bottom-4 end-4 z-20 w-9 h-9 flex items-center justify-center rounded-md bg-[#253D2C] text-white hover:bg-[#C64C32] transition-all shadow-md"
                 >
                   <MagnifyingGlassPlus size={16} weight="bold" />
@@ -304,7 +299,7 @@ export default function DishModal({
                       : "Detaylar"}
                   </h4>
                   <p
-                    className="text-[#76816E] leading-relaxed text-sm font-medium"
+                    className="text-[#5F6B55] leading-relaxed text-sm font-medium"
                     style={{ fontFamily: isRTL ? "var(--font-cairo)" : "var(--font-inter)" }}
                   >
                     {activeLang !== "tr" ? (

@@ -1,33 +1,30 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
-import { menuData as staticMenuData, MenuCategory } from "@/data/menuData";
+import type { MenuCategory } from "@/data/menuData";
 import FoodCard from "@/components/FoodCard";
 import FeaturedDishesShowcase from "@/components/FeaturedDishesShowcase";
 import MenuCategoryBar from "@/components/MenuCategoryBar";
 import SmartFilters from "@/components/SmartFilters";
-import DishModal from "@/components/DishModal";
+import dynamic from "next/dynamic";
+
+const DishModal = dynamic(() => import("@/components/DishModal"), { ssr: false });
 import { OttomanStar } from "@/components/BrandIcons";
-import { PublicDailyMenu, PublicOffer } from "@/lib/db/menu-loader";
+import type { PublicDailyMenu, PublicOffer } from "@/lib/db/menu-loader";
 
 interface MenuClientProps {
-  dict?: Record<string, any>;
   categories?: MenuCategory[];
   dailyMenu?: PublicDailyMenu | null;
   offers?: PublicOffer[];
 }
 
 export default function MenuClient({
-  dict,
-  categories = staticMenuData,
+  categories = [],
   dailyMenu = null,
   offers = [],
 }: MenuClientProps) {
   // Use passed categories or fallback
-  const activeCategories = useMemo(
-    () => (categories && categories.length > 0 ? categories : staticMenuData),
-    [categories]
-  );
+  const activeCategories = categories ?? [];
 
   const initialCatId = activeCategories[0]?.id || "ana-yemekler";
   const [activeCategory, setActiveCategory] = useState(initialCatId);
@@ -203,7 +200,6 @@ export default function MenuClient({
             <SmartFilters
               activeFilter={activeFilter}
               setActiveFilter={handleFilterSelect}
-              dict={dict}
               hasDailyMenu={hasDailyMenu}
             />
           </div>
@@ -236,8 +232,8 @@ export default function MenuClient({
                 ))
               ) : (
                 <div className="col-span-full py-20 text-center">
-                  <p className="text-[#76816E] font-medium tracking-wide">
-                    {dict?.noResults || "Bu filtreye uygun yemek bulunamadı."}
+                  <p className="text-[#5F6B55] font-medium tracking-wide">
+                    {"Bu filtreye uygun yemek bulunamadı."}
                   </p>
                 </div>
               )}

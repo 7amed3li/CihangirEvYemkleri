@@ -36,11 +36,11 @@ export default async function ContactPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F1E7]">
-      <Header locale={locale} dict={dict} />
+      <Header locale={locale} />
       <main className="flex-1">
         <ContactClient locale={locale} />
       </main>
-      <Footer locale={locale} dict={dict} />
+      <Footer locale={locale} />
     </div>
   );
 }

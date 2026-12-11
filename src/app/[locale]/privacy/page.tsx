@@ -57,7 +57,7 @@ export default async function PrivacyPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F1E7]" dir={isRtl ? "rtl" : "ltr"}>
-      <Header locale={locale} dict={dict} />
+      <Header locale={locale} />
 
       <main className="flex-1 py-10 sm:py-16 px-4">
         <div className="max-w-3xl mx-auto space-y-6 text-start">
@@ -71,7 +71,7 @@ export default async function PrivacyPage({
             >
               {t.title}
             </h1>
-            <p className="text-xs text-[#76816E]">
+            <p className="text-xs text-[#5F6B55]">
               {RESTAURANT_CONFIG.name} — {RESTAURANT_CONFIG.phone.display}
             </p>
           </div>
@@ -97,7 +97,7 @@ export default async function PrivacyPage({
         </div>
       </main>
 
-      <Footer locale={locale} dict={dict} />
+      <Footer locale={locale} />
     </div>
   );
 }

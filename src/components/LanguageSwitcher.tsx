@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { SUPPORTED_LOCALES, Locale, getDictionary } from "@/i18n/translations";
+import { SUPPORTED_LOCALES, Locale, clientLabels } from "@/i18n/clientLabels";
 import FlagIcon from "./FlagIcon";
 
 export const LOCALE_NAMES: Record<Locale, string> = {
@@ -48,8 +47,6 @@ const LOCALE_FLAG_CODES: Record<Locale, string> = {
 export default function LanguageSwitcher({ currentLocale }: { currentLocale: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
-  const router = useRouter();
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -67,7 +64,7 @@ export default function LanguageSwitcher({ currentLocale }: { currentLocale: str
     setIsOpen(false);
 
     // 1. Build target path preserving all route segments
-    const segments = pathname.split("/").filter(Boolean);
+    const segments = window.location.pathname.split("/").filter(Boolean);
     if (SUPPORTED_LOCALES.includes(segments[0] as Locale)) {
       segments[0] = locale;
     } else {
@@ -78,7 +75,7 @@ export default function LanguageSwitcher({ currentLocale }: { currentLocale: str
     const search = typeof window !== "undefined" ? window.location.search : "";
     const hash = typeof window !== "undefined" ? window.location.hash : "";
 
-    router.push(`/${segments.join("/")}${search}${hash}`);
+    window.location.assign(`/${segments.join("/")}${search}${hash}`);
   };
 
   const activeLocale = (currentLocale as Locale) || "tr";
@@ -90,7 +87,7 @@ export default function LanguageSwitcher({ currentLocale }: { currentLocale: str
     <div className="relative inline-block" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={`${getDictionary(currentLocale).aria.language}: ${currentLabel}`}
+        aria-label={`${currentShort} ${clientLabels(currentLocale).aria.language}: ${currentLabel}`}
         className="flex items-center gap-1.5 h-9 px-2 sm:px-2.5 rounded-lg border border-[#354D37]/35 bg-[#FFFAF0] hover:bg-[#F6F1E7] text-[#253D2C] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
       >
         <FlagIcon country={currentFlagCode} size={16} />
@@ -109,7 +106,7 @@ export default function LanguageSwitcher({ currentLocale }: { currentLocale: str
         <div className="absolute top-[calc(100%+6px)] end-0 w-44 max-h-72 overflow-y-auto bg-[#FFFAF0] border border-[#354D37]/30 rounded-xl shadow-xl z-50 p-1.5">
           <div className="px-2 py-1 text-[10px] font-bold text-[#354D37] uppercase tracking-wider border-b border-[#354D37]/15 mb-1 flex items-center justify-between">
             <span>Diller / Languages</span>
-            <span className="text-[9px] font-normal text-[#76816E]">10 Dil</span>
+            <span className="text-[9px] font-normal text-[#5F6B55]">10 Dil</span>
           </div>
 
           <div className="flex flex-col gap-0.5">

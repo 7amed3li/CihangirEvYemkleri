@@ -2,15 +2,13 @@
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { useParams } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
-import { getDictionary } from "@/i18n/translations";
-import { MenuCategory } from "@/data/menuData";
+import { clientLabels } from "@/i18n/clientLabels";
+import type { MenuCategory } from "@/data/menuData";
 import { CaretLeft, CaretRight, ForkKnife, Coffee } from "@phosphor-icons/react";
 import { CupSoda, Soup, Salad, Wheat, CakeSlice, UtensilsCrossed } from "lucide-react";
 import { CookingPot, StoneOven, OttomanStar } from "./BrandIcons";
-import { CATEGORY_TRANSLATIONS } from "@/data/dishTranslations";
-import { Locale } from "@/i18n/translations";
+import type { Locale } from "@/i18n/clientLabels";
 
 interface MenuCategoryBarProps {
   categories: MenuCategory[];
@@ -24,11 +22,7 @@ export default function MenuCategoryBar({
   setActiveCategory,
 }: MenuCategoryBarProps) {
   const { lang } = useAppContext();
-  const params = useParams();
-  const activeLang =
-    (typeof params?.locale === "string" ? params.locale : null) ||
-    lang ||
-    "tr";
+  const activeLang = lang || "tr";
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -122,7 +116,7 @@ export default function MenuCategoryBar({
         <div className="bg-[#FFFAF0] border-2 border-[#253D2C]/20 rounded-xl p-2.5 sm:p-3.5 shadow-xs relative">
           <div className="px-1 mb-2 flex items-center justify-between">
             <h3
-              className="text-xs sm:text-sm font-bold text-[#76816E] tracking-wide flex items-center gap-1.5"
+              className="text-xs sm:text-sm font-bold text-[#5F6B55] tracking-wide flex items-center gap-1.5"
               style={{ fontFamily: "var(--font-cairo)" }}
             >
               <span className="text-[#596752]">
@@ -140,7 +134,7 @@ export default function MenuCategoryBar({
             {canScrollLeft && (
               <button
                 onClick={() => scroll(-1)}
-                aria-label={getDictionary(activeLang).aria.scrollLeft}
+                aria-label={clientLabels(activeLang).aria.scrollLeft}
                 className="absolute start-0 top-0 bottom-0 z-10 w-7 sm:w-9 flex items-center justify-center bg-gradient-to-r from-[#FFFAF0] via-[#FFFAF0]/90 to-transparent md:hidden"
               >
                 <CaretLeft size={18} weight="bold" className="text-[#253D2C]" />
@@ -151,7 +145,7 @@ export default function MenuCategoryBar({
             {canScrollRight && (
               <button
                 onClick={() => scroll(1)}
-                aria-label={getDictionary(activeLang).aria.scrollRight}
+                aria-label={clientLabels(activeLang).aria.scrollRight}
                 className="absolute end-0 top-0 bottom-0 z-10 w-7 sm:w-9 flex items-center justify-center bg-gradient-to-l from-[#FFFAF0] via-[#FFFAF0]/90 to-transparent md:hidden"
               >
                 <CaretRight size={18} weight="bold" className="text-[#253D2C]" />
@@ -164,11 +158,8 @@ export default function MenuCategoryBar({
             >
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
-              const catTrans = CATEGORY_TRANSLATIONS[cat.id];
               const catName =
-                catTrans?.[activeLang as Locale] ||
-                (cat.category as any)?.[activeLang] ||
-                cat.category.tr;
+                (cat.category as any)?.[activeLang] || cat.category.tr;
 
               return (
                 <button
@@ -207,7 +198,7 @@ export default function MenuCategoryBar({
                     className={`text-[10px] sm:text-[11px] md:text-xs font-bold text-center leading-tight px-0.5 transition-colors line-clamp-2 w-full ${
                       isActive
                         ? "text-[#253D2C]"
-                        : "text-[#76816E] group-hover:text-[#253D2C]"
+                        : "text-[#5F6B55] group-hover:text-[#253D2C]"
                     }`}
                     style={{ fontFamily: "var(--font-cairo)" }}
                   >

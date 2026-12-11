@@ -183,7 +183,7 @@ export default function OrderDemo({ lang }: OrderDemoProps) {
             <small>{locale === "ar" ? "استلام سريع من الكاونتر" : locale === "en" ? "Fast counter pick-up" : "Tezgahtan hızlı teslim"}</small>
           </div>
         </div>
-        <Link href={`/${lang}/menu`} className="cart-bar-action">
+        <Link prefetch={false} href={`/${lang}/menu`} className="cart-bar-action">
           {locale === "ar" ? "المنيو الحي ↗" : locale === "en" ? "Live Menu ↗" : "Canlı Menü ↗"}
         </Link>
       </div>

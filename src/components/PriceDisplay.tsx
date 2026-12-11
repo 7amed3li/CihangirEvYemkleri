@@ -39,7 +39,7 @@ export default function PriceDisplay({
         <span
           style={{
             textDecoration: "line-through",
-            color: "#76816E",
+            color: "#5F6B55",
             fontSize: "0.85em",
           }}
         >

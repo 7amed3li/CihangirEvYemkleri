@@ -42,7 +42,7 @@ export default async function AllergensPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFAF0]" dir={isRtl ? "rtl" : "ltr"}>
-      <Header locale={locale} dict={dict} />
+      <Header locale={locale} />
 
       <main className="flex-1 py-10 sm:py-16 px-4">
         <div className="max-w-4xl mx-auto space-y-8">
@@ -57,7 +57,7 @@ export default async function AllergensPage({
             >
               {t.title}
             </h1>
-            <p className="text-sm sm:text-base text-[#76816E] max-w-2xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base text-[#5F6B55] max-w-2xl mx-auto leading-relaxed">
               {t.subtitle}
             </p>
           </div>
@@ -96,7 +96,7 @@ export default async function AllergensPage({
                   <span className="w-2.5 h-2.5 rounded-full bg-[#C64C32]"></span>
                   <span>{t.glutenTitle}</span>
                 </h3>
-                <p className="text-xs text-[#76816E] leading-relaxed">
+                <p className="text-xs text-[#5F6B55] leading-relaxed">
                   {t.glutenDesc}
                 </p>
               </div>
@@ -106,17 +106,17 @@ export default async function AllergensPage({
                   <span className="w-2.5 h-2.5 rounded-full bg-[#C64C32]"></span>
                   <span>{t.dairyTitle}</span>
                 </h3>
-                <p className="text-xs text-[#76816E] leading-relaxed">
+                <p className="text-xs text-[#5F6B55] leading-relaxed">
                   {t.dairyDesc}
                 </p>
               </div>
 
               <div className="bg-[#FFFFFF] border border-[#C64C32]/15 rounded-xl p-5 shadow-xs">
                 <h3 className="font-bold text-sm sm:text-base text-[#253D2C] mb-1.5 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#76816E]"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#5F6B55]"></span>
                   <span>{t.nutsTitle}</span>
                 </h3>
-                <p className="text-xs text-[#76816E] leading-relaxed">
+                <p className="text-xs text-[#5F6B55] leading-relaxed">
                   {t.nutsDesc}
                 </p>
               </div>
@@ -126,7 +126,7 @@ export default async function AllergensPage({
                   <span className="w-2.5 h-2.5 rounded-full bg-[#354D37]"></span>
                   <span>{t.meatTitle}</span>
                 </h3>
-                <p className="text-xs text-[#76816E] leading-relaxed">
+                <p className="text-xs text-[#5F6B55] leading-relaxed">
                   {t.meatDesc}
                 </p>
               </div>
@@ -135,7 +135,7 @@ export default async function AllergensPage({
         </div>
       </main>
 
-      <Footer locale={locale} dict={dict} />
+      <Footer locale={locale} />
     </div>
   );
 }

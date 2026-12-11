@@ -1,14 +1,12 @@
 "use client";
 
 import React from "react";
-import { useParams } from "next/navigation";
 import { Utensils, Wheat, Crown, Leaf, Flame, CalendarDays, X } from "lucide-react";
 import { useAppContext } from "@/context/AppContext";
 
 interface SmartFiltersProps {
   activeFilter: string | null;
   setActiveFilter: (filter: string | null) => void;
-  dict?: Record<string, any>;
   hasDailyMenu?: boolean;
 }
 
@@ -32,7 +30,7 @@ const FILTER_ITEMS = [
   },
   {
     id: "gluten-free",
-    color: "#A8683B",
+    color: "#96602F",
     icon: Wheat,
     label: {
       tr: "Glütensiz",
@@ -121,15 +119,10 @@ const FILTER_ITEMS = [
 export default function SmartFilters({
   activeFilter,
   setActiveFilter,
-  dict,
   hasDailyMenu = false,
 }: SmartFiltersProps) {
   const { lang } = useAppContext();
-  const params = useParams();
-  const activeLang =
-    (typeof params?.locale === "string" ? params.locale : null) ||
-    lang ||
-    "tr";
+  const activeLang = lang || "tr";
 
   const availableFilters = FILTER_ITEMS.filter(
     (f) => !f.isDaily || (f.isDaily && hasDailyMenu)

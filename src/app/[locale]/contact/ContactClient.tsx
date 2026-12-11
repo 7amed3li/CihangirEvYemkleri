@@ -51,7 +51,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
         >
           {t.title}
         </h1>
-        <p className="text-sm sm:text-base text-[#76816E] max-w-2xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-base text-[#5F6B55] max-w-2xl mx-auto leading-relaxed">
           {t.subtitle}
         </p>
       </div>
@@ -77,7 +77,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
                 >
                   {RESTAURANT_CONFIG.phone.display}
                 </a>
-                <p className="text-xs text-[#76816E] mt-1">
+                <p className="text-xs text-[#5F6B55] mt-1">
                   {t.deliveryNoticeDesc}
                 </p>
               </div>
@@ -118,7 +118,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
           {/* Hours Card */}
           <div className="bg-[#FFFAF0] border border-[#253D2C]/14 rounded-2xl p-5 shadow-xs">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#76816E] text-white flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#5F6B55] text-white flex items-center justify-center shrink-0">
                 <Clock size={22} weight="bold" />
               </div>
               <div>
@@ -128,7 +128,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
                 <p className="text-sm font-black text-[#253D2C]">
                   {RESTAURANT_CONFIG.hours.display}
                 </p>
-                <p className="text-xs text-[#76816E] mt-0.5">
+                <p className="text-xs text-[#5F6B55] mt-0.5">
                   {RESTAURANT_CONFIG.hours.days}
                 </p>
               </div>
@@ -161,7 +161,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
             >
               {t.formTitle}
             </h3>
-            <p className="text-xs text-[#76816E] mb-5 leading-relaxed">
+            <p className="text-xs text-[#5F6B55] mb-5 leading-relaxed">
               {t.formNotice}
             </p>
 

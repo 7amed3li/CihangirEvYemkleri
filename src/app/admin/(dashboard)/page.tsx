@@ -60,7 +60,7 @@ export default async function AdminDashboardPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Link
+          <Link prefetch={false}
             href="/tr/menu"
             target="_blank"
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#EDE3CE] hover:border-[#9C7A3F] text-xs font-medium text-stone-700 hover:text-[#9C7A3F] shadow-xs transition-all"
@@ -138,7 +138,7 @@ export default async function AdminDashboardPage() {
               <span className="text-stone-400 font-medium text-sm">Henüz Ayarlanmadı</span>
             )}
           </div>
-          <Link
+          <Link prefetch={false}
             href="/admin/daily-menu"
             className="mt-2 text-[11px] text-[#9C7A3F] hover:underline font-semibold flex items-center gap-1"
           >
@@ -168,28 +168,28 @@ export default async function AdminDashboardPage() {
           Hızlı Kısayollar
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <Link
+          <Link prefetch={false}
             href="/admin/products"
             className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F7F2E7] hover:bg-[#EDE3CE] border border-[#EDE3CE] text-xs font-semibold text-[#2B2620] transition-colors"
           >
             <Plus size={16} className="text-[#9C7A3F]" />
             <span>Yeni Ürün Ekle</span>
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/admin/daily-menu"
             className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F7F2E7] hover:bg-[#EDE3CE] border border-[#EDE3CE] text-xs font-semibold text-[#2B2620] transition-colors"
           >
             <CalendarCheck size={16} className="text-[#4E5F4C]" />
             <span>Günün Menüsünü Belirle</span>
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/admin/categories"
             className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F7F2E7] hover:bg-[#EDE3CE] border border-[#EDE3CE] text-xs font-semibold text-[#2B2620] transition-colors"
           >
             <Folders size={16} className="text-[#9C7A3F]" />
             <span>Kategorileri Yönet</span>
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/admin/offers"
             className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F7F2E7] hover:bg-[#EDE3CE] border border-[#EDE3CE] text-xs font-semibold text-[#2B2620] transition-colors"
           >
@@ -205,7 +205,7 @@ export default async function AdminDashboardPage() {
           <h2 className="text-sm font-bold text-[#2B2620]">
             Son Yönetim Aktiviteleri (Audit Log)
           </h2>
-          <Link
+          <Link prefetch={false}
             href="/admin/settings"
             className="text-xs text-[#9C7A3F] hover:underline font-medium"
           >

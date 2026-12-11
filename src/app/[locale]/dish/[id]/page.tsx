@@ -128,11 +128,11 @@ export default async function DishPage({
         }}
       />
       {/* Sticky Header with active language & currency support */}
-      <Header locale={locale} dict={dict} />
+      <Header locale={locale} />
 
       <main className="flex-1 py-8 px-4 sm:px-6 max-w-4xl mx-auto w-full">
         {/* Back Button linking directly to the dish anchor on the menu */}
-        <Link
+        <Link prefetch={false}
           href={`/${locale}/menu#${item.id}`}
           className="inline-flex items-center gap-2 text-[#596752] hover:text-[#253D2C] font-bold text-sm mb-6 transition-colors group cursor-pointer"
         >
@@ -176,7 +176,7 @@ export default async function DishPage({
                     <CookingPot size={42} className="text-[#596752]" />
                   )}
                 </div>
-                <span className="text-sm font-bold text-[#76816E]">{turkishTitle}</span>
+                <span className="text-sm font-bold text-[#5F6B55]">{turkishTitle}</span>
               </div>
             )}
           </div>
@@ -194,7 +194,7 @@ export default async function DishPage({
         </div>
       </main>
 
-      <Footer locale={locale} dict={dict} />
+      <Footer locale={locale} />
     </div>
   );
 }

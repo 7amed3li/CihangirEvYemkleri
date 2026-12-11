@@ -42,7 +42,7 @@ export default async function DeliveryPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFAF0]" dir={isRtl ? "rtl" : "ltr"}>
-      <Header locale={locale} dict={dict} />
+      <Header locale={locale} />
 
       <main className="flex-1 py-10 sm:py-16 px-4">
         <div className="max-w-4xl mx-auto space-y-8">
@@ -57,7 +57,7 @@ export default async function DeliveryPage({
             >
               {t.title}
             </h1>
-            <p className="text-sm sm:text-base text-[#76816E] max-w-2xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base text-[#5F6B55] max-w-2xl mx-auto leading-relaxed">
               {t.subtitle}
             </p>
           </div>
@@ -99,7 +99,7 @@ export default async function DeliveryPage({
                     {t.option1Title}
                   </h3>
                 </div>
-                <p className="text-xs sm:text-sm text-[#76816E] leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-[#5F6B55] leading-relaxed mb-4">
                   {t.option1Desc}
                 </p>
               </div>
@@ -121,21 +121,21 @@ export default async function DeliveryPage({
                     {t.option2Title}
                   </h3>
                 </div>
-                <p className="text-xs sm:text-sm text-[#76816E] leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-[#5F6B55] leading-relaxed mb-4">
                   {t.option2Desc}
                 </p>
               </div>
 
               <div className="pt-4 border-t border-[#253D2C]/12 text-xs text-[#596752]">
                 <p className="font-semibold text-[#253D2C] mb-1">{t.option2Notice}</p>
-                <p className="text-[#76816E]">{RESTAURANT_CONFIG.delivery.serviceAreas.join(", ")}</p>
+                <p className="text-[#5F6B55]">{RESTAURANT_CONFIG.delivery.serviceAreas.join(", ")}</p>
               </div>
             </div>
           </div>
         </div>
       </main>
 
-      <Footer locale={locale} dict={dict} />
+      <Footer locale={locale} />
     </div>
   );
 }

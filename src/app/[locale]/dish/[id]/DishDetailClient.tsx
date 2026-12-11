@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useAppContext } from "@/context/AppContext";
-import { getDictionary } from "@/i18n/translations";
+import { clientLabels } from "@/i18n/clientLabels";
 import { Plus, Minus, ShareNetwork, Check } from "@phosphor-icons/react";
 import { Wheat } from "lucide-react";
 
@@ -107,7 +107,7 @@ export default function DishDetailClient({
               {turkishTitle}
             </h1>
             {locale !== "tr" && localizedName && (
-              <p className="text-sm sm:text-base font-semibold text-[#76816E] mt-0.5">
+              <p className="text-sm sm:text-base font-semibold text-[#5F6B55] mt-0.5">
                 {localizedName}
               </p>
             )}
@@ -115,7 +115,7 @@ export default function DishDetailClient({
 
           <button
             onClick={handleCopyLink}
-            aria-label={getDictionary(locale).aria.share}
+            aria-label={clientLabels(locale).aria.share}
             className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F6F1E7] hover:bg-[#C64C32] hover:text-white text-[#253D2C] text-xs font-bold transition-all border border-[#253D2C]/14 cursor-pointer shadow-2xs"
           >
             {isCopied ? (
@@ -135,7 +135,7 @@ export default function DishDetailClient({
         {/* Live Converted Price & Tags */}
         <div className="flex items-center gap-3 my-4">
           <div
-            className="px-3.5 py-1.5 bg-[#C64C32] text-[#E4EADB] font-extrabold text-lg sm:text-xl rounded-lg shadow-xs"
+            className="px-3.5 py-1.5 bg-[#C64C32] text-white font-extrabold text-lg sm:text-xl rounded-lg shadow-xs"
             style={{ fontFamily: "var(--font-inter)" }}
           >
             {displayPrice != null ? (

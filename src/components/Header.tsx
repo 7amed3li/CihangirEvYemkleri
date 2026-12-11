@@ -7,13 +7,13 @@ import CurrencySwitcher from "./CurrencySwitcher";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { MenuIcon, HomeIcon, BookOpenIcon, PhoneIcon } from "./BrandIcons";
 import { Info, Truck, Wheat, HelpCircle, MapPin } from "lucide-react";
+import { clientLabels } from "@/i18n/clientLabels";
 
 interface HeaderProps {
   locale: string;
-  dict: Record<string, any>;
 }
 
-export default function Header({ locale, dict }: HeaderProps) {
+export default function Header({ locale }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -31,7 +31,7 @@ export default function Header({ locale, dict }: HeaderProps) {
     <header className="sticky top-0 z-40 w-full bg-[#FFFAF0] border-b border-[#C64C32]/20 shadow-xs">
       <div className="max-w-6xl mx-auto px-2.5 sm:px-4 md:px-6 h-16 flex items-center justify-between gap-2">
         {/* Brand Logo & Name */}
-        <Link
+        <Link prefetch={false}
           href={`/${locale}`}
           className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink group select-none"
         >
@@ -72,7 +72,7 @@ export default function Header({ locale, dict }: HeaderProps) {
                   ? "border-[#C64C32] bg-[#C64C32]/10 text-[#C64C32]"
                   : "border-[#C64C32]/25 bg-[#FFFFFF] hover:bg-[#FFFAF0]"
               }`}
-              aria-label={dict.aria.navigationMenu}
+              aria-label={clientLabels(locale).aria.navigationMenu}
             >
               <MenuIcon size={19} />
             </button>
@@ -194,7 +194,7 @@ export default function Header({ locale, dict }: HeaderProps) {
                       }[locale] || "İletişim & Konum",
                     },
                   ].map((item, index) => (
-                    <Link
+                    <Link prefetch={false}
                       key={index}
                       href={item.href}
                       onClick={() => setIsMenuOpen(false)}

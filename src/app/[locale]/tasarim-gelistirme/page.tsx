@@ -65,11 +65,11 @@ export default async function TasarimGelistirmePage({
           }),
         }}
       />
-      <Header locale={locale} dict={dict} />
+      <Header locale={locale} />
       <main id="main-content">
         <DeveloperProfile content={content} isRTL={isRTL} lang={locale} />
       </main>
-      <Footer locale={locale} dict={dict} />
+      <Footer locale={locale} />
     </>
   );
 }

@@ -77,7 +77,7 @@ export default function DeveloperProfile({
                 <span>{hero.ctaExplore}</span>
                 <ArrowDown size={14} />
               </a>
-              <Link className="button button--quiet" href={menuUrl}>
+              <Link prefetch={false} className="button button--quiet" href={menuUrl}>
                 <span>{hero.ctaMenu}</span>
                 <ArrowUpRight size={14} />
               </Link>
@@ -197,7 +197,7 @@ export default function DeveloperProfile({
           <div className="story-copy">
             <p className="lead-copy">{story.lead}</p>
             <p>{story.p}</p>
-            <Link className="text-link" href={aboutUrl}>
+            <Link prefetch={false} className="text-link" href={aboutUrl}>
               <span>{story.linkText}</span>
               <ArrowUpRight size={14} className="inline-block ml-1" />
             </Link>
@@ -292,7 +292,7 @@ export default function DeveloperProfile({
               </div>
             ))}
 
-            <Link className="live-menu-card" href={menuUrl}>
+            <Link prefetch={false} className="live-menu-card" href={menuUrl}>
               <div>
                 <span>{experience.liveMenuTag}</span>
                 <b>{experience.liveMenuTitle}</b>

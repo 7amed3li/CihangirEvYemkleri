@@ -165,7 +165,7 @@ export default function LanguageDemo({ initialLang = "tr" }: { initialLang?: str
         </div>
 
         <div className="case-preview-footer">
-          <Link href={`/${activeLang}/menu`} className="case-preview-cta">
+          <Link prefetch={false} href={`/${activeLang}/menu`} className="case-preview-cta">
             <span>{copy.action}</span>
             {isRTL ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}
           </Link>

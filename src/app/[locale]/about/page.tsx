@@ -43,7 +43,7 @@ export default async function AboutPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFAF0]" dir={isRtl ? "rtl" : "ltr"}>
-      <Header locale={locale} dict={dict} />
+      <Header locale={locale} />
 
       <main className="flex-1 py-10 sm:py-16 px-4">
         <div className="max-w-4xl mx-auto space-y-10">
@@ -59,7 +59,7 @@ export default async function AboutPage({
             >
               {t.title}
             </h1>
-            <p className="text-sm sm:text-base text-[#76816E] max-w-2xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base text-[#5F6B55] max-w-2xl mx-auto leading-relaxed">
               {RESTAURANT_CONFIG.address.fullText}
             </p>
           </div>
@@ -85,7 +85,7 @@ export default async function AboutPage({
                   {t.pillar1Title}
                 </h3>
               </div>
-              <p className="text-xs text-[#76816E] leading-relaxed">
+              <p className="text-xs text-[#5F6B55] leading-relaxed">
                 {t.pillar1Desc}
               </p>
             </div>
@@ -99,7 +99,7 @@ export default async function AboutPage({
                   {t.pillar2Title}
                 </h3>
               </div>
-              <p className="text-xs text-[#76816E] leading-relaxed">
+              <p className="text-xs text-[#5F6B55] leading-relaxed">
                 {t.pillar2Desc}
               </p>
             </div>
@@ -113,7 +113,7 @@ export default async function AboutPage({
                   {t.pillar3Title}
                 </h3>
               </div>
-              <p className="text-xs text-[#76816E] leading-relaxed">
+              <p className="text-xs text-[#5F6B55] leading-relaxed">
                 {t.pillar3Desc}
               </p>
             </div>
@@ -121,7 +121,7 @@ export default async function AboutPage({
 
           {/* Quick CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <Link
+            <Link prefetch={false}
               href={`/${locale}/menu`}
               className="px-7 py-3.5 rounded-xl bg-[#C64C32] hover:bg-[#A83F29] text-white font-bold text-xs sm:text-sm shadow-md transition-all inline-flex items-center gap-2"
             >
@@ -129,7 +129,7 @@ export default async function AboutPage({
               <span>{isRtl ? "←" : "→"}</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href={`/${locale}/contact`}
               className="px-7 py-3.5 rounded-xl border border-[#C64C32]/30 bg-[#FFFFFF] hover:bg-[#FFFAF0] text-[#253D2C] font-bold text-xs sm:text-sm shadow-xs transition-colors"
             >
@@ -139,7 +139,7 @@ export default async function AboutPage({
         </div>
       </main>
 
-      <Footer locale={locale} dict={dict} />
+      <Footer locale={locale} />
     </div>
   );
 }
