@@ -219,7 +219,7 @@ export default function Footer({ locale }: FooterProps) {
             
             <div className="w-full rounded-xl overflow-hidden border border-[#253D2C]/20 shadow-xs bg-[#F6F1E7] relative group">
               <iframe
-                title="Cihangir Ev Yemekleri & Pide Location"
+                title={t.mapTitle}
                 src={RESTAURANT_CONFIG.address.googleMapsEmbedUrl}
                 width="100%"
                 height="140"

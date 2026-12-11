@@ -141,7 +141,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
           {/* Map Embed */}
           <div className="rounded-2xl overflow-hidden border-2 border-[#253D2C]/20 shadow-md bg-[#F6F1E7]">
             <iframe
-              title="Cihangir Ev Yemekleri & Pide Location"
+              title={t.addressTitle}
               src={RESTAURANT_CONFIG.address.googleMapsEmbedUrl}
               width="100%"
               height="240"
