@@ -42,7 +42,7 @@ export const FOOTER_TRANSLATIONS: Record<Locale, FooterTranslations> = {
     terms: "Kullanım Koşulları",
     privacy: "Gizlilik Politikası",
     cancellation: "İptal ve İade",
-    devCredit: "Tasarım ve Geliştirme:",
+    devCredit: "Tasarlayan ve geliştiren",
   },
   en: {
     brandSubtitle: "In the heart of Cihangir, traditional home-cooked stews and fresh crispy pide baked daily.",
@@ -63,7 +63,7 @@ export const FOOTER_TRANSLATIONS: Record<Locale, FooterTranslations> = {
     terms: "Terms of Use",
     privacy: "Privacy Policy",
     cancellation: "Cancellation Policy",
-    devCredit: "Design & Development:",
+    devCredit: "Designed and developed by",
   },
   ar: {
     brandSubtitle: "في قلب جيهانغير، أطباق بيتيّة عريقة بنكهة دافئة وفطائر بيدة طازجة ومقرمشة يومياً.",
@@ -84,7 +84,7 @@ export const FOOTER_TRANSLATIONS: Record<Locale, FooterTranslations> = {
     terms: "شروط الاستخدام",
     privacy: "سياسة الخصوصية",
     cancellation: "سياسة الإلغاء",
-    devCredit: "تصميم وتطوير:",
+    devCredit: "من تصميم وتطوير",
   },
   fa: {
     brandSubtitle: "در قلب جیهانگیر، طعم اصیل غذاهای خانگی سنتی و پیده‌های تازه، ترد و دست‌ساز.",
@@ -105,7 +105,7 @@ export const FOOTER_TRANSLATIONS: Record<Locale, FooterTranslations> = {
     terms: "شرایط استفاده",
     privacy: "سیاست حفظ حریم خصوصی",
     cancellation: "قوانین لغو و مرجوعی",
-    devCredit: "طراحی و توسعه:",
+    devCredit: "طراح و توسعه‌دهنده:",
   },
   fr: {
     brandSubtitle: "Au cœur de Cihangir, plats familiaux mijotés traditionnels et pides croustillants cuits chaque jour.",
@@ -126,7 +126,7 @@ export const FOOTER_TRANSLATIONS: Record<Locale, FooterTranslations> = {
     terms: "Conditions d'utilisation",
     privacy: "Politique de confidentialité",
     cancellation: "Politique d'annulation",
-    devCredit: "Conception et développement :",
+    devCredit: "Conçu et développé par",
   },
   de: {
     brandSubtitle: "Im Herzen von Cihangir: traditionelle Hausmannskost mit Liebe gekocht und ofenfrische knusprige Pide.",
@@ -147,7 +147,7 @@ export const FOOTER_TRANSLATIONS: Record<Locale, FooterTranslations> = {
     terms: "Nutzungsbedingungen",
     privacy: "Datenschutzerklärung",
     cancellation: "Stornierungsbedingungen",
-    devCredit: "Design & Entwicklung:",
+    devCredit: "Entworfen und entwickelt von",
   },
   it: {
     brandSubtitle: "Nel cuore di Cihangir, piatti casalinghi tradizionali cucinati con cura e pide fragrante ogni giorno.",
@@ -168,7 +168,7 @@ export const FOOTER_TRANSLATIONS: Record<Locale, FooterTranslations> = {
     terms: "Termini di servizio",
     privacy: "Informativa sulla privacy",
     cancellation: "Politica di cancellazione",
-    devCredit: "Design e sviluppo:",
+    devCredit: "Progettato e sviluppato da",
   },
   es: {
     brandSubtitle: "En el corazón de Cihangir, guisos caseros tradicionales y pides crujientes horneados a diario.",
@@ -189,7 +189,7 @@ export const FOOTER_TRANSLATIONS: Record<Locale, FooterTranslations> = {
     terms: "Términos de uso",
     privacy: "Política de privacidad",
     cancellation: "Política de cancelación",
-    devCredit: "Diseño y desarrollo:",
+    devCredit: "Diseñado y desarrollado por",
   },
   ru: {
     brandSubtitle: "В сердце Джихангира: традиционные домашние блюда с заботой и свежее хрустящее пиде каждый день.",

@@ -285,9 +285,16 @@ export default function Footer({ locale, dict }: FooterProps) {
               </Link>
             </div>
           </div>
-          <p className="text-[#76816E] text-[10px] tracking-widest uppercase flex items-center gap-1">
+          <p className="text-[#76816E] text-[11px] flex items-center gap-1">
             {t.devCredit}
-            <Link href={`/${locale}/tasarim-gelistirme`} className="text-[#596752] font-bold hover:text-[#C64C32] hover:underline transition-colors" title="Tasarım ve Geliştirme — Hamed Mohamed">Hamed Mohamed</Link>
+            <a
+              href={`https://www.hamedmohamed.dev/${["tr", "en", "ar"].includes(locale) ? locale : "en"}`}
+              target="_blank"
+              rel="noopener"
+              className="font-semibold hover:underline transition-colors"
+            >
+              Hamed Mohamed
+            </a>
           </p>
         </div>
       </div>
