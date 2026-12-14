@@ -72,7 +72,7 @@ export default async function DeliveryPage({
                 {t.coverageTitle}
               </h2>
               <p className="text-xs sm:text-sm text-[#596752] leading-relaxed mb-3">
-                {t.coverageText} — {t.paymentText}
+                {t.coverageText} · {t.paymentText}
               </p>
               <div>
                 <a

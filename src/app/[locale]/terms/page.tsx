@@ -72,7 +72,7 @@ export default async function TermsPage({
               {t.title}
             </h1>
             <p className="text-xs text-[#5F6B55]">
-              {RESTAURANT_CONFIG.name} — {RESTAURANT_CONFIG.address.fullText}
+              {RESTAURANT_CONFIG.name} · {RESTAURANT_CONFIG.address.fullText}
             </p>
           </div>
 

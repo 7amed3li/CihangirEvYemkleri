@@ -72,7 +72,7 @@ export default async function PrivacyPage({
               {t.title}
             </h1>
             <p className="text-xs text-[#5F6B55]">
-              {RESTAURANT_CONFIG.name} — {RESTAURANT_CONFIG.phone.display}
+              {RESTAURANT_CONFIG.name} · {RESTAURANT_CONFIG.phone.display}
             </p>
           </div>
 
