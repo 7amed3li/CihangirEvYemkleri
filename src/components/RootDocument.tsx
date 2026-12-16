@@ -1,6 +1,6 @@
 import React from "react";
 import { Inter, Cairo, Playfair_Display } from "next/font/google";
-import LazyAnalytics from "@/components/LazyAnalytics";
+import { Analytics } from "@vercel/analytics/next";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 import { AppProvider } from "@/context/AppContext";
 import BrandSplash from "@/components/BrandSplash";
@@ -65,7 +65,7 @@ export default function RootDocument({
         <AppProvider initialLocale={lang}>
           <CurrencyProvider>
             {children}
-            <LazyAnalytics />
+            <Analytics />
           </CurrencyProvider>
         </AppProvider>
       </body>
