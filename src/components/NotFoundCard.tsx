@@ -84,9 +84,14 @@ export default function NotFoundCard() {
   }, [locale]);
 
   useEffect(() => {
-    document.title = `${copy.heading} | Cihangir Ev Yemekleri & Pide`;
-    document.documentElement.lang = locale;
-    document.documentElement.dir = isRtl ? "rtl" : "ltr";
+    const apply = () => {
+      document.title = `${copy.heading} | Cihangir Ev Yemekleri & Pide`;
+      document.documentElement.lang = locale;
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+    };
+    apply();
+    const timers = [300, 1000, 2500].map((ms) => setTimeout(apply, ms));
+    return () => timers.forEach(clearTimeout);
   }, [copy.heading, locale, isRtl]);
 
   return (
