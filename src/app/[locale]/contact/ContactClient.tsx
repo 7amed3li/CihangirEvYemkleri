@@ -18,6 +18,18 @@ export default function ContactClient({ locale }: ContactClientProps) {
   const [errorMessage, setErrorMessage] = useState("");
 
   const t = CONTACT_PAGE_CONTENT[locale as Locale] || CONTACT_PAGE_CONTENT.tr;
+  const phoneCopy = {
+    tr: { formTitle: "Telefon Görüşmesi İçin Mesaj Hazırlayın", formNotice: "Bu form mesaj göndermez. Notunuzu hazırlayın, sonra restoranı arayıp telefonda iletin.", ready: "Mesajınız hazır. Restoranı arayıp mesajınızı telefonda iletebilirsiniz; bu form mesaj göndermez.", call: "Restoranı Ara", again: "Yeni mesaj yaz" },
+    en: { formTitle: "Prepare a Message for Your Call", formNotice: "This form does not send messages. Prepare your note, then call the restaurant and read it to the team.", ready: "Your message is ready. Call the restaurant and read it to the team; this form does not send messages.", call: "Call the Restaurant", again: "Write another message" },
+    ar: { formTitle: "جهّز رسالة لمكالمتك", formNotice: "هذا النموذج لا يرسل الرسائل. جهّز ملاحظتك ثم اتصل بالمطعم واقرأها للفريق.", ready: "رسالتك جاهزة. اتصل بالمطعم واقرأها للفريق؛ هذا النموذج لا يرسل الرسائل.", call: "اتصل بالمطعم", again: "كتابة رسالة أخرى" },
+    ru: { formTitle: "Подготовьте сообщение для звонка", formNotice: "Эта форма сообщения не отправляет. Подготовьте текст, затем позвоните в ресторан и продиктуйте его команде.", ready: "Сообщение готово. Позвоните в ресторан и продиктуйте его команде; эта форма сообщения не отправляет.", call: "Позвонить в ресторан", again: "Написать другое сообщение" },
+    fa: { formTitle: "پیام خود را برای تماس آماده کنید", formNotice: "این فرم پیام ارسال نمی‌کند. متن را آماده کنید، سپس با رستوران تماس بگیرید و آن را برای تیم بخوانید.", ready: "پیام شما آماده است. با رستوران تماس بگیرید و آن را برای تیم بخوانید؛ این فرم پیام ارسال نمی‌کند.", call: "تماس با رستوران", again: "نوشتن پیام دیگر" },
+    fr: { formTitle: "Préparez un message pour votre appel", formNotice: "Ce formulaire n’envoie aucun message. Préparez votre note, puis appelez le restaurant et lisez-la à l’équipe.", ready: "Votre message est prêt. Appelez le restaurant et lisez-le à l’équipe ; ce formulaire n’envoie aucun message.", call: "Appeler le restaurant", again: "Écrire un autre message" },
+    de: { formTitle: "Nachricht für Ihren Anruf vorbereiten", formNotice: "Dieses Formular sendet keine Nachrichten. Bereiten Sie Ihre Notiz vor und lesen Sie sie dem Team am Telefon vor.", ready: "Ihre Nachricht ist bereit. Rufen Sie das Restaurant an und lesen Sie sie dem Team vor; dieses Formular sendet keine Nachrichten.", call: "Restaurant anrufen", again: "Weitere Nachricht schreiben" },
+    it: { formTitle: "Prepara un messaggio per la chiamata", formNotice: "Questo modulo non invia messaggi. Prepara la nota, poi chiama il ristorante e leggila al personale.", ready: "Il messaggio è pronto. Chiama il ristorante e leggilo al personale; questo modulo non invia messaggi.", call: "Chiama il ristorante", again: "Scrivi un altro messaggio" },
+    es: { formTitle: "Prepara un mensaje para tu llamada", formNotice: "Este formulario no envía mensajes. Prepara tu nota y luego llama al restaurante para leerla al equipo.", ready: "Tu mensaje está listo. Llama al restaurante y léelo al equipo; este formulario no envía mensajes.", call: "Llamar al restaurante", again: "Escribir otro mensaje" },
+    zh: { formTitle: "准备通话留言", formNotice: "此表单不会发送留言。请先写好内容，然后致电餐厅并读给工作人员。", ready: "留言已准备好。请致电餐厅并将留言读给工作人员；此表单不会发送留言。", call: "致电餐厅", again: "再写一条留言" },
+  }[locale as Locale] || { formTitle: "Telefon Görüşmesi İçin Mesaj Hazırlayın", formNotice: "Bu form mesaj göndermez. Notunuzu hazırlayın, sonra restoranı arayıp telefonda iletin.", ready: "Mesajınız hazır. Restoranı arayıp mesajınızı telefonda iletebilirsiniz; bu form mesaj göndermez.", call: "Restoranı Ara", again: "Yeni mesaj yaz" };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,15 +39,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
       return;
     }
 
-    setStatus("submitting");
-    try {
-      const message = `Merhaba Cihangir Ev Yemekleri,\nİletişim Formu Mesajı:\n\nAd Soyad: ${formData.name}\nİletişim: ${formData.contact}\nMesaj: ${formData.message}`;
-      const encoded = encodeURIComponent(message);
-      window.open(`https://wa.me/902122513696?text=${encoded}`, "_blank");
-    } catch (_) {}
-
     setStatus("success");
-    setFormData({ name: "", contact: "", message: "" });
   };
 
   return (
@@ -159,23 +163,33 @@ export default function ContactClient({ locale }: ContactClientProps) {
               className="text-lg font-bold text-[#253D2C] mb-1"
               style={{ fontFamily: "var(--font-cairo)" }}
             >
-              {t.formTitle}
+              {phoneCopy.formTitle}
             </h3>
             <p className="text-xs text-[#5F6B55] mb-5 leading-relaxed">
-              {t.formNotice}
+              {phoneCopy.formNotice}
             </p>
 
             {status === "success" ? (
               <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 flex items-start gap-3 text-xs leading-relaxed">
                 <CheckCircle size={20} weight="fill" className="text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold mb-1">{t.successMsg}</p>
+                  <p className="font-bold mb-1">{phoneCopy.ready}</p>
                   <button
                     onClick={() => setStatus("idle")}
                     className="underline text-emerald-800 font-semibold cursor-pointer text-[11px] mt-1"
                   >
-                    {isRtl ? "إرسال رسالة أخرى" : "Yeni mesaj yaz"}
+                    {phoneCopy.again}
                   </button>
+                  <a
+                    href={`tel:${RESTAURANT_CONFIG.phone.tel}`}
+                    className="mt-3 inline-flex rounded-lg bg-[#C64C32] px-4 py-2 font-bold text-white"
+                  >
+                    {phoneCopy.call}: {RESTAURANT_CONFIG.phone.display}
+                  </a>
+                  <p className="mt-3 whitespace-pre-line rounded-lg bg-white/70 p-3 text-[#253D2C]">
+                    {formData.name} · {formData.contact}
+{formData.message}
+                  </p>
                 </div>
               </div>
             ) : (
@@ -232,7 +246,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
                   className="w-full py-3 rounded-xl bg-[#C64C32] hover:bg-[#856632] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
                 >
                   <PaperPlaneTilt size={16} weight="bold" />
-                  <span>{status === "submitting" ? t.sendingBtn : t.sendBtn}</span>
+                  <span>{phoneCopy.call}</span>
                 </button>
               </form>
             )}

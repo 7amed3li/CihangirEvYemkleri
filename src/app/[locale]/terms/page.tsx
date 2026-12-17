@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getDictionary, SUPPORTED_LOCALES, Locale } from "@/i18n/translations";
+import { SUPPORTED_LOCALES, Locale } from "@/i18n/translations";
 import { PAGES_META } from "@/data/pagesContent";
 import { RESTAURANT_CONFIG } from "@/data/restaurantConfig";
+import { TERMS_CONTENT } from "@/data/legalContent";
 
 export async function generateStaticParams() {
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
@@ -32,28 +33,8 @@ export default async function TermsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const dict = getDictionary(locale);
   const isRtl = locale === "ar" || locale === "fa";
-
-  const t = {
-    badge: isRtl ? "المعلومات القانونية والشروط" : "Kullanım ve Hizmet Şartları",
-    title: isRtl ? "شروط الاستخدام والخدمة" : "Web Sitesi Kullanım Koşulları",
-    notice: isRtl
-      ? "تنبيه تنظيمي: هذه الشروط تنظم تصفح الموقع وعرض القائمة والطلب من مطعم جيهانغير للمطبخ البيتي وبيدة الفرن الحجري."
-      : "Bu kullanım koşulları, Cihangir Ev Yemekleri & Pide web sitesi üzerinden sunulan menü inceleme ve sipariş bilgilendirme hizmetlerini kapsar.",
-    sec1Title: isRtl ? "1. طبيعة الخدمات المعروضة" : "1. Hizmetin Niteliği",
-    sec1Body: isRtl
-      ? "الموقع مخصص لعرض قائمة أطباق اليوم وفطائر البيدة وأسعارها بالليرة التركية وتسهيل التواصل والطلب الهاتفي أو عبر المراسلة. لا تتم أي عمليات دفع إلكتروني بنكية مباشرة عبر الموقع حالياً."
-      : "Web sitemiz restoranımızın günlük tencere yemeklerini, pide çeşitlerini ve fiyatlarını tanıtmak; telefon ve mesajla sipariş süreçlerini kolaylaştırmak amacıyla hizmet vermektedir. Sitemiz üzerinden doğrudan online kredi kartı tahsilatı yapılmamaktadır.",
-    sec2Title: isRtl ? "2. دقة الأسعار وتوافر الأطباق" : "2. Fiyatlar ve Ürün Stok Durumu",
-    sec2Body: isRtl
-      ? "نظراً لأن الوجبات تُطهى طازجة يومياً، فقد ينفد أحد أصناف اليوم قبل موعد إغلاق المطعم. الأسعار الرسمية هي المعروضة بالليرة التركية (TRY) في صالة المطعم."
-      : "Günlük ev yemeklerinin porsiyonları taze olarak hazırlandığından gün içinde tükenebilir. Nihai geçerli fiyatlar restoran kasasındaki Türk Lirası fiyatlarıdır. Yabancı para birimleri yaklaşık kur göstergesidir.",
-    sec3Title: isRtl ? "3. حقوق الملكية الفكرية" : "3. Fikri Mülkiyet",
-    sec3Body: isRtl
-      ? "جميع النصوص والتصاميم والصور الفوتوغرافية الخاصة بأطباق المطعم محمية بحقوق النشر لصالح مطعم جيهانغير."
-      : "Sitede yer alan ürün fotoğrafları, menü metinleri ve tasarım öğeleri Cihangir Ev Yemekleri & Pide mülkiyetindedir.",
-  };
+  const t = TERMS_CONTENT[locale as Locale] || TERMS_CONTENT.tr;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F1E7]" dir={isRtl ? "rtl" : "ltr"}>
@@ -79,20 +60,12 @@ export default async function TermsPage({
           <div className="bg-[#FFFAF0] border border-[#253D2C]/14 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs leading-relaxed text-xs sm:text-sm text-[#596752]">
             <p className="font-medium text-[#253D2C]">{t.notice}</p>
 
-            <div>
-              <h2 className="text-base font-bold text-[#253D2C] mb-2">{t.sec1Title}</h2>
-              <p>{t.sec1Body}</p>
-            </div>
-
-            <div>
-              <h2 className="text-base font-bold text-[#253D2C] mb-2">{t.sec2Title}</h2>
-              <p>{t.sec2Body}</p>
-            </div>
-
-            <div>
-              <h2 className="text-base font-bold text-[#253D2C] mb-2">{t.sec3Title}</h2>
-              <p>{t.sec3Body}</p>
-            </div>
+            {t.sections.map((section) => (
+              <div key={section.title}>
+                <h2 className="text-base font-bold text-[#253D2C] mb-2">{section.title}</h2>
+                <p>{section.body.replace("{phone}", RESTAURANT_CONFIG.phone.display)}</p>
+              </div>
+            ))}
           </div>
         </div>
       </main>

@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getDictionary, SUPPORTED_LOCALES, Locale } from "@/i18n/translations";
+import { SUPPORTED_LOCALES, Locale } from "@/i18n/translations";
 import { PAGES_META } from "@/data/pagesContent";
 import { RESTAURANT_CONFIG } from "@/data/restaurantConfig";
+import { CANCELLATION_CONTENT } from "@/data/legalContent";
 
 export async function generateStaticParams() {
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
@@ -32,28 +33,8 @@ export default async function CancellationPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const dict = getDictionary(locale);
   const isRtl = locale === "ar" || locale === "fa";
-
-  const t = {
-    badge: isRtl ? "سياسة الإلغاء والاسترداد" : "İptal & İade Koşulları",
-    title: isRtl ? "سياسة إلغاء وتعديل الطلبات" : "Sipariş İptal ve İade Şartları",
-    notice: isRtl
-      ? "نظراً لأن أطباقنا وفطائر البيدة تُعد وتُخبز طازجة وساخنة فور تأكيد الطلب، نوضح فيما يلي الضوابط المعمول بها."
-      : "Yemeklerimiz ve fırın pidelerimiz sipariş anında taze ve sıcak olarak hazırlandığından iptal süreçleri aşağıda belirtilmiştir.",
-    sec1Title: isRtl ? "1. إلغاء الطلبات الفورية" : "1. Hazırlık Aşamasında İptal",
-    sec1Body: isRtl
-      ? "يمكن للعميل تعديل أو إلغاء الطلب عبر الاتصال الهاتفي الفوري بالمطعم قبل البدء في فرد العجين أو غرف الوجبة وتعبئتها. بمجرد بدء الطهي أو تسليم الطلب للعميل، يتعذر الإلغاء."
-      : "Siparişinizi fırına verilmeden veya paketlenmeye başlamadan önce doğrudan telefonla arayarak iptal edebilirsiniz. Hazırlığı tamamlanan veya müşteriye teslim edilen siparişlerde iptal yapılamamaktadır.",
-    sec2Title: isRtl ? "2. المنتجات التالفة أو الخطأ في الطلب" : "2. Yanlış veya Hasarlı Teslimat",
-    sec2Body: isRtl
-      ? "في حال وجود أي خطأ غير مقصود في الصنف المستلم، نرجو إبلاغ طاقم المطعم فوراً هاتفياً لنقوم بإعادة تحضير الطبق الصحيح أو تسوية الأمر بما يرضي العميل."
-      : "Teslim aldığınız siparişte herhangi bir eksiklik veya hata bulunması durumunda lütfen derhal telefonla bize ulaşınız; memnuniyetiniz için hızlıca telafi sağlanacaktır.",
-    sec3Title: isRtl ? "3. التواصل للاستفسار" : "3. İletişim",
-    sec3Body: isRtl
-      ? `لأي استفسار يتعلق بالطلبات، يرجى الاتصال المباشر على رقم المطعم: ${RESTAURANT_CONFIG.phone.display}`
-      : `İptal ve iade süreçleriyle ilgili tüm sorularınız için doğrudan bize ulaşabilirsiniz: ${RESTAURANT_CONFIG.phone.display}`,
-  };
+  const t = CANCELLATION_CONTENT[locale as Locale] || CANCELLATION_CONTENT.tr;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F1E7]" dir={isRtl ? "rtl" : "ltr"}>
@@ -79,20 +60,12 @@ export default async function CancellationPage({
           <div className="bg-[#FFFAF0] border border-[#253D2C]/14 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs leading-relaxed text-xs sm:text-sm text-[#596752]">
             <p className="font-medium text-[#253D2C]">{t.notice}</p>
 
-            <div>
-              <h2 className="text-base font-bold text-[#253D2C] mb-2">{t.sec1Title}</h2>
-              <p>{t.sec1Body}</p>
-            </div>
-
-            <div>
-              <h2 className="text-base font-bold text-[#253D2C] mb-2">{t.sec2Title}</h2>
-              <p>{t.sec2Body}</p>
-            </div>
-
-            <div>
-              <h2 className="text-base font-bold text-[#253D2C] mb-2">{t.sec3Title}</h2>
-              <p>{t.sec3Body}</p>
-            </div>
+            {t.sections.map((section) => (
+              <div key={section.title}>
+                <h2 className="text-base font-bold text-[#253D2C] mb-2">{section.title}</h2>
+                <p>{section.body.replace("{phone}", RESTAURANT_CONFIG.phone.display)}</p>
+              </div>
+            ))}
           </div>
         </div>
       </main>

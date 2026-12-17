@@ -11,7 +11,6 @@ import {
   Plus,
   Minus,
   Trash,
-  WhatsappLogo,
   PhoneCall,
   ShoppingBag,
   ArrowRight,
@@ -35,6 +34,7 @@ export default function CartDrawer() {
     lang,
   } = useAppContext();
 
+  const [copied, setCopied] = useState(false);
   const isMounted = useMounted();
   const isRTL = lang === "ar" || lang === "fa";
   const symbol = getCurrencySymbol();
@@ -42,18 +42,38 @@ export default function CartDrawer() {
 
   if (!isMounted) return null;
 
-  const handleWhatsAppOrder = () => {
+  const copyLabelMap = {
+    tr: { copy: "Sipariş Listesini Kopyala", copied: "Kopyalandı" },
+    en: { copy: "Copy Order List", copied: "Copied" },
+    ar: { copy: "نسخ قائمة الطلب", copied: "تم النسخ" },
+    ru: { copy: "Скопировать список заказа", copied: "Скопировано" },
+    fa: { copy: "کپی فهرست سفارش", copied: "کپی شد" },
+    fr: { copy: "Copier la liste de commande", copied: "Copié" },
+    de: { copy: "Bestellliste kopieren", copied: "Kopiert" },
+    it: { copy: "Copia elenco ordine", copied: "Copiato" },
+    es: { copy: "Copiar lista del pedido", copied: "Copiado" },
+    zh: { copy: "复制订单清单", copied: "已复制" },
+  };
+  const copyLabels = copyLabelMap[lang as keyof typeof copyLabelMap] || copyLabelMap.tr;
+
+  const handleCopyOrder = async () => {
     if (cart.length === 0) return;
     const itemsList = cart
-      .map(
-        (i) =>
-          `• ${i.qty}x ${i.name || i.id} - ${convertPrice(i.priceTRY * i.qty)} ${symbol}`
-      )
+      .map((i) => `• ${i.qty}x ${i.name || i.id} - ${convertPrice(i.priceTRY * i.qty)} ${symbol}`)
       .join("\n");
+    const message = `Merhaba Cihangir Ev Yemekleri,
+Sipariş vermek istiyorum:
 
-    const message = `Merhaba Cihangir Ev Yemekleri,\nSipariş vermek istiyorum:\n\n${itemsList}\n\nToplam Tutar: ${displayTotal} ${symbol}\n\nTeşekkürler!`;
-    const encoded = encodeURIComponent(message);
-    window.open(`https://wa.me/902122513696?text=${encoded}`, "_blank");
+${itemsList}
+
+Toplam Tutar: ${displayTotal} ${symbol}
+
+Teşekkürler!`;
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch (_) {}
   };
 
   const cartTitle =
@@ -367,20 +387,12 @@ export default function CartDrawer() {
                     </span>
                   </a>
 
-                  {/* WhatsApp Order Button */}
                   <button
-                    onClick={handleWhatsAppOrder}
-                    className="w-full py-2.5 px-4 rounded-xl border border-[#25D366] bg-[#25D366]/10 hover:bg-[#25D366] text-[#1E7E34] hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer"
+                    onClick={handleCopyOrder}
+                    className="w-full py-2.5 px-4 rounded-xl border border-[#253D2C]/30 bg-white hover:bg-[#F6F1E7] text-[#253D2C] font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer"
                     style={{ fontFamily: "var(--font-cairo)" }}
                   >
-                    <WhatsappLogo size={18} weight="fill" />
-                    <span>
-                      {lang === "ar"
-                        ? "تجهيز رسالة الطلب عبر واتساب (WhatsApp)"
-                        : lang === "en"
-                        ? "Prepare Order Message for WhatsApp"
-                        : "Sipariş Metnini WhatsApp ile Gönder"}
-                    </span>
+                    <span>{copied ? copyLabels.copied : copyLabels.copy}</span>
                   </button>
 
                   {/* Clear cart */}
