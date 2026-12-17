@@ -13,6 +13,12 @@ export interface ClientLabels {
   aria: Record<string, string>;
   addToCart: string;
   close: string;
+  chefBadge: string;
+  chefsChoice: string;
+  vegBadge: string;
+  viewDetails: string;
+  outOfStock: string;
+  unavailable: string;
 }
 
 const LABELS: Record<string, ClientLabels> = {
@@ -35,7 +41,13 @@ const LABELS: Record<string, ClientLabels> = {
       "info": "Bilgi"
     },
     "addToCart": "Sepete Ekle",
-    "close": "Kapat"
+    "close": "Kapat",
+    "chefBadge": "Şef",
+    "chefsChoice": "Şefin Seçimi",
+    "vegBadge": "Vejetaryen",
+    "viewDetails": "Detayları gör",
+    "outOfStock": "Tükendi",
+    "unavailable": "Şu an mevcut değil"
   },
   "en": {
     "aria": {
@@ -56,7 +68,13 @@ const LABELS: Record<string, ClientLabels> = {
       "info": "Information"
     },
     "addToCart": "Add to Cart",
-    "close": "Close"
+    "close": "Close",
+    "chefBadge": "Chef",
+    "chefsChoice": "Chef's Pick",
+    "vegBadge": "Vegetarian",
+    "viewDetails": "View full details",
+    "outOfStock": "Out of Stock",
+    "unavailable": "Currently unavailable"
   },
   "ar": {
     "aria": {
@@ -77,7 +95,13 @@ const LABELS: Record<string, ClientLabels> = {
       "info": "معلومات"
     },
     "addToCart": "أضف للسلة",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "chefBadge": "مميز",
+    "chefsChoice": "توصية الشيف",
+    "vegBadge": "نباتي",
+    "viewDetails": "عرض التفاصيل الكاملة",
+    "outOfStock": "غير متوفر",
+    "unavailable": "الطبق غير متوفر حالياً"
   },
   "ru": {
     "aria": {
@@ -98,7 +122,13 @@ const LABELS: Record<string, ClientLabels> = {
       "info": "Информация"
     },
     "addToCart": "В корзину",
-    "close": "Закрыть"
+    "close": "Закрыть",
+    "chefBadge": "Шеф",
+    "chefsChoice": "Выбор шефа",
+    "vegBadge": "Вегетарианское",
+    "viewDetails": "Подробнее",
+    "outOfStock": "Закончилось",
+    "unavailable": "Сейчас недоступно"
   },
   "fa": {
     "aria": {
@@ -119,7 +149,13 @@ const LABELS: Record<string, ClientLabels> = {
       "info": "اطلاعات"
     },
     "addToCart": "افزودن به سبد",
-    "close": "بستن"
+    "close": "بستن",
+    "chefBadge": "سرآشپز",
+    "chefsChoice": "پیشنهاد سرآشپز",
+    "vegBadge": "گیاهی",
+    "viewDetails": "مشاهده جزئیات",
+    "outOfStock": "تمام شده",
+    "unavailable": "در حال حاضر موجود نیست"
   },
   "fr": {
     "aria": {
@@ -140,7 +176,13 @@ const LABELS: Record<string, ClientLabels> = {
       "info": "Informations"
     },
     "addToCart": "Ajouter",
-    "close": "Fermer"
+    "close": "Fermer",
+    "chefBadge": "Chef",
+    "chefsChoice": "Choix du Chef",
+    "vegBadge": "Végétarien",
+    "viewDetails": "Voir les détails",
+    "outOfStock": "Épuisé",
+    "unavailable": "Actuellement indisponible"
   },
   "de": {
     "aria": {
@@ -161,7 +203,13 @@ const LABELS: Record<string, ClientLabels> = {
       "info": "Informationen"
     },
     "addToCart": "In den Warenkorb",
-    "close": "Schließen"
+    "close": "Schließen",
+    "chefBadge": "Chef",
+    "chefsChoice": "Empfehlung des Küchenchefs",
+    "vegBadge": "Vegetarisch",
+    "viewDetails": "Details ansehen",
+    "outOfStock": "Ausverkauft",
+    "unavailable": "Derzeit nicht verfügbar"
   },
   "it": {
     "aria": {
@@ -182,7 +230,13 @@ const LABELS: Record<string, ClientLabels> = {
       "info": "Informazioni"
     },
     "addToCart": "Aggiungi al Carrello",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "chefBadge": "Chef",
+    "chefsChoice": "Selezione dello Chef",
+    "vegBadge": "Vegetariano",
+    "viewDetails": "Vedi dettagli",
+    "outOfStock": "Esaurito",
+    "unavailable": "Attualmente non disponibile"
   },
   "es": {
     "aria": {
@@ -203,7 +257,13 @@ const LABELS: Record<string, ClientLabels> = {
       "info": "Información"
     },
     "addToCart": "Añadir al Carrito",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "chefBadge": "Chef",
+    "chefsChoice": "Selección del Chef",
+    "vegBadge": "Vegetariano",
+    "viewDetails": "Ver detalles",
+    "outOfStock": "Agotado",
+    "unavailable": "No disponible ahora"
   },
   "zh": {
     "aria": {
@@ -224,7 +284,13 @@ const LABELS: Record<string, ClientLabels> = {
       "info": "信息"
     },
     "addToCart": "加入购物车",
-    "close": "关闭"
+    "close": "关闭",
+    "chefBadge": "主厨",
+    "chefsChoice": "主厨推荐",
+    "vegBadge": "素食",
+    "viewDetails": "查看详情",
+    "outOfStock": "售罄",
+    "unavailable": "目前不可用"
   }
 };
 

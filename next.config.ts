@@ -28,6 +28,29 @@ const nextConfig: NextConfig = {
         destination: "/admin",
         permanent: false,
       },
+      // Guessed and legacy URLs land on the real pages instead of a 404.
+      { source: "/iletisim", destination: "/tr/contact", permanent: true },
+      { source: "/contact", destination: "/tr/contact", permanent: true },
+      { source: "/hakkimizda", destination: "/tr/about", permanent: true },
+      { source: "/about", destination: "/tr/about", permanent: true },
+      { source: "/siparis", destination: "/tr/menu", permanent: true },
+      { source: "/order", destination: "/tr/menu", permanent: true },
+      { source: "/menu", destination: "/tr/menu", permanent: true },
+      {
+        source: "/:locale(tr|en|ar|ru|fa|fr|de|it|es|zh)/iletisim",
+        destination: "/:locale/contact",
+        permanent: true,
+      },
+      {
+        source: "/:locale(tr|en|ar|ru|fa|fr|de|it|es|zh)/hakkimizda",
+        destination: "/:locale/about",
+        permanent: true,
+      },
+      {
+        source: "/:locale(tr|en|ar|ru|fa|fr|de|it|es|zh)/(siparis|order)",
+        destination: "/:locale/menu",
+        permanent: true,
+      },
       // Developer / Case Study aliases
       {
         source: "/tasarim-gelistirme",

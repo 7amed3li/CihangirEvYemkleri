@@ -18,16 +18,16 @@ export async function generateStaticParams() {
 }
 
 const MENU_TITLES: Record<string, string> = {
-  tr: "Menü | Cihangir Ev Yemekleri & Pide",
-  en: "Menu | Cihangir Home Kitchen & Pide",
-  ar: "قائمة الطعام | جيهانغير للمطبخ البيتي، بيوغلو، إسطنبول",
-  de: "Menü | Cihangir Hausküche & Pide",
-  fr: "Menu | Cihangir Cuisine Maison & Pide",
-  ru: "Меню | Cihangir Домашняя Кухня & Пиде",
-  es: "Menú | Cihangir Cocina Casera & Pide",
-  it: "Menù | Cihangir Cucina Casalinga & Pide",
-  zh: "菜单 | 贾汉吉尔家常菜 & 皮得",
-  fa: "منو | آشپزخانه خانگی جیهانگیر",
+  tr: "Menü ve Fiyatlar | Cihangir Ev Yemekleri, Beyoğlu",
+  en: "Menu and Prices | Cihangir Ev Yemekleri, Beyoğlu",
+  ar: "قائمة الطعام والأسعار | جيهانغير للمطبخ البيتي، بيوغلو",
+  de: "Speisekarte und Preise | Cihangir Ev Yemekleri, Beyoğlu",
+  fr: "Menu et prix | Cihangir Ev Yemekleri, Beyoğlu",
+  ru: "Меню и цены | Cihangir Ev Yemekleri, Бейоглу",
+  es: "Menú y precios | Cihangir Ev Yemekleri, Beyoğlu",
+  it: "Menu e prezzi | Cihangir Ev Yemekleri, Beyoğlu",
+  zh: "菜单与价格 | Cihangir Ev Yemekleri，Beyoğlu",
+  fa: "منو و قیمت‌ها | آشپزخانه خانگی جیهانگیر، بیوغلو",
 };
 
 export async function generateMetadata({

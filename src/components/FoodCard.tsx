@@ -52,8 +52,8 @@ export default function FoodCard({ item }: MenuItemProps) {
   const symbol = getCurrencySymbol();
   const qty = getItemQuantity(item.id);
   const isFeatured = item.tags?.includes("signature") || item.trending;
-  const outOfStockLabel =
-    activeLang === "ar" ? "غير متوفر" : activeLang === "en" ? "Out of Stock" : "Tükendi";
+  const labels = clientLabels(activeLang);
+  const outOfStockLabel = labels.outOfStock;
 
   const bevType = getBeverageType(item.id);
   const isBeverage = bevType !== null;
@@ -125,7 +125,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                   )}
                   {item.tags?.includes("signature") && (
                     <span className="px-2 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#C64C32] rounded-[3px] font-bold shadow-2xs">
-                      {activeLang === "ar" ? "مميز" : "Şef"}
+                      {labels.chefBadge}
                     </span>
                   )}
                   {bevType === "cold" && (
@@ -184,7 +184,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                   {localizedDesc}
                 </p>
                 <span className="text-[10px] font-bold text-[#596752] hover:underline inline-block mt-0.5">
-                  {activeLang === "ar" ? "عرض التفاصيل الكاملة ←" : activeLang === "en" ? "View full details →" : "Detayları gör →"}
+                  {labels.viewDetails} {isRTL ? "←" : "→"}
                 </span>
               </div>
             )}
@@ -320,7 +320,7 @@ export default function FoodCard({ item }: MenuItemProps) {
             )}
             {item.tags?.includes("signature") && (
               <span className="px-2 py-0.5 text-[9px] uppercase tracking-wider text-white bg-[#C64C32] rounded-[3px] font-bold shadow-2xs">
-                {activeLang === "ar" ? "مميز" : "Şef"}
+                {labels.chefBadge}
               </span>
             )}
             {item.tags?.includes("spicy") && (
@@ -330,7 +330,7 @@ export default function FoodCard({ item }: MenuItemProps) {
             )}
             {item.tags?.includes("vegetarian") && (
               <span className="px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-[#C64C32] bg-[#FFFAF0] border border-[#C64C32]/40 rounded-[3px] font-bold shadow-2xs">
-                Veg
+                {labels.vegBadge}
               </span>
             )}
           </div>
@@ -399,7 +399,7 @@ export default function FoodCard({ item }: MenuItemProps) {
                   }}
                   className="text-[10px] font-bold text-[#596752] hover:underline inline-block mt-0.5"
                 >
-                  {activeLang === "ar" ? "عرض التفاصيل الكاملة ←" : activeLang === "en" ? "View full details →" : "Detayları gör →"}
+                  {labels.viewDetails} {isRTL ? "←" : "→"}
                 </Link>
               </div>
             )}

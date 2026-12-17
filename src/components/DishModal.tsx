@@ -238,7 +238,7 @@ export default function DishModal({
                 <div className="flex flex-wrap gap-1.5">
                   {tags.includes("signature") && (
                     <span className="px-2.5 py-0.5 bg-[#253D2C]/7 text-[#C64C32] border border-[#253D2C]/17 text-xs font-bold rounded-md uppercase tracking-wider">
-                      Şefin Seçimi
+                      {clientLabels(activeLang).chefsChoice}
                     </span>
                   )}
                   {tags.includes("trending") && (

@@ -150,7 +150,7 @@ export default function DishDetailClient({
           <div className="flex flex-wrap items-center gap-1.5">
             {tags.includes("signature") && (
               <span className="px-2.5 py-1 bg-[#253D2C]/7 text-[#C64C32] border border-[#253D2C]/17 text-xs font-bold rounded-md uppercase tracking-wider">
-                Şefin Seçimi
+                {clientLabels(locale).chefsChoice}
               </span>
             )}
             {tags.includes("gluten-free") && (
@@ -196,7 +196,7 @@ export default function DishDetailClient({
       <div className="mt-8 pt-4 border-t border-[#253D2C]/12">
         {!isAvailable ? (
           <div className="w-full py-3 text-center bg-[#C64C32]/15 text-[#C64C32] font-bold rounded-xl border border-[#C64C32]/30 text-sm">
-            {locale === "ar" ? "الطبق غير متوفر حالياً" : "Şu an mevcut değil"}
+            {clientLabels(locale).unavailable}
           </div>
         ) : qty > 0 ? (
           <div className="flex items-center justify-between bg-[#F6F1E7] border border-[#354D37]/30 rounded-xl p-1.5">
