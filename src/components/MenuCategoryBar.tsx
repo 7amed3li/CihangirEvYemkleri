@@ -125,7 +125,8 @@ export default function MenuCategoryBar({
               <span>{categoryTitle}</span>
             </h3>
             <span className="text-[11px] font-bold text-[#596752] hidden sm:inline-block">
-              {categories.length} {activeLang === "ar" ? "أقسام" : activeLang === "en" ? "Categories" : "Kategori"}
+              {categories.length}{" "}
+              {({ tr: "Kategori", en: "Categories", ar: "أقسام", ru: "категорий", fa: "دسته", fr: "catégories", de: "Kategorien", it: "categorie", es: "categorías", zh: "个分类" } as Record<string, string>)[activeLang] ?? "Kategori"}
             </span>
           </div>
 

@@ -32,52 +32,52 @@ const featuredDishes: FeaturedDish[] = [
   {
     id: "asci-tabagi",
     color: "#C64C32",
-    badge: { tr: "ŞEFİN SEÇİMİ", en: "CHEF'S SPECIAL", ar: "اختيار الشيف" },
+    badge: { tr: "ŞEFİN SEÇİMİ", en: "CHEF'S SPECIAL", ar: "اختيار الشيف", ru: "ВЫБОР ШЕФА", fa: "انتخاب سرآشپز", fr: "CHOIX DU CHEF", de: "CHEFEMPFEHLUNG", it: "SCELTA DELLO CHEF", es: "SELECCIÓN DEL CHEF", zh: "主厨精选" },
   },
   {
     id: "kavurma",
     color: "#354D37",
-    badge: { tr: "EN ÇOK SATAN", en: "BEST SELLER", ar: "الأكثر طلباً" },
+    badge: { tr: "EN ÇOK SATAN", en: "BEST SELLER", ar: "الأكثر طلباً", ru: "ХИТ ПРОДАЖ", fa: "پرفروش‌ترین", fr: "MEILLEURE VENTE", de: "BESTSELLER", it: "PIÙ VENDUTO", es: "MÁS VENDIDO", zh: "热销" },
   },
   {
     id: "karisik-pide",
     color: "#96602F",
-    badge: { tr: "TAŞ FIRIN", en: "STONE OVEN", ar: "فرن حجري" },
+    badge: { tr: "TAŞ FIRIN", en: "STONE OVEN", ar: "فرن حجري", ru: "КАМЕННАЯ ПЕЧЬ", fa: "تنور سنگی", fr: "FOUR EN PIERRE", de: "STEINOFEN", it: "FORNO IN PIETRA", es: "HORNO DE PIEDRA", zh: "石炉" },
   },
   {
     id: "et-sote",
     color: "#354D37",
-    badge: { tr: "EN ÇOK SATAN", en: "BEST SELLER", ar: "الأكثر طلباً" },
+    badge: { tr: "EN ÇOK SATAN", en: "BEST SELLER", ar: "الأكثر طلباً", ru: "ХИТ ПРОДАЖ", fa: "پرفروش‌ترین", fr: "MEILLEURE VENTE", de: "BESTSELLER", it: "PIÙ VENDUTO", es: "MÁS VENDIDO", zh: "热销" },
   },
   {
     id: "karniyarik",
     color: "#4F7A45",
-    badge: { tr: "GELENEKSEL", en: "TRADITIONAL", ar: "تقليدي أصيل" },
+    badge: { tr: "GELENEKSEL", en: "TRADITIONAL", ar: "تقليدي أصيل", ru: "ТРАДИЦИОННОЕ", fa: "سنتی", fr: "TRADITIONNEL", de: "TRADITIONELL", it: "TRADIZIONALE", es: "TRADICIONAL", zh: "传统" },
   },
   {
     id: "ezogelin",
     color: "#A8281C",
-    badge: { tr: "SICACIK ÇORBA", en: "HOT SOUP", ar: "شوربة ساخنة" },
+    badge: { tr: "SICACIK ÇORBA", en: "HOT SOUP", ar: "شوربة ساخنة", ru: "ГОРЯЧИЙ СУП", fa: "سوپ داغ", fr: "SOUPE CHAUDE", de: "HEISSE SUPPE", it: "ZUPPA CALDA", es: "SOPA CALIENTE", zh: "热汤" },
   },
   {
     id: "kayseri-mantisi",
     color: "#7A3E5C",
-    badge: { tr: "ŞEFİN İMZASI", en: "SIGNATURE", ar: "توقيع الشيف" },
+    badge: { tr: "ŞEFİN İMZASI", en: "SIGNATURE", ar: "توقيع الشيف", ru: "ФИРМЕННОЕ", fa: "امضای سرآشپز", fr: "SIGNATURE", de: "SIGNATUR", it: "FIRMA DELLO CHEF", es: "FIRMA DEL CHEF", zh: "主厨招牌" },
   },
   {
     id: "kusbasili-kasarli",
     color: "#96602F",
-    badge: { tr: "TAŞ FIRIN", en: "STONE OVEN", ar: "فرن حجري" },
+    badge: { tr: "TAŞ FIRIN", en: "STONE OVEN", ar: "فرن حجري", ru: "КАМЕННАЯ ПЕЧЬ", fa: "تنور سنگی", fr: "FOUR EN PIERRE", de: "STEINOFEN", it: "FORNO IN PIETRA", es: "HORNO DE PIEDRA", zh: "石炉" },
   },
   {
     id: "elbasan",
     color: "#2F6F73",
-    badge: { tr: "ÖZEL LEZZET", en: "SPECIAL", ar: "طبق مميز" },
+    badge: { tr: "ÖZEL LEZZET", en: "SPECIAL", ar: "طبق مميز", ru: "ОСОБЫЙ ВКУС", fa: "طعم ویژه", fr: "SPÉCIALITÉ", de: "SPEZIALITÄT", it: "SPECIALITÀ", es: "ESPECIALIDAD", zh: "特色美味" },
   },
   {
     id: "firinda-sutlac",
     color: "#B5547A",
-    badge: { tr: "GÜNLÜK TATLI", en: "DAILY DESSERT", ar: "حلوى طازجة" },
+    badge: { tr: "GÜNLÜK TATLI", en: "DAILY DESSERT", ar: "حلوى طازجة", ru: "ДЕСЕРТ ДНЯ", fa: "دسر روزانه", fr: "DESSERT DU JOUR", de: "TAGESDESSERT", it: "DOLCE DEL GIORNO", es: "POSTRE DEL DÍA", zh: "每日甜点" },
   },
 ];
 
