@@ -11,6 +11,9 @@ import dynamic from "next/dynamic";
 const DishModal = dynamic(() => import("@/components/DishModal"), { ssr: false });
 import { OttomanStar } from "@/components/BrandIcons";
 import type { PublicDailyMenu, PublicOffer } from "@/lib/db/menu-loader";
+import { useAppContext } from "@/context/AppContext";
+import { DELIVERY_PAGE_CONTENT } from "@/data/subpagesContent";
+import type { Locale } from "@/i18n/translations";
 
 interface MenuClientProps {
   categories?: MenuCategory[];
@@ -25,6 +28,21 @@ export default function MenuClient({
 }: MenuClientProps) {
   // Use passed categories or fallback
   const activeCategories = categories ?? [];
+  const { lang } = useAppContext();
+  const activeLang = (lang || "tr") as Locale;
+  const payment = DELIVERY_PAGE_CONTENT[activeLang] ?? DELIVERY_PAGE_CONTENT.tr;
+  const ratingLabel: Record<string, string> = {
+    tr: "Google Haritalar puanı 4.9, 772 yorum (10 Aralık 2026'da kontrol edildi)",
+    en: "Google Maps rating 4.9 from 772 reviews (checked 10 December 2026)",
+    ar: "تقييم خرائط Google هو 4.9 من 772 تقييماً (تم التحقق في 10 ديسمبر 2026)",
+    ru: "Оценка в Google Maps 4,9 по 772 отзывам (проверено 10 декабря 2026 года)",
+    fa: "امتیاز گوگل مپ ۴.۹ از ۷۷۲ نظر است (بررسی‌شده در ۱۰ دسامبر ۲۰۲۶)",
+    fr: "Note Google Maps 4,9 sur 772 avis (vérifiée le 10 décembre 2026)",
+    de: "Google Maps Bewertung 4,9 aus 772 Bewertungen (geprüft am 10. Dezember 2026)",
+    it: "Valutazione Google Maps 4,9 con 772 recensioni (verificata il 10 dicembre 2026)",
+    es: "Nota en Google Maps 4,9 con 772 reseñas (comprobada el 10 de diciembre de 2026)",
+    zh: "Google Maps 评分 4.9，共 772 条评价（2026年12月10日核查）",
+  };
 
   const initialCatId = activeCategories[0]?.id || "ana-yemekler";
   const [activeCategory, setActiveCategory] = useState(initialCatId);
@@ -165,7 +183,9 @@ export default function MenuClient({
 
   const handleCategorySelect = (catId: string) => {
     setActiveCategory(catId);
-    scrollToMenu();
+    document
+      .getElementById(`menu-category-${catId}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleFilterSelect = (filter: string | null) => {
@@ -206,11 +226,17 @@ export default function MenuClient({
         </div>
       </div>
 
-      {/* Menu Items Grid */}
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-4">
+        <div className="rounded-xl border border-[#253D2C]/15 bg-[#FFFAF0] px-4 py-3 text-xs sm:text-sm text-[#596752] flex flex-col gap-1">
+          <p className="font-bold text-[#253D2C]">{ratingLabel[activeLang] ?? ratingLabel.tr}</p>
+          <p><span className="font-bold text-[#253D2C]">{payment.paymentTitle}:</span> {payment.paymentText}</p>
+        </div>
+      </div>
+
+      {/* Menu Items Grid: every category renders so pide, soups and manti
+          are visible by scrolling and present in server HTML. */}
       <section className="max-w-6xl mx-auto px-3 sm:px-6 py-6 min-h-[60vh] bg-[#F6F1E7]">
         {activeCategories.map((category) => {
-          if (activeCategory !== category.id) return null;
-
           const filteredItems = category.items.filter((item) => {
             if (!activeFilter || activeFilter === "all" || activeFilter === "tumu") {
               return true;
@@ -221,22 +247,23 @@ export default function MenuClient({
             return item.tags?.includes(activeFilter);
           });
 
+          if (filteredItems.length === 0) return null;
+          const categoryName =
+            (category.category as any)?.[activeLang] || category.category.tr;
           return (
             <div
               key={category.id}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 animate-fadeIn"
+              id={`menu-category-${category.id}`}
+              className="scroll-mt-44 mb-10"
             >
-              {filteredItems.length > 0 ? (
-                filteredItems.map((item) => (
+              <h2 className="text-lg sm:text-xl font-black text-[#253D2C] mb-3">
+                {categoryName}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 animate-fadeIn">
+                {filteredItems.map((item) => (
                   <FoodCard key={item.id} item={item} />
-                ))
-              ) : (
-                <div className="col-span-full py-20 text-center">
-                  <p className="text-[#5F6B55] font-medium tracking-wide">
-                    {"Bu filtreye uygun yemek bulunamadı."}
-                  </p>
-                </div>
-              )}
+                ))}
+              </div>
             </div>
           );
         })}

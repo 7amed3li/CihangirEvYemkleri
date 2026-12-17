@@ -228,7 +228,7 @@ export default function FeaturedDishesShowcase({ items }: FeaturedDishesShowcase
 
                       {/* Badge Overlapping Bottom */}
                       <div className="absolute -bottom-1.5 inset-x-0 flex justify-center z-10">
-                        <span style={{ backgroundColor: feat.color, boxShadow: `0 3px 8px ${feat.color}55` }} className="px-1.5 py-0.5 text-white border border-[#FFFAF0] rounded text-[8px] sm:text-[9px] font-bold whitespace-nowrap uppercase tracking-tight scale-90 max-w-full overflow-hidden text-ellipsis">
+                        <span style={{ backgroundColor: feat.color, boxShadow: `0 3px 8px ${feat.color}55` }} className="px-1 py-0.5 text-white border border-[#FFFAF0] rounded text-[7px] sm:text-[8px] font-bold whitespace-nowrap uppercase tracking-[-0.02em] min-w-max">
                           {translatedBadge}
                         </span>
                       </div>
