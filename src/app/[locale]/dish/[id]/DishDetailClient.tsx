@@ -155,22 +155,18 @@ export default function DishDetailClient({
               <span className="px-2.5 py-1 bg-[#4A6350]/15 text-[#293F30] border border-[#4A6350]/35 text-xs font-bold rounded-md uppercase tracking-wider flex items-center gap-1.5">
                 <Wheat size={13} className="text-[#293F30]" />
                 <span>
-                  {locale === "ar"
-                    ? "خالي من الغلوتين"
-                    : locale === "en"
-                    ? "Gluten-Free"
-                    : "Glütensiz"}
+                  {({ tr: "Glütensiz", en: "Gluten-Free", ar: "خالي من الغلوتين", ru: "Без глютена", fa: "بدون گلوتن", fr: "Sans gluten", de: "Glutenfrei", it: "Senza glutine", es: "Sin gluten", zh: "无麸质" } as Record<string, string>)[locale] ?? "Glütensiz"}
                 </span>
               </span>
             )}
             {tags.includes("vegetarian") && (
               <span className="px-2.5 py-1 bg-[#354D37]/15 text-[#354D37] border border-[#354D37]/30 text-xs font-bold rounded-md uppercase tracking-wider">
-                Vejetaryen
+                {clientLabels(locale).vegBadge}
               </span>
             )}
             {tags.includes("spicy") && (
               <span className="px-2.5 py-1 bg-[#C64C32]/15 text-[#C64C32] border border-[#C64C32]/30 text-xs font-bold rounded-md uppercase tracking-wider">
-                Acılı
+                {({ tr: "Acılı", en: "Spicy", ar: "حار", ru: "Острое", fa: "تند", fr: "Piquant", de: "Scharf", it: "Piccante", es: "Picante", zh: "辣" } as Record<string, string>)[locale] ?? "Acılı"}
               </span>
             )}
           </div>
