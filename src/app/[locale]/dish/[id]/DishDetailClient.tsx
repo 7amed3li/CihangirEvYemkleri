@@ -139,9 +139,7 @@ export default function DishDetailClient({
             style={{ fontFamily: "var(--font-inter)" }}
           >
             {displayPrice != null ? (
-              <>
-                {displayPrice} {symbol}
-              </>
+              symbol !== "₺" ? `≈ ${displayPrice} ${symbol}` : `${item.price} ₺`
             ) : (
               "-"
             )}

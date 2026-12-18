@@ -12,6 +12,37 @@ import Footer from "@/components/Footer";
 import { CookingPot, StoneOven } from "@/components/BrandIcons";
 import { Coffee, CupSoda, GlassWater } from "lucide-react";
 import DishDetailClient from "./DishDetailClient";
+import { getDatabaseMenu } from "@/lib/db/menu-loader";
+
+// Prices come from the database menu, same source as home and menu.
+// The static menuData price is only a fallback when the database is away
+// or the dish is not active there (owner decision pending for those).
+export const revalidate = 60;
+
+async function resolveDish(id: string) {
+  const item = menuData.flatMap((c) => c.items).find((i) => i.id === id);
+  if (!item) return undefined;
+  const { categories } = await getDatabaseMenu();
+  for (const category of categories) {
+    const dbItem = category.items.find((i) => i.id === id);
+    if (dbItem) return { ...item, price: dbItem.price };
+  }
+  return item;
+}
+
+// Search snippet line per locale: price, place, service, closing time.
+const SNIPPET: Record<string, (price: number) => string> = {
+  tr: (p) => `Cihangir, Beyoğlu'nda ${p} ₺. Masada ve gel-al servis, 01.00'e kadar açık (Pazar 00.00).`,
+  en: (p) => `${p} ₺ in Cihangir, Beyoğlu. Dine-in and takeaway pickup, open until 01:00 (Sunday 00:00).`,
+  ar: (p) => `بسعر ${p} ليرة في جيهانغير، بيوغلو. أكل في المكان واستلام سفري، مفتوح حتى 01:00 (الأحد 00:00).`,
+  ru: (p) => `${p} ₺ в Джихангире, Бейоглу. Зал и самовывоз, открыто до 01:00 (воскресенье до 00:00).`,
+  fa: (p) => `${p} لیر در جهانگیر، بی‌اوغلو. سرو در سالن و تحویل حضوری، باز تا ساعت 01:00 (یکشنبه 00:00).`,
+  fr: (p) => `${p} ₺ à Cihangir, Beyoğlu. Sur place et à emporter, ouvert jusqu'à 01h00 (dimanche 00h00).`,
+  de: (p) => `${p} ₺ in Cihangir, Beyoğlu. Vor Ort und zum Mitnehmen, geöffnet bis 01:00 Uhr (Sonntag 00:00).`,
+  it: (p) => `${p} ₺ a Cihangir, Beyoğlu. Al tavolo e da asporto, aperto fino alle 01:00 (domenica 00:00).`,
+  es: (p) => `${p} ₺ en Cihangir, Beyoğlu. Para comer aquí y para llevar, abierto hasta la 01:00 (domingo 00:00).`,
+  zh: (p) => `吉汉吉尔贝伊奥卢，${p} 里拉。堂食和自取，营业至凌晨01:00（周日00:00）。`,
+};
 
 export async function generateStaticParams() {
   const params: { locale: string; id: string }[] = [];
@@ -33,8 +64,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; id: string }>;
 }) {
   const { locale, id } = await params;
-  const allItems = menuData.flatMap((c) => c.items);
-  const item = allItems.find((i) => i.id === id);
+  const item = await resolveDish(id);
 
   if (!item) return { title: "404", robots: { index: false } };
 
@@ -45,12 +75,13 @@ export async function generateMetadata({
 
   const title =
     locale === "tr" || !localizedName || localizedName === turkishTitle
-      ? `${turkishTitle} | Cihangir Ev Yemekleri & Pide`
-      : `${turkishTitle} (${localizedName}) | Cihangir Ev Yemekleri & Pide`;
+      ? `${turkishTitle} ${item.price} ₺ | Cihangir Ev Yemekleri & Pide`
+      : `${turkishTitle} (${localizedName}) ${item.price} ₺ | Cihangir Ev Yemekleri & Pide`;
 
-  const description =
-    localizedDesc ||
-    `${turkishTitle} - Cihangir Ev Yemekleri & Pide, Beyoğlu, İstanbul`;
+  const snippet = (SNIPPET[locale] ?? SNIPPET.tr)(item.price);
+  const description = localizedDesc
+    ? `${localizedDesc} ${snippet}`
+    : `${turkishTitle} - Cihangir Ev Yemekleri & Pide, Beyoğlu, İstanbul. ${snippet}`;
 
   return buildPageMetadata({
     locale,
@@ -68,8 +99,7 @@ export default async function DishPage({
 }) {
   const { locale, id } = await params;
   const dict = getDictionary(locale);
-  const allItems = menuData.flatMap((c) => c.items);
-  const item = allItems.find((i) => i.id === id);
+  const item = await resolveDish(id);
 
   if (!item) {
     notFound();

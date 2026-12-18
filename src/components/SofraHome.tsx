@@ -197,6 +197,7 @@ export default function SofraHome({
             <span className="cta-arrow">↗</span>
           </a>
         </div>
+        <p className="intro-trust" style={{ marginTop: "14px", fontSize: "13px", fontWeight: 600, opacity: 0.85 }}>{st.trustLine}</p>
         <span className="intro-stamp" aria-hidden="true" style={{ whiteSpace: "pre-line" }}>
           {st.stampHome}<br /><b>✳</b>
         </span>
@@ -344,7 +345,7 @@ export default function SofraHome({
         <div className="info-card"><span className="info-num">01</span><h3>{st.infoCard1Title}</h3><p>{st.infoCard1Desc}</p></div>
         <div className="info-card"><span className="info-num">02</span><h3>{st.infoCard2Title}</h3><p>{st.infoCard2Desc}</p></div>
         <div className="info-card"><span className="info-num">03</span><h3>{st.infoCard3Title}</h3><p>{st.infoCard3Desc}</p></div>
-        <a className="info-card info-call" href={`tel:${PHONE_TEL}`}><span className="info-num">↗</span><h3 className="phone-num" dir="ltr">0212 251 36 96</h3><p>{st.infoCardCallDesc}</p></a>
+        <a className="info-card info-call" href={`tel:${PHONE_TEL}`}><span className="info-num">↗</span><h3 className="phone-num" dir="ltr">+90 212 251 36 96</h3><p>{st.infoCardCallDesc}</p></a>
       </section>
 
       <section className="closing-line">

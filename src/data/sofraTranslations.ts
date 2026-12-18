@@ -10,6 +10,7 @@ export interface SofraText {
   ctaMenuBold: string;
   ctaCallSmall: string;
   ctaCallBold: string;
+  trustLine: string;
   stampHome: string;
   stampSeatReady: string;
   stampBonAppetit: string;
@@ -64,6 +65,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuBold: "Menüyü aç",
     ctaCallSmall: "SİPARİŞ & YER AYIRT",
     ctaCallBold: "0212 251 36 96",
+    trustLine: "Google Haritalar puanı 4.9, 772 yorum (10 Aralık 2026). Nakit, Visa, Mastercard ve Troy geçerlidir.",
     stampHome: "EV\nGİBİ",
     stampSeatReady: "YERİN\nHAZIR",
     stampBonAppetit: "AFİYET OLSUN",
@@ -154,6 +156,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuBold: "Open menu",
     ctaCallSmall: "ORDER & RESERVE",
     ctaCallBold: "+90 212 251 36 96",
+    trustLine: "Google Maps rating 4.9 from 772 reviews (10 December 2026). Cash, Visa, Mastercard and Troy accepted.",
     stampHome: "LIKE\nHOME",
     stampSeatReady: "YOUR SEAT\nREADY",
     stampBonAppetit: "ENJOY YOUR MEAL",
@@ -243,7 +246,8 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuSmall: "كافة الأطباق",
     ctaMenuBold: "استكشف القائمة",
     ctaCallSmall: "طلب وحجز طاولة",
-    ctaCallBold: "0212 251 36 96",
+    ctaCallBold: "+90 212 251 36 96",
+    trustLine: "تقييم خرائط Google ‏4.9 من 772 تقييماً (10 ديسمبر 2026). نقبل النقد وVisa وMastercard وTroy.",
     stampHome: "كدفء\nالبيت",
     stampSeatReady: "مكانك\nجاهز",
     stampBonAppetit: "صحة وهنا",
@@ -334,6 +338,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuBold: "Открыть меню",
     ctaCallSmall: "ЗАКАЗ И БРОНЬ",
     ctaCallBold: "+90 212 251 36 96",
+    trustLine: "Оценка в Google Maps 4,9 по 772 отзывам (10 декабря 2026). Принимаем наличные, Visa, Mastercard и Troy.",
     stampHome: "КАК\nДОМА",
     stampSeatReady: "МЕСТО\nГОТОВО",
     stampBonAppetit: "ПРИЯТНОГО АППЕТИТА",
@@ -424,6 +429,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuBold: "Speisekarte",
     ctaCallSmall: "BESTELLUNG & RESERVIERUNG",
     ctaCallBold: "+90 212 251 36 96",
+    trustLine: "Google Maps Bewertung 4,9 aus 772 Bewertungen (10. Dezember 2026). Bar, Visa, Mastercard und Troy werden akzeptiert.",
     stampHome: "WIE ZU\nHAUSE",
     stampSeatReady: "PLATZ IST\nBEREIT",
     stampBonAppetit: "GUTEN APPETIT",
@@ -514,6 +520,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuBold: "Voir le menu",
     ctaCallSmall: "COMMANDER & RÉSERVER",
     ctaCallBold: "+90 212 251 36 96",
+    trustLine: "Note Google Maps 4,9 sur 772 avis (10 décembre 2026). Espèces, Visa, Mastercard et Troy acceptés.",
     stampHome: "COMME À\nLA MAISON",
     stampSeatReady: "VOTRE TABLE\nEST PRÊTE",
     stampBonAppetit: "BON APPÉTIT",
@@ -604,6 +611,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuBold: "Apri il menu",
     ctaCallSmall: "ORDINA E PRENOTA",
     ctaCallBold: "+90 212 251 36 96",
+    trustLine: "Valutazione Google Maps 4,9 con 772 recensioni (10 dicembre 2026). Accettiamo contanti, Visa, Mastercard e Troy.",
     stampHome: "COME A\nCASA",
     stampSeatReady: "POSTO\nPRONTO",
     stampBonAppetit: "BUON APPETITO",
@@ -694,6 +702,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuBold: "Ver el menú",
     ctaCallSmall: "PEDIR Y RESERVAR",
     ctaCallBold: "+90 212 251 36 96",
+    trustLine: "Nota en Google Maps 4,9 con 772 reseñas (10 de diciembre de 2026). Aceptamos efectivo, Visa, Mastercard y Troy.",
     stampHome: "COMO EN\nCASA",
     stampSeatReady: "TU LUGAR\nLISTO",
     stampBonAppetit: "¡BUEN PROVECHO!",
@@ -784,6 +793,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuBold: "浏览菜单",
     ctaCallSmall: "订餐与预订",
     ctaCallBold: "+90 212 251 36 96",
+    trustLine: "Google Maps 评分 4.9，共 772 条评价（2026年12月10日）。接受现金、Visa、Mastercard 和 Troy。",
     stampHome: "如家\n温暖",
     stampSeatReady: "餐位\n就绪",
     stampBonAppetit: "请慢用",
@@ -873,7 +883,8 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuSmall: "همه خوراک‌ها",
     ctaMenuBold: "مشاهده منو",
     ctaCallSmall: "سفارش و رزرو",
-    ctaCallBold: "0212 251 36 96",
+    ctaCallBold: "+90 212 251 36 96",
+    trustLine: "امتیاز گوگل مپ ۴.۹ از ۷۷۲ نظر (۱۰ دسامبر ۲۰۲۶). نقدی، Visa، Mastercard و Troy پذیرفته می‌شود.",
     stampHome: "مثل\nخانه",
     stampSeatReady: "جایتان\nآماده است",
     stampBonAppetit: "نوش جان",

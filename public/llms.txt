@@ -1,6 +1,6 @@
 # Cihangir Ev Yemekleri & Pide
 
-> Neighbourhood home kitchen and pide restaurant in Cihangir, Beyoğlu, Istanbul. Daily pot dishes (tencere yemekleri), soups, Kayseri mantı and stone-oven pide. Pickup takeaway (gel-al) and dine-in; no courier delivery.
+> Neighbourhood home kitchen and pide restaurant in Cihangir, Beyoğlu, Istanbul. Daily pot dishes (tencere yemekleri), soups, beef sauté and stone-oven pide. Pickup takeaway (gel-al) and dine-in; no courier delivery.
 
 ## Facts
 
@@ -17,6 +17,13 @@
 - [Menu (Turkish)](https://www.cihangirevyemekler.com.tr/tr/menu): full menu with current prices in Turkish lira
 - [Menu (English)](https://www.cihangirevyemekler.com.tr/en/menu)
 - [Menu (Arabic)](https://www.cihangirevyemekler.com.tr/ar/menu)
+- [Menu (Russian)](https://www.cihangirevyemekler.com.tr/ru/menu)
+- [Menu (Persian)](https://www.cihangirevyemekler.com.tr/fa/menu)
+- [Menu (French)](https://www.cihangirevyemekler.com.tr/fr/menu)
+- [Menu (German)](https://www.cihangirevyemekler.com.tr/de/menu)
+- [Menu (Italian)](https://www.cihangirevyemekler.com.tr/it/menu)
+- [Menu (Spanish)](https://www.cihangirevyemekler.com.tr/es/menu)
+- [Menu (Chinese)](https://www.cihangirevyemekler.com.tr/zh/menu)
 - [About](https://www.cihangirevyemekler.com.tr/tr/about)
 - [Pickup information](https://www.cihangirevyemekler.com.tr/tr/delivery)
 - [Allergen information](https://www.cihangirevyemekler.com.tr/tr/allergens)

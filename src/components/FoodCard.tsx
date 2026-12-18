@@ -285,7 +285,7 @@ export default function FoodCard({ item }: MenuItemProps) {
             <div className="absolute inset-0 group-hover:scale-105 transition-transform duration-500">
               <Image
                 src={item.image}
-                alt={turkishTitle}
+                alt={localizedName || turkishTitle}
                 fill
                 priority={isFeatured}
                 style={{ objectFit: "cover" }}

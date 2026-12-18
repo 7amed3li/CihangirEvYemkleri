@@ -400,7 +400,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
       },
       {
         q: "Günün yemekleri menüsü her gün değişiyor mu?",
-        a: "Evet, sulu ev yemeklerimiz her sabah taze hazırlanır ve mevsime göre çeşitlenir. fırın pidelerimiz ise her gün standart menümüzde yer alır.",
+        a: "Evet, sulu ev yemeklerimiz her sabah taze hazırlanır ve mevsime göre çeşitlenir. Fırın pidelerimiz ise her gün standart menümüzde yer alır.",
       },
       {
         q: "Paket servis veya gel-al hizmetiniz var mı?",

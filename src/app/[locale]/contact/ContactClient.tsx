@@ -5,6 +5,7 @@ import { RESTAURANT_CONFIG } from "@/data/restaurantConfig";
 import { Phone, MapPin, Clock, PaperPlaneTilt, CheckCircle, WarningCircle } from "@phosphor-icons/react";
 
 import { CONTACT_PAGE_CONTENT } from "@/data/subpagesContent";
+import { FOOTER_TRANSLATIONS } from "@/data/footerTranslations";
 import { Locale } from "@/i18n/translations";
 
 interface ContactClientProps {
@@ -130,10 +131,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
                   {t.hoursTitle}
                 </h3>
                 <p className="text-sm font-black text-[#253D2C]">
-                  {RESTAURANT_CONFIG.hours.display}
-                </p>
-                <p className="text-xs text-[#5F6B55] mt-0.5">
-                  {RESTAURANT_CONFIG.hours.days}
+                  {(FOOTER_TRANSLATIONS[locale as Locale] || FOOTER_TRANSLATIONS.tr).hours}
                 </p>
               </div>
             </div>

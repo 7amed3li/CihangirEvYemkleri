@@ -14,7 +14,7 @@ export const PAGES_META: Record<string, Record<Locale, PageMeta>> = {
         "Anne şefkatiyle pişen taze tencere yemekleri, fırından yeni çıkmış çıtır pideler ve Cihangir'in en samimi esnaf sofrası. Beyoğlu, İstanbul.",
     },
     en: {
-      title: "About Us | Cihangir Home Kitchen & Pide",
+      title: "About Us | Cihangir Ev Yemekleri & Pide",
       description:
         "Authentic Turkish home cooking and freshly baked pide in Cihangir, Beyoğlu, Istanbul. Fresh daily stews, warm hospitality and family recipes.",
     },
@@ -66,7 +66,7 @@ export const PAGES_META: Record<string, Record<Locale, PageMeta>> = {
         "Cihangir Ev Yemekleri & Pide adres, telefon ve çalışma saatleri. Cihangir, Yeni Yuva Sk. no:50A, Beyoğlu, İstanbul.",
     },
     en: {
-      title: "Contact & Location | Cihangir Home Kitchen & Pide",
+      title: "Contact & Location | Cihangir Ev Yemekleri & Pide",
       description:
         "Address, phone number and opening hours for Cihangir Ev Yemekleri & Pide in Cihangir, Yeni Yuva Sk. no:50A, Beyoğlu, Istanbul.",
     },
@@ -117,7 +117,7 @@ export const PAGES_META: Record<string, Record<Locale, PageMeta>> = {
         "Siparişini telefonda ver, tezgahtan sıcacık al. Kurye ile teslimatımız yok. Cihangir, Beyoğlu, İstanbul.",
     },
     en: {
-      title: "Takeaway | Cihangir Home Kitchen",
+      title: "Takeaway | Cihangir Ev Yemekleri",
       description:
         "Order by phone, pick it up hot from the counter. We do not deliver by courier. Cihangir, Beyoğlu, Istanbul.",
     },
@@ -167,7 +167,7 @@ export const PAGES_META: Record<string, Record<Locale, PageMeta>> = {
         "Yemeklerimiz, sipariş yöntemi, alerjenler ve çalışma saatleri hakkında sık sorulan sorular ve yanıtları.",
     },
     en: {
-      title: "Frequently Asked Questions | Cihangir Home Kitchen",
+      title: "Frequently Asked Questions | Cihangir Ev Yemekleri",
       description:
         "Common questions about our daily dishes, stone-oven pide, ordering, hours and allergens.",
     },
@@ -216,7 +216,7 @@ export const PAGES_META: Record<string, Record<Locale, PageMeta>> = {
         "Mutfak içeriğimiz, glüten, kuruyemiş, süt ürünleri ve çapraz bulaşma risklerine dair resmi bilgilendirme.",
     },
     en: {
-      title: "Allergen & Kitchen Policy | Cihangir Home Kitchen",
+      title: "Allergen & Kitchen Policy | Cihangir Ev Yemekleri",
       description:
         "Important information regarding ingredients, gluten, dairy, nuts and shared kitchen environment.",
     },
@@ -266,7 +266,7 @@ export const PAGES_META: Record<string, Record<Locale, PageMeta>> = {
       description: "Web sitesi kullanım koşulları ve sipariş bilgilendirmesi.",
     },
     en: {
-      title: "Terms of Use | Cihangir Home Kitchen",
+      title: "Terms of Use | Cihangir Ev Yemekleri",
       description: "Website terms of use and ordering service conditions.",
     },
     ar: {
@@ -308,7 +308,7 @@ export const PAGES_META: Record<string, Record<Locale, PageMeta>> = {
       description: "Kişisel verilerin korunması ve gizlilik bilgilendirmesi.",
     },
     en: {
-      title: "Privacy Policy | Cihangir Home Kitchen",
+      title: "Privacy Policy | Cihangir Ev Yemekleri",
       description: "Customer data privacy, cookies and protection notice.",
     },
     ar: {
@@ -350,7 +350,7 @@ export const PAGES_META: Record<string, Record<Locale, PageMeta>> = {
       description: "Sipariş iptali ve teslimat süreci hakkında bilgilendirme.",
     },
     en: {
-      title: "Cancellation & Refund Policy | Cihangir Home Kitchen",
+      title: "Cancellation & Refund Policy | Cihangir Ev Yemekleri",
       description: "Order cancellation and return conditions for food service.",
     },
     ar: {
