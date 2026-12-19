@@ -205,6 +205,8 @@ export default function ContactClient({ locale }: ContactClientProps) {
                   </label>
                   <input
                     type="text"
+                    name="name"
+                    autoComplete="name"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -217,7 +219,10 @@ export default function ContactClient({ locale }: ContactClientProps) {
                     {t.contactLabel} <span className="text-[#C64C32]">*</span>
                   </label>
                   <input
-                    type="text"
+                    type="tel"
+                    name="contact"
+                    autoComplete="tel"
+                    inputMode="tel"
                     required
                     value={formData.contact}
                     onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
@@ -230,6 +235,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
                     {t.messageLabel} <span className="text-[#C64C32]">*</span>
                   </label>
                   <textarea
+                    name="message"
                     rows={4}
                     required
                     value={formData.message}

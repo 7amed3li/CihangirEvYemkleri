@@ -292,7 +292,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
       home: { label: "طبخ بيتي", tiny: "طواجن ويخنات" },
       oven: { label: "فطائر البيدة", tiny: "طازجة من الفرن" },
       quick: { label: "وجبة سريعة", tiny: "خفيفة وعملية" },
-      popular: { label: "الأكثر طلباً", tiny: "المفضلة دائماً" },
+      popular: { label: "محبوبة عند الضيوف", tiny: "المفضلة دائماً" },
     },
     dishes: {
       "et-sote": {
@@ -488,7 +488,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         description: "Knuspriger Steinofenteig mit gewürztem Rinderhack, Zwiebel und Tomate.",
       },
       "kuru-fasulye": {
-        name: "Kuru Fasulye",
+        name: "Weiße Bohnen (Kuru Fasulye)",
         note: "Hausgemacht",
         description: "Zarte weiße Bohnen, langsam geschmort in aromatischer Tomaten-Butter-Sauce.",
       },

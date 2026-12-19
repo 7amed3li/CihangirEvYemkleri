@@ -37,7 +37,7 @@ const featuredDishes: FeaturedDish[] = [
   {
     id: "kavurma",
     color: "#354D37",
-    badge: { tr: "EN ÇOK SATAN", en: "BEST SELLER", ar: "الأكثر طلباً", ru: "ХИТ ПРОДАЖ", fa: "پرفروش‌ترین", fr: "MEILLEURE VENTE", de: "BESTSELLER", it: "PIÙ VENDUTO", es: "MÁS VENDIDO", zh: "热销" },
+    badge: { tr: "MİSAFİR FAVORİSİ", en: "GUEST FAVORITE", ar: "مفضل عند الضيوف", ru: "ЛЮБИМОЕ ГОСТЯМИ", fa: "محبوب مهمان‌ها", fr: "FAVORI DES CLIENTS", de: "GÄSTEFAVORIT", it: "PREFERITO DAI CLIENTI", es: "FAVORITO DE LOS CLIENTES", zh: "顾客喜爱" },
   },
   {
     id: "karisik-pide",
@@ -47,7 +47,7 @@ const featuredDishes: FeaturedDish[] = [
   {
     id: "et-sote",
     color: "#354D37",
-    badge: { tr: "EN ÇOK SATAN", en: "BEST SELLER", ar: "الأكثر طلباً", ru: "ХИТ ПРОДАЖ", fa: "پرفروش‌ترین", fr: "MEILLEURE VENTE", de: "BESTSELLER", it: "PIÙ VENDUTO", es: "MÁS VENDIDO", zh: "热销" },
+    badge: { tr: "MİSAFİR FAVORİSİ", en: "GUEST FAVORITE", ar: "مفضل عند الضيوف", ru: "ЛЮБИМОЕ ГОСТЯМИ", fa: "محبوب مهمان‌ها", fr: "FAVORI DES CLIENTS", de: "GÄSTEFAVORIT", it: "PREFERITO DAI CLIENTI", es: "FAVORITO DE LOS CLIENTES", zh: "顾客喜爱" },
   },
   {
     id: "karniyarik",
@@ -121,25 +121,25 @@ export default function FeaturedDishesShowcase({ items }: FeaturedDishesShowcase
   const getBestSellersTitle = () => {
     switch (activeLang) {
       case "ar":
-        return "الأكثر طلباً ومبيعاً";
+        return "أطباق محبوبة عند الضيوف";
       case "fa":
-        return "پرفروش‌ترین‌ها";
+        return "محبوب‌ترین‌ها نزد مهمان‌ها";
       case "en":
-        return "Best Sellers & Specials";
+        return "Guest Favorites & Specials";
       case "ru":
-        return "Хиты продаж";
+        return "Любимое гостями";
       case "fr":
-        return "Meilleures Ventes";
+        return "Favoris des clients";
       case "de":
-        return "Bestseller";
+        return "Gästefavoriten";
       case "it":
-        return "I Più Venduti";
+        return "Preferiti dai clienti";
       case "es":
-        return "Los Más Vendidos";
+        return "Favoritos de los clientes";
       case "zh":
-        return "热销推荐";
+        return "顾客喜爱的推荐";
       default:
-        return "En Çok Satanlar";
+        return "Misafirlerin Favorileri";
     }
   };
 
