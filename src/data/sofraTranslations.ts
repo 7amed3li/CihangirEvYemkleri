@@ -64,7 +64,7 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
     ctaMenuSmall: "TÜM TABAKLAR",
     ctaMenuBold: "Menüyü aç",
     ctaCallSmall: "SİPARİŞ & YER AYIRT",
-    ctaCallBold: "0212 251 36 96",
+    ctaCallBold: "+90 212 251 36 96",
     trustLine: "Google Haritalar puanı 4.9, 772 yorum (10 Aralık 2026). Nakit, Visa, Mastercard ve Troy geçerlidir.",
     stampHome: "EV\nGİBİ",
     stampSeatReady: "YERİN\nHAZIR",
@@ -118,10 +118,10 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         note: "Tencereden yeni",
         description: "Dana eti, domates ve yeşil biber. Harlı ateş, bol kekik.",
       },
-      "karisik-pide": {
-        name: "Karışık pide",
+      "kiymali-pide": {
+        name: "Kıymalı pide",
         note: "Taze fırından",
-        description: "Özel hamurunda kıyma, kuşbaşı et, sucuk ve kaşar peyniri.",
+        description: "Taş fırında çıtır hamurda soğan, domates ve baharatla dana kıyma.",
       },
       "kuru-fasulye": {
         name: "Kuru fasulye",
@@ -209,10 +209,10 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         note: "Fresh from the pot",
         description: "Tender beef cubes sautéed with ripe tomatoes, green peppers, and aromatic oregano.",
       },
-      "karisik-pide": {
-        name: "Mixed Pide",
+      "kiymali-pide": {
+        name: "Minced Meat Pide",
         note: "Fresh from oven",
-        description: "Crispy crust topped with minced meat, beef cubes, Turkish sucuk, and melted cheese.",
+        description: "Crisp stone-oven crust with seasoned ground beef, onion and tomato.",
       },
       "kuru-fasulye": {
         name: "Turkish White Bean Stew",
@@ -300,10 +300,10 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         note: "طازج من الطنجرة",
         description: "لحم عجل طري مطهو على نار قوية مع الطماطم والفلفل الأخضر وزعتر الأوريغانو التركي.",
       },
-      "karisik-pide": {
-        name: "بيدة مشكلة (Karışık Pide)",
+      "kiymali-pide": {
+        name: "بيدة باللحم المفروم",
         note: "طازجة من الفرن",
-        description: "عجينة مقرمشة محشوة باللحم المفروم وقطع اللحم والسجق التركي والجبن الذائب.",
+        description: "عجينة مقرمشة من فرن حجري باللحم البقري المفروم والبصل والطماطم.",
       },
       "kuru-fasulye": {
         name: "فاصوليا بيضاء تركية (Kuru Fasulye)",
@@ -391,10 +391,10 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         note: "С пылу с жару",
         description: "Нежная телятина с помидорами, зеленым перцем и душистым орегано.",
       },
-      "karisik-pide": {
-        name: "Ассорти пиде",
+      "kiymali-pide": {
+        name: "Пиде с фаршем",
         note: "Прямо из печи",
-        description: "Хрустящая лодочка с фаршем, кусочками мяса, суджуком и сыром кашар.",
+        description: "Хрустящая лодочка из каменной печи с говяжьим фаршем, луком и томатом.",
       },
       "kuru-fasulye": {
         name: "Куру фасулье",
@@ -482,10 +482,10 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         note: "Frisch aus dem Topf",
         description: "Zartes Rindfleisch mit Tomaten, grünem Pfeffer und aromatischem Oregano.",
       },
-      "karisik-pide": {
-        name: "Gemischte Pide",
+      "kiymali-pide": {
+        name: "Hackfleisch-Pide",
         note: "Frisch gebacken",
-        description: "Knuspriger Teig mit Hackfleisch, Rindfleischstücken, Sucuk und geschmolzenem Käse.",
+        description: "Knuspriger Steinofenteig mit gewürztem Rinderhack, Zwiebel und Tomate.",
       },
       "kuru-fasulye": {
         name: "Kuru Fasulye",
@@ -573,10 +573,10 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         note: "Sorti du plat",
         description: "Morceaux de bœuf fondants mijotés avec tomates fraîches, poivrons verts et origan.",
       },
-      "karisik-pide": {
-        name: "Pide mixte",
+      "kiymali-pide": {
+        name: "Pide à la viande hachée",
         note: "Sorti du four",
-        description: "Pâte dorée garnie de viande hachée, dés de bœuf, soudjouk et fromage fondant.",
+        description: "Pâte croustillante au four de pierre, bœuf haché assaisonné, oignon et tomate.",
       },
       "kuru-fasulye": {
         name: "Ragoût de haricots blancs",
@@ -664,10 +664,10 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         note: "Appena fatto",
         description: "Bocconcini di manzo rosolati con pomodori freschi, peperoni e origano.",
       },
-      "karisik-pide": {
-        name: "Pide misto",
+      "kiymali-pide": {
+        name: "Pide con carne macinata",
         note: "Dal forno",
-        description: "Base fragrante farcita con carne macinata, bocconcini di manzo, sujuk e formaggio.",
+        description: "Base croccante dal forno in pietra con manzo macinato, cipolla e pomodoro.",
       },
       "kuru-fasulye": {
         name: "Fagioli bianchi stufati",
@@ -755,10 +755,10 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         note: "Recién hecho",
         description: "Trozos de ternera salteados con tomates maduros, pimientos verdes y orégano.",
       },
-      "karisik-pide": {
-        name: "Pide mixto",
+      "kiymali-pide": {
+        name: "Pide de carne picada",
         note: "Del horno",
-        description: "Masa crujiente rellena de carne picada, dados de ternera, sucuk y queso fundido.",
+        description: "Masa crujiente de horno de piedra con ternera picada, cebolla y tomate.",
       },
       "kuru-fasulye": {
         name: "Guiso de alubias blancas",
@@ -846,10 +846,10 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         note: "热气腾腾",
         description: "鲜嫩牛肉块配以多汁番茄、青椒与牛至慢炒。",
       },
-      "karisik-pide": {
-        name: "综合什锦皮得",
+      "kiymali-pide": {
+        name: "肉末皮得",
         note: "现烤出炉",
-        description: "香脆饼皮盛满秘制肉馅、牛肉粒、土耳其风干香肠与香浓奶酪。",
+        description: "石炉现烤的香脆饼皮，铺满调味牛肉末、洋葱与番茄。",
       },
       "kuru-fasulye": {
         name: "土耳其传统慢炖白芸豆",
@@ -937,10 +937,10 @@ export const SOFRA_TRANSLATIONS: Record<Locale, SofraText> = {
         note: "تازه از قابلمه",
         description: "گوشت گوساله لذیذ با گوجه‌فرنگی، فلفل سبز و پونه کوهی.",
       },
-      "karisik-pide": {
-        name: "پیده مخلوط",
+      "kiymali-pide": {
+        name: "پیده گوشت چرخ‌کرده",
         note: "تازه از تنور",
-        description: "خمیر ترد پر از گوشت چرخ‌کرده، تکه‌های گوشت، سوجوک و پنیر کش‌دار.",
+        description: "خمیر ترد تنور سنگی با گوشت چرخ‌کرده گوساله، پیاز و گوجه‌فرنگی.",
       },
       "kuru-fasulye": {
         name: "خوراک لوبیای سفید",

@@ -24,8 +24,8 @@ export const dishes: Dish[] = [
     mode: 'home', art: '/images/products/et-sote-v2.jpg', note: 'Tencereden yeni',
   },
   {
-    id: 'karisik-pide', name: 'Karışık pide', description: 'fırın hamurunda kıyma, kuşbaşı et, sucuk ve kaşar.', price: 350,
-    mode: 'oven', art: '/images/products/karisik-pide.jpg', note: 'fırından',
+    id: 'kiymali-pide', name: 'Kıymalı pide', description: 'Taş fırında çıtır hamur, soğan ve domatesle harmanlanmış dana kıyma.', price: 480,
+    mode: 'oven', art: '/images/products/kiymali-pide.jpg', note: 'fırından',
   },
   {
     id: 'kuru-fasulye', name: 'Kuru fasulye', description: 'İspir fasulyesi; salçalı tereyağlı suyunda ağır ağır.', price: 220,

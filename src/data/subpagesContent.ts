@@ -214,7 +214,7 @@ export const DELIVERY_PAGE_CONTENT: Record<Locale, DeliveryContent> = {
     coverageText: "Restoranımızda masada yemek ve doğrudan gel-al paket hizmeti sunulmaktadır. Kurye ile adrese teslimat yapılmamaktadır.",
     paymentTitle: "Ödeme Yöntemleri",
     paymentText: "Nakit ve tüm Kredi/Banka Kartları (Visa, Mastercard, Troy) geçerlidir. (İstanbulkart ve kurumsal yemek kartları kabul edilmemektedir).",
-    callBtn: "Bilgi ve Ön Sipariş İçin: 0212 251 36 96",
+    callBtn: "Bilgi ve Ön Sipariş İçin: +90 212 251 36 96",
     menuBtn: "Menüyü İnceleyin",
   },
   en: {
@@ -231,7 +231,7 @@ export const DELIVERY_PAGE_CONTENT: Record<Locale, DeliveryContent> = {
     coverageText: "We welcome guests for table dining and counter takeaway. Please note we do not operate courier home delivery.",
     paymentTitle: "Accepted Payments",
     paymentText: "Cash and all major Credit/Debit Cards (Visa, Mastercard, Troy). (Meal vouchers and İstanbulkart are not accepted).",
-    callBtn: "Call Us: 0212 251 36 96",
+    callBtn: "Call Us: +90 212 251 36 96",
     menuBtn: "Explore Menu",
   },
   ar: {
@@ -248,7 +248,7 @@ export const DELIVERY_PAGE_CONTENT: Record<Locale, DeliveryContent> = {
     coverageText: "نقدم خدمة الجلوس وتناول الطعام داخل المطعم، وخدمة الاستلام المباشر سفري (Gel-Al). لا يتوفر لدينا توصيل دليفري خارجي.",
     paymentTitle: "طرق الدفع المقبولة",
     paymentText: "نقبل الدفع نقداً (كاش) وكافة البطاقات البنكية الائتمانية (Visa, Mastercard, Troy). (لا نقبل بطاقة إسطنبول كارت أو كروت طعام الشركات).",
-    callBtn: "للاستفسار والطلب: 0212 251 36 96",
+    callBtn: "للاستفسار والطلب: +90 212 251 36 96",
     menuBtn: "تصفح القائمة",
   },
   ru: {
@@ -265,7 +265,7 @@ export const DELIVERY_PAGE_CONTENT: Record<Locale, DeliveryContent> = {
     coverageText: "Мы работаем в формате обслуживания в зале и выдачи заказов навынос. Курьерской доставки нет.",
     paymentTitle: "Способы оплаты",
     paymentText: "Наличные и все банковские карты (Visa, Mastercard, Troy). (Карты питания и İstanbulkart не принимаются).",
-    callBtn: "Позвонить нам: 0212 251 36 96",
+    callBtn: "Позвонить нам: +90 212 251 36 96",
     menuBtn: "Смотреть меню",
   },
   fa: {
@@ -282,7 +282,7 @@ export const DELIVERY_PAGE_CONTENT: Record<Locale, DeliveryContent> = {
     coverageText: "پذیرایی فقط به صورت صرف در سالن و تحویل حضوری بیرون‌بر انجام می‌شود. خدمات ارسال به آدرس با پیک نداریم.",
     paymentTitle: "روش‌های پرداخت",
     paymentText: "نقدی و انواع کارت‌های بانکی (Visa, Mastercard, Troy). (استانبول‌کارت و بن‌های شرکتی غذا پذیرفته نمی‌شود).",
-    callBtn: "تماس با ما: 0212 251 36 96",
+    callBtn: "تماس با ما: +90 212 251 36 96",
     menuBtn: "مشاهده منو",
   },
   fr: {
@@ -299,7 +299,7 @@ export const DELIVERY_PAGE_CONTENT: Record<Locale, DeliveryContent> = {
     coverageText: "Nous accueillons nos clients sur place et proposons la vente à emporter. Nous ne faisons pas de livraison à domicile.",
     paymentTitle: "Moyens de paiement",
     paymentText: "Espèces et cartes bancaires (Visa, Mastercard, Troy). (Les titres repas et İstanbulkart ne sont pas acceptés).",
-    callBtn: "Contact : 0212 251 36 96",
+    callBtn: "Contact : +90 212 251 36 96",
     menuBtn: "Voir le menu",
   },
   de: {
@@ -316,7 +316,7 @@ export const DELIVERY_PAGE_CONTENT: Record<Locale, DeliveryContent> = {
     coverageText: "Wir bieten Speisen vor Ort und Abholung an. Ein Haus-Lieferservice per Kurier wird nicht angeboten.",
     paymentTitle: "Zahlungsarten",
     paymentText: "Bargeld und alle gängigen Bank-/Kreditkarten (Visa, Mastercard, Troy). (Essenskarten und İstanbulkart werden nicht akzeptiert).",
-    callBtn: "Kontakt: 0212 251 36 96",
+    callBtn: "Kontakt: +90 212 251 36 96",
     menuBtn: "Speisekarte ansehen",
   },
   it: {
@@ -333,7 +333,7 @@ export const DELIVERY_PAGE_CONTENT: Record<Locale, DeliveryContent> = {
     coverageText: "Offriamo servizio al tavolo e asporto al banco. Non effettuiamo consegne a domicilio.",
     paymentTitle: "Metodi di pagamento",
     paymentText: "Contanti e carte di credito/debito (Visa, Mastercard, Troy). (Non si accettano buoni pasto né İstanbulkart).",
-    callBtn: "Chiama: 0212 251 36 96",
+    callBtn: "Chiama: +90 212 251 36 96",
     menuBtn: "Consulta il menu",
   },
   es: {
@@ -350,7 +350,7 @@ export const DELIVERY_PAGE_CONTENT: Record<Locale, DeliveryContent> = {
     coverageText: "Ofrecemos servicio en mesa y recogida para llevar. No realizamos entregas a domicilio.",
     paymentTitle: "Formas de pago",
     paymentText: "Efectivo y tarjetas de crédito/débito (Visa, Mastercard, Troy). (No se aceptan vales de comida ni İstanbulkart).",
-    callBtn: "Llamar: 0212 251 36 96",
+    callBtn: "Llamar: +90 212 251 36 96",
     menuBtn: "Ver el menú",
   },
   zh: {
@@ -367,7 +367,7 @@ export const DELIVERY_PAGE_CONTENT: Record<Locale, DeliveryContent> = {
     coverageText: "我们竭诚提供堂食就餐与打包自取服务，暂无外卖送餐上门服务。",
     paymentTitle: "支持付款方式",
     paymentText: "支持现金及各类主流银行卡/信用卡（Visa、Mastercard、Troy）。（注：不支持企业餐饮卡及伊斯坦布尔交通卡）。",
-    callBtn: "致电餐厅: 0212 251 36 96",
+    callBtn: "致电餐厅: +90 212 251 36 96",
     menuBtn: "浏览完整菜单",
   },
 };
@@ -392,7 +392,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
     title: "Sıkça Sorulan Sorular (SSS)",
     subtitle: "Yemeklerimiz, sipariş şeklimiz, fırın pidelerimiz ve çalışma düzenimiz hakkında merak edilenler.",
     callNotice: "Aklınıza takılan farklı bir soru veya özel siparişiniz mi var? Doğrudan bizi arayabilirsiniz.",
-    callBtn: "Restoranı Arayın: 0212 251 36 96",
+    callBtn: "Restoranı Arayın: +90 212 251 36 96",
     items: [
       {
         q: "Menünüzde ne tür yemekler bulunuyor?",
@@ -421,7 +421,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
     title: "Frequently Asked Questions",
     subtitle: "Clear information about our home-cooked dishes, stone-oven pide, hours, and ordering.",
     callNotice: "Have a specific question or a catering inquiry? Call us directly and we'll gladly assist.",
-    callBtn: "Call Us: 0212 251 36 96",
+    callBtn: "Call Us: +90 212 251 36 96",
     items: [
       {
         q: "What kind of cuisine do you serve?",
@@ -450,7 +450,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
     title: "الأسئلة الشائعة",
     subtitle: "إجابات واضحة وموثوقة حول طبيعة وجباتنا اليومية، طلبات البيدة، التوصيل، والمكونات.",
     callNotice: "هل لديك استفسار محدد أو طلب خاص؟ اتصل بنا مباشرة وسيسعد طاقمنا بمساعدتك.",
-    callBtn: "اتصل بالمطعم: 0212 251 36 96",
+    callBtn: "اتصل بالمطعم: +90 212 251 36 96",
     items: [
       {
         q: "ما هي طبيعة الأطباق المقدمة في المطعم؟",
@@ -479,7 +479,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
     title: "Часто Задаваемые Вопросы",
     subtitle: "Ответы на популярные вопросы о нашей домашней кухне, пиде, часах работы и доставке.",
     callNotice: "Остались вопросы? Позвоните нам, и мы с радостью проконсультируем вас.",
-    callBtn: "Позвонить: 0212 251 36 96",
+    callBtn: "Позвонить: +90 212 251 36 96",
     items: [
       {
         q: "Какую еду вы готовите?",
@@ -508,7 +508,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
     title: "سوالات متداول (FAQ)",
     subtitle: "اطلاعات شفاف درباره غذاهای خانگی، پیده تنوری، ساعات کاری و شیوه سفارش.",
     callNotice: "سوالی دارید یا سفارش خاصی مد نظرتان است؟ مستقیماً با ما تماس بگیرید.",
-    callBtn: "تماس با رستوران: 0212 251 36 96",
+    callBtn: "تماس با رستوران: +90 212 251 36 96",
     items: [
       {
         q: "چه نوع غذاهایی در رستوران سرو می‌شود؟",
@@ -537,7 +537,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
     title: "Foire Aux Questions",
     subtitle: "Tout ce qu'il faut savoir sur nos ragoûts maison, notre pide et nos horaires.",
     callNotice: "Une question particulière ? Appelez-nous directement pour toute information.",
-    callBtn: "Appelez-nous : 0212 251 36 96",
+    callBtn: "Appelez-nous : +90 212 251 36 96",
     items: [
       {
         q: "Quel type de cuisine proposez-vous ?",
@@ -566,7 +566,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
     title: "Häufig Gestellte Fragen",
     subtitle: "Wichtige Informationen zu unserer traditionellen Küche, Pide und Öffnungszeiten.",
     callNotice: "Haben Sie eine Frage oder möchten Sie vorbestellen? Rufen Sie uns gerne an.",
-    callBtn: "Anrufen: 0212 251 36 96",
+    callBtn: "Anrufen: +90 212 251 36 96",
     items: [
       {
         q: "Welche Küche bieten Sie an?",
@@ -595,7 +595,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
     title: "Domande Frequenti",
     subtitle: "Informazioni sulla nostra cucina tradizionale, pide cotta su pietra e orari.",
     callNotice: "Hai domande o richieste speciali? Chiamaci direttamente.",
-    callBtn: "Chiama: 0212 251 36 96",
+    callBtn: "Chiama: +90 212 251 36 96",
     items: [
       {
         q: "Che tipo di cucina servite?",
@@ -624,7 +624,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
     title: "Preguntas Frecuentes",
     subtitle: "Todo lo que necesitas saber sobre nuestra comida casera, pide al horno y horarios.",
     callNotice: "¿Tienes alguna pregunta o encargo especial? Llámanos directamente.",
-    callBtn: "Llamar: 0212 251 36 96",
+    callBtn: "Llamar: +90 212 251 36 96",
     items: [
       {
         q: "¿Qué tipo de comida sirven?",
@@ -653,7 +653,7 @@ export const FAQ_PAGE_CONTENT: Record<Locale, FaqContent> = {
     title: "常见问题解答 (FAQ)",
     subtitle: "关于我们每日现做土耳其家常热菜、石炉皮得、营业时间及订餐的详细说明。",
     callNotice: "有其他疑问或有团队订餐需求？欢迎随时致电我们。",
-    callBtn: "致电餐厅: 0212 251 36 96",
+    callBtn: "致电餐厅: +90 212 251 36 96",
     items: [
       {
         q: "餐厅主营什么风味的美食？",
@@ -704,7 +704,7 @@ export const ALLERGENS_PAGE_CONTENT: Record<Locale, AllergensContent> = {
     subtitle: "Misafirlerimizin sağlığı ve güvenliği için mutfak ortamımız ve olası alerjenler hakkında şeffaf bilgilendirme.",
     warningTitle: "Önemli Alerjen & Çölyak Uyarısı",
     warningText: "Mutfak alanımızda fırın pide üretimi yapıldığından buğday unu, susam, yumurta ve süt ürünleri ortak tezgahlarda işlenmektedir. Bu sebeple mutfağımızda %100 çapraz bulaşmasız ortam garantisi verilememektedir. İleri derecede çölyak veya gıda alerjisi bulunan misafirlerimizin sipariş öncesi doğrudan personelimizle görüşmesi önemle rica olunur.",
-    callBtn: "Personelimizle Görüşün: 0212 251 36 96",
+    callBtn: "Personelimizle Görüşün: +90 212 251 36 96",
     itemsTitle: "Temel Alerjenler ve Mutfak Kullanımı",
     glutenTitle: "Glüten & Buğday Unu",
     glutenDesc: "Tüm fırın pidelerinde, makarnalarda ve tatlılarda bulunur. Havada asılı un partikülleri ortak ortamı etkileyebilir.",
@@ -721,7 +721,7 @@ export const ALLERGENS_PAGE_CONTENT: Record<Locale, AllergensContent> = {
     subtitle: "Transparent disclosure about our kitchen environment, ingredients, and potential allergens.",
     warningTitle: "Important Notice for Severe Allergies & Celiac",
     warningText: "Because our kitchen operates an active stone oven baking fresh pide throughout the day, wheat flour (gluten), sesame, dairy, and eggs share the culinary space. Therefore, we cannot guarantee a 100% allergen-free or zero cross-contamination environment. If you have severe celiac disease or life-threatening food allergies, please consult our staff directly before ordering.",
-    callBtn: "Speak With Our Staff: 0212 251 36 96",
+    callBtn: "Speak With Our Staff: +90 212 251 36 96",
     itemsTitle: "Key Allergens & Kitchen Usage",
     glutenTitle: "Gluten & Wheat Flour",
     glutenDesc: "Present in all stone-oven pides, pastas, and traditional pastries. Airborne flour is naturally present in our baking environment.",
@@ -738,7 +738,7 @@ export const ALLERGENS_PAGE_CONTENT: Record<Locale, AllergensContent> = {
     subtitle: "حرصاً منا على صحتكم وسلامتكم، نوضح هنا السياسة الواقعية لمطبخنا وطبيعة المكونات المستخدمة.",
     warningTitle: "تنبيه هام لمرضى الحساسية الشديدة وحساسية القمح (السيلياك)",
     warningText: "نظراً لأن مطبخنا يحتوي على فرن حجري (fırın) لخبز البيدة والمعجنات طوال اليوم، فإن طحين القمح والسمسم ومنتجات الألبان تتواجد في بيئة العمل المشتركة. لذا، لا يمكننا تقديم ضمان طبي بنسبة 100% لخلو الأطباق تماماً من التلوث التبادلي (Cross-contamination). إذا كانت لديك حساسية شديدة، يُرجى التحدث مباشرة مع طاقمنا قبل الطلب.",
-    callBtn: "التواصل المباشر مع المطعم: 0212 251 36 96",
+    callBtn: "التواصل المباشر مع المطعم: +90 212 251 36 96",
     itemsTitle: "المكونات الشائعة وطبيعة الأطباق",
     glutenTitle: "الغلوتين ودقيق القمح (Gluten)",
     glutenDesc: "يدخل في كافة أنواع فطائر البيدة والمعكرونة والحلويات. قد تتأثر الأطباق الأخرى بجزيئات الطحين في بيئة المطبخ المشتركة.",
@@ -755,7 +755,7 @@ export const ALLERGENS_PAGE_CONTENT: Record<Locale, AllergensContent> = {
     subtitle: "Честная информация об используемых ингредиентах и особенностях нашего кухонного пространства.",
     warningTitle: "Важная информация для гостей с целиакией и аллергией",
     warningText: "Так как в ресторане непрерывно работает каменная печь для выпечки пиде, мука (глютен), кунжут и молочные продукты находятся в едином рабочем пространстве. Мы не можем гарантировать 100% отсутствие перекрестного контакта. Пожалуйста, сообщите официанту об аллергии заранее.",
-    callBtn: "Уточнить у персонала: 0212 251 36 96",
+    callBtn: "Уточнить у персонала: +90 212 251 36 96",
     itemsTitle: "Основные Аллергены",
     glutenTitle: "Глютен и Пшеничная Мука",
     glutenDesc: "Содержится во всех пиде, макаронах и десертах. В воздухе кухни присутствуют частицы муки.",
@@ -772,7 +772,7 @@ export const ALLERGENS_PAGE_CONTENT: Record<Locale, AllergensContent> = {
     subtitle: "اطلاعات شفاف درباره محیط آشپزخانه و مواد غذایی برای سلامت مهمانان عزیز.",
     warningTitle: "هشدار مهم برای افراد مبتلا به سلیاک یا آلرژی شدید",
     warningText: "با توجه به پخت مداوم پیده در تنور سنگی، آرد گندم (گلوتن)، کنجد و لبنیات در فضای کاربری مشترک قرار دارند. از این رو ضمانت ۱۰۰ درصدی برای عدم تماس متقابل وجود ندارد. لطفاً در صورت داشتن آلرژی با پرسنل در میان بگذارید.",
-    callBtn: "گفتگو با پرسنل: 0212 251 36 96",
+    callBtn: "گفتگو با پرسنل: +90 212 251 36 96",
     itemsTitle: "آلرژن‌های اصلی",
     glutenTitle: "گلوتن و آرد گندم",
     glutenDesc: "در تمامی پیده‌ها، ماکارونی‌ها و شیرینی‌ها وجود دارد و در فضای فر سنگی پخش است.",
@@ -789,7 +789,7 @@ export const ALLERGENS_PAGE_CONTENT: Record<Locale, AllergensContent> = {
     subtitle: "Information claire et transparente sur notre environnement de préparation et nos ingrédients.",
     warningTitle: "Avis important pour les personnes cœliaques ou allergiques",
     warningText: "Notre établissement exploitant un four à pierre actif pour les pides, de la farine de blé (gluten), du sésame et des produits laitiers sont manipulés dans le même espace. Un risque de contamination croisée ne peut être totalement exclu. Merci d'en informer notre équipe.",
-    callBtn: "Contacter l'équipe : 0212 251 36 96",
+    callBtn: "Contacter l'équipe : +90 212 251 36 96",
     itemsTitle: "Principaux Allergènes",
     glutenTitle: "Gluten et Farine de Blé",
     glutenDesc: "Présent dans tous les pides, pâtes et desserts traditionnels.",
@@ -806,7 +806,7 @@ export const ALLERGENS_PAGE_CONTENT: Record<Locale, AllergensContent> = {
     subtitle: "Transparente Auskunft zu Allergenen und Inhaltsstoffen in unserer Küche.",
     warningTitle: "Wichtiger Hinweis für Zöliakie-Betroffene & Allergiker",
     warningText: "Da in unserer Backstube ganztägig Pide gebacken wird, befinden sich Weizenmehl (Gluten), Sesam und Milcherzeugnisse im gemeinsamen Arbeitsbereich. Eine Kreuzkontamination kann nicht zu 100% ausgeschlossen werden.",
-    callBtn: "Personal ansprechen: 0212 251 36 96",
+    callBtn: "Personal ansprechen: +90 212 251 36 96",
     itemsTitle: "Hauptherkunft der Allergene",
     glutenTitle: "Gluten & Weizenmehl",
     glutenDesc: "In sämtlichen Pide-Sorten, Teigwaren und traditionellen Süßspeisen enthalten.",
@@ -823,7 +823,7 @@ export const ALLERGENS_PAGE_CONTENT: Record<Locale, AllergensContent> = {
     subtitle: "Trasparenza sugli ingredienti e sull'ambiente di lavoro della nostra cucina.",
     warningTitle: "Avviso importante per celiaci e soggetti allergici",
     warningText: "Poiché il nostro forno a legna produce costantemente pide fresche, farina di grano (glutine), sesamo e latticini condividono le superfici di lavoro. Non possiamo garantire l'assenza totale di contaminazione crociata.",
-    callBtn: "Parla con il nostro staff: 0212 251 36 96",
+    callBtn: "Parla con il nostro staff: +90 212 251 36 96",
     itemsTitle: "Allergeni Comuni",
     glutenTitle: "Glutine e Farina di Grano",
     glutenDesc: "Presente in tutte le pide, nella pasta e nei dolci tradizionali.",
@@ -840,7 +840,7 @@ export const ALLERGENS_PAGE_CONTENT: Record<Locale, AllergensContent> = {
     subtitle: "Información clara sobre el entorno de cocina e ingredientes para el cuidado de su salud.",
     warningTitle: "Aviso importante para celíacos y personas con alergias graves",
     warningText: "Al contar con un horno de piedra en constante funcionamiento para hornear pide, la harina de trigo (gluten), el sésamo y los lácteos comparten espacio en la cocina. No podemos garantizar un entorno 100% libre de contaminación cruzada.",
-    callBtn: "Consultar con el personal: 0212 251 36 96",
+    callBtn: "Consultar con el personal: +90 212 251 36 96",
     itemsTitle: "Principales Alérgenos",
     glutenTitle: "Gluten y Harina de Trigo",
     glutenDesc: "Presente en todos los pide, pastas y postres tradicionales.",
@@ -857,7 +857,7 @@ export const ALLERGENS_PAGE_CONTENT: Record<Locale, AllergensContent> = {
     subtitle: "为了您的健康与就餐安全，我们公开透明地说明食材成分与制作环境。",
     warningTitle: "给严重过敏及乳糜泻食客的重要提示",
     warningText: "由于后厨石炉全天候烘焙皮得面饼，小麦面粉（麸质）、芝麻、乳制品等在共享操作台使用。因此我们无法作出100%零交叉污染的医疗级保证。若您有严重过敏反应，点餐前请务必与餐厅工作人员详细沟通。",
-    callBtn: "与后厨沟通确认: 0212 251 36 96",
+    callBtn: "与后厨沟通确认: +90 212 251 36 96",
     itemsTitle: "主要过敏原与烹饪使用",
     glutenTitle: "面筋蛋白与小麦面粉",
     glutenDesc: "包含在所有石炉皮得面饼、面条及传统甜品中。后厨空气中含有飘浮面粉颗粒。",

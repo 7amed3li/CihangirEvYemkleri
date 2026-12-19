@@ -209,7 +209,7 @@ export default function FeaturedDishesShowcase({ items }: FeaturedDishesShowcase
                         {feat.image || item.image ? (
                           <Image
                             src={feat.image || item.image!}
-                            alt={turkishTitle}
+                            alt={item.name?.[activeLang] || turkishTitle}
                             fill
                             style={{ objectFit: "cover" }}
                             sizes="82px"

@@ -383,7 +383,7 @@ Teşekkürler!`;
                         ? "الاتصال لتأكيد الطلب فوراً: 251 36 96 (0212)"
                         : lang === "en"
                         ? "Call to Confirm Order: +90 212 251 36 96"
-                        : "Siparişi Hemen Ara: 0212 251 36 96"}
+                        : "Siparişi Hemen Ara: +90 212 251 36 96"}
                     </span>
                   </a>
 

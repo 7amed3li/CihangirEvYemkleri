@@ -36,6 +36,9 @@ const nextConfig: NextConfig = {
       { source: "/siparis", destination: "/tr/menu", permanent: true },
       { source: "/order", destination: "/tr/menu", permanent: true },
       { source: "/menu", destination: "/tr/menu", permanent: true },
+      { source: "/delivery", destination: "/tr/delivery", permanent: true },
+      { source: "/faq", destination: "/tr/faq", permanent: true },
+      { source: "/allergens", destination: "/tr/allergens", permanent: true },
       {
         source: "/:locale(tr|en|ar|ru|fa|fr|de|it|es|zh)/iletisim",
         destination: "/:locale/contact",
