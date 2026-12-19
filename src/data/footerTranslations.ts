@@ -152,7 +152,7 @@ export const FOOTER_TRANSLATIONS: Record<Locale, FooterTranslations> = {
   it: {
     brandSubtitle: "Nel cuore di Cihangir, piatti casalinghi tradizionali cucinati con cura e pide fragrante ogni giorno.",
     quickLinksTitle: "Link Rapidi",
-    home: "Home",
+    home: "Pagina iniziale",
     menu: "Menu Completo",
     about: "Chi Siamo",
     delivery: "Asporto",
